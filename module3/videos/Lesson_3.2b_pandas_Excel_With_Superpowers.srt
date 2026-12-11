@@ -1,0 +1,204 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:06,612
+Have you ever worked with Microsoft Excel?
+
+3
+00:00:06,892 --> 00:00:12,355
+You can store information in rows and columns, calculate values, filter
+
+4
+00:00:12,355 --> 00:00:14,356
+records, and analyse data.
+
+5
+00:00:14,636 --> 00:00:19,220
+But what if you want to perform all these operations using Python?
+
+6
+00:00:19,500 --> 00:00:22,356
+This is where pandas comes in!
+
+7
+00:00:22,636 --> 00:00:28,325
+pandas is one of the most popular Python libraries for working with structured
+
+8
+00:00:28,325 --> 00:00:30,076
+data, especially tables.
+
+9
+00:00:30,356 --> 00:00:34,844
+A table created using pandas is called a DataFrame.
+
+10
+00:00:35,124 --> 00:00:37,391
+Think of a DataFrame as an Excel
+
+11
+00:00:37,391 --> 00:00:41,004
+spreadsheet that you can control using Python code.
+
+12
+00:00:41,604 --> 00:00:45,084
+Let's take a real-world engineering example.
+
+13
+00:00:45,364 --> 00:00:50,925
+Imagine our college campus has eight different buildings, including offices,
+
+14
+00:00:50,925 --> 00:00:52,828
+hostels, and laboratories.
+
+15
+00:00:53,108 --> 00:00:58,844
+We want to analyse how much electricity each building consumes every month.
+
+16
+00:00:59,124 --> 00:01:04,602
+For this purpose, we collect information such as building name, building type,
+
+17
+00:01:04,602 --> 00:01:08,676
+floor area, number of people, and electricity consumption.
+
+18
+00:01:08,956 --> 00:01:13,372
+Let's see how we can create this dataset using pandas.
+
+19
+00:01:13,972 --> 00:01:17,596
+First, we import the pandas library:
+
+20
+00:01:17,876 --> 00:01:20,708
+import pandas as pd
+
+21
+00:01:20,988 --> 00:01:25,236
+Here, we use pd as a short name for pandas.
+
+22
+00:01:25,516 --> 00:01:28,972
+Next, we create our dataset using:
+
+23
+00:01:29,252 --> 00:01:32,732
+df = pd.DataFrame({...})
+
+24
+00:01:33,012 --> 00:01:38,724
+The function pd.DataFrame() converts our information into a structured table.
+
+25
+00:01:39,004 --> 00:01:42,124
+Now, let's understand the columns.
+
+26
+00:01:42,404 --> 00:01:47,780
+The first column, building, contains building names from A to H.
+
+27
+00:01:48,060 --> 00:01:51,176
+The second column, type, tells us whether
+
+28
+00:01:51,176 --> 00:01:54,900
+the building is an office, hostel, or laboratory.
+
+29
+00:01:55,180 --> 00:01:58,679
+The third column, floor_area, represents the
+
+30
+00:01:58,679 --> 00:02:01,780
+area of each building in square metres.
+
+31
+00:02:02,060 --> 00:02:07,772
+The fourth column, occupancy, tells us how many people use each building.
+
+32
+00:02:08,052 --> 00:02:11,717
+Finally, the energy_kwh column represents the
+
+33
+00:02:11,717 --> 00:02:15,708
+monthly electricity consumption of each building.
+
+34
+00:02:16,308 --> 00:02:18,852
+Notice something interesting!
+
+35
+00:02:19,132 --> 00:02:23,308
+For Building H, the floor area is given as None.
+
+36
+00:02:23,588 --> 00:02:28,942
+This means the value is missing. We have intentionally included this missing
+
+37
+00:02:28,942 --> 00:02:31,337
+value to understand how real-world
+
+38
+00:02:31,337 --> 00:02:34,436
+datasets can contain incomplete information.
+
+39
+00:02:35,036 --> 00:02:37,643
+Now, what if we already have this
+
+40
+00:02:37,643 --> 00:02:41,276
+information stored in an Excel-style CSV file?
+
+41
+00:02:41,556 --> 00:02:45,036
+We don't need to create the table manually.
+
+42
+00:02:45,316 --> 00:02:47,644
+We can simply use:
+
+43
+00:02:47,924 --> 00:02:53,612
+df = pd.read_csv("buildings.csv")
+
+44
+00:02:53,892 --> 00:02:55,764
+That's it!
+
+45
+00:02:56,044 --> 00:03:01,679
+With just one line of code, pandas reads the CSV file and converts its
+
+46
+00:03:01,679 --> 00:03:03,772
+contents into a DataFrame.
+
+47
+00:03:04,372 --> 00:03:07,420
+So, students, remember:
+
+48
+00:03:07,700 --> 00:03:13,940
+pandas helps us organise, read, manage, and analyse data using Python.
+
+49
+00:03:14,220 --> 00:03:19,188
+It is like Excel, but with the additional power of Python programming.
+
+50
+00:03:19,468 --> 00:03:24,868
+In our next step, we will learn how to explore and clean this dataset.
+
+51
+00:03:25,148 --> 00:03:27,020
+Thank you!
+

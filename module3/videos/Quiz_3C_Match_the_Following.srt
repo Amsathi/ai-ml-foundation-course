@@ -1,0 +1,168 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:05,100
+Welcome back!
+
+3
+00:00:05,380 --> 00:00:10,972
+Now, let us discuss Part C of our Module 3 Quiz: Match the Following.
+
+4
+00:00:11,252 --> 00:00:16,492
+In this section, we are going to understand five important types of charts
+
+5
+00:00:16,492 --> 00:00:18,404
+used in data visualisation.
+
+6
+00:00:18,684 --> 00:00:22,452
+Let's look at each one with a simple example.
+
+7
+00:00:23,052 --> 00:00:25,476
+First, Line Chart.
+
+8
+00:00:25,756 --> 00:00:29,164
+The correct match is C – Change over time.
+
+9
+00:00:29,444 --> 00:00:34,604
+A line chart is used to show how values change over a period of time.
+
+10
+00:00:34,884 --> 00:00:37,485
+For example, we can use a line chart
+
+11
+00:00:37,485 --> 00:00:41,748
+to display hourly electricity consumption throughout a day.
+
+12
+00:00:42,348 --> 00:00:44,868
+Second, Bar Chart.
+
+13
+00:00:45,148 --> 00:00:49,756
+The correct match is A – Compare averages across categories.
+
+14
+00:00:50,036 --> 00:00:54,092
+A bar chart helps us compare different categories.
+
+15
+00:00:54,372 --> 00:00:59,616
+For example, we can compare the average electricity consumption of different
+
+16
+00:00:59,616 --> 00:01:01,548
+buildings using a bar chart.
+
+17
+00:01:02,148 --> 00:01:04,428
+Third, Histogram.
+
+18
+00:01:04,708 --> 00:01:10,324
+The correct match is E – How values of one variable are spread.
+
+19
+00:01:10,604 --> 00:01:15,668
+A histogram helps us understand the distribution of numerical data.
+
+20
+00:01:15,948 --> 00:01:21,000
+For example, we can use a histogram to understand how student marks are
+
+21
+00:01:21,000 --> 00:01:23,988
+distributed across different score ranges.
+
+22
+00:01:24,588 --> 00:01:27,132
+Fourth, Scatter Plot.
+
+23
+00:01:27,412 --> 00:01:31,684
+The correct match is B – Relationship between two numbers.
+
+24
+00:01:31,964 --> 00:01:34,353
+A scatter plot helps us identify
+
+25
+00:01:34,353 --> 00:01:38,012
+the relationship between two numerical variables.
+
+26
+00:01:38,292 --> 00:01:43,333
+For example, we can study the relationship between vehicle speed and fuel
+
+27
+00:01:43,333 --> 00:01:45,612
+consumption using a scatter plot.
+
+28
+00:01:46,212 --> 00:01:48,660
+Finally, Heatmap.
+
+29
+00:01:48,940 --> 00:01:54,892
+The correct match is D – Many correlations at once, as colours.
+
+30
+00:01:55,172 --> 00:02:00,212
+A heatmap uses different colours to represent numerical values.
+
+31
+00:02:00,492 --> 00:02:06,341
+For example, we can use a correlation heatmap to identify relationships among
+
+32
+00:02:06,341 --> 00:02:08,772
+multiple variables in a dataset.
+
+33
+00:02:09,372 --> 00:02:12,156
+Excellent work, students!
+
+34
+00:02:12,436 --> 00:02:15,796
+Remember these five important connections:
+
+35
+00:02:16,076 --> 00:02:19,820
+Line chart – Change over time.
+
+36
+00:02:20,100 --> 00:02:23,988
+Bar chart – Compare categories.
+
+37
+00:02:24,268 --> 00:02:28,276
+Histogram – Data distribution.
+
+38
+00:02:28,556 --> 00:02:33,476
+Scatter plot – Relationship between two numbers.
+
+39
+00:02:33,756 --> 00:02:38,556
+Heatmap – Multiple correlations using colours.
+
+40
+00:02:38,836 --> 00:02:41,652
+Understanding charts helps us analyse
+
+41
+00:02:41,652 --> 00:02:45,076
+data and communicate information effectively.
+
+42
+00:02:45,356 --> 00:02:48,956
+Keep learning, and see you in the next lesson!
+
