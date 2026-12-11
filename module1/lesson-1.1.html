@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1: You've Already Used AI Today</title>
+<meta name="claude:search" content="A beginner lesson page for a Discover AI course module. It lists the module objectives, shows a table of everyday moments where AI works behind the scenes, defines AI, compares rule-based programs with learning systems using a spam filter example, and ends with an interactive AI or Not AI quiz with instant answers and a score, plus a quick-check question with a reveal-answer box. A lesson video sits at the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly, plain-spoken lesson for first-year engineering students.
+IDEA: a well-set course handout with a live sorting exercise inside it.
+PICTURE: the rules-vs-learning comparison and the quiz scoreboard carry the page.
+COLOUR and TYPE: white, black, concrete planes, safety yellow accents; Hanken Grotesk.
+LAYOUT: one reading column, objectives first, quiz and quick check at the end.
+*/
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#f1f1ee);--soft:light-dark(#5b5b57,#b3b3ad);--plane:light-dark(#ededea,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--ok:light-dark(#0f7a3d,#5fd08f);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{font-weight:700;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 24px;color:var(--soft);max-width:60ch}
+.board{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;display:grid;gap:14px;position:sticky;top:8px;z-index:2;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.board .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.board .lab{font-size:15px;opacity:.8}
+.board .sc{font-size:28px;font-weight:700;white-space:nowrap}
+.board .sc b{color:var(--yel)}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.slot{height:12px;border-radius:6px;background:color-mix(in srgb,var(--bg) 22%,transparent);transition:background .3s}
+.slot.r{background:var(--yel)}.slot.w{background:#ff8a80}
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.card{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;align-items:center}
+.ic{width:56px;height:56px;border-radius:12px;background:var(--bg);display:grid;place-items:center;grid-row:span 2;align-self:start}
+.ic svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.q{font-weight:700;font-size:19px;line-height:1.3}
+.q small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 22px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:var(--yel);color:#151515;border-color:#151515}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+button.picked{opacity:1;background:var(--ink);color:var(--bg)}
+.fb{grid-column:1/-1;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px;display:none}
+.fb.show{display:block;animation:pop .25s ease-out}
+.fb.r{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.w{background:var(--nobg);border-left:5px solid var(--no)}
+.fb strong{display:block;font-size:17px}
+.fb.r strong{color:var(--ok)}.fb.w strong{color:var(--no)}
+.card.done.r{border-color:var(--ok)}.card.done.w{border-color:var(--no)}
+.result{margin-top:28px;border-radius:14px;padding:24px;background:var(--yel);color:#151515;display:none}
+.result.show{display:block;animation:pop .3s ease-out}
+.result h2{margin:0 0 6px;font-size:32px;line-height:1.1}
+.result p{margin:8px 0}
+.rule{background:#151515;color:#fff;border-radius:10px;padding:14px 16px;margin:14px 0}
+.result button{border-color:#151515;background:#151515;color:#fff}
+.result button:hover{background:#fff;color:#151515}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fb.show,.result.show{animation:none}.slot{transition:none}}
+@media(max-width:600px){.card{grid-template-columns:44px minmax(0,1fr)}.ic{width:44px;height:44px}.ic svg{width:28px;height:28px}.q{font-size:18px}.btns button{flex:1}.board{top:4px;padding:14px 16px}.board .sc{font-size:24px}}
+
+.wrap{max-width:820px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+p{max-width:68ch}
+.obj{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0 8px}
+.obj h2{margin:0 0 8px;font-size:20px}
+.obj ul{margin:0;padding-left:1.2em}.obj li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--ink);color:var(--bg);font-weight:700}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+tbody tr:nth-child(even){background:var(--plane)}
+.callout{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.def{font-size:19px;font-weight:500}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.vs>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--plane)}
+.vs h3{margin:0 0 6px;font-size:18px}
+.vs .ai{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:15px}
+.flow span{border:1.5px solid currentColor;border-radius:8px;padding:3px 10px}
+.flow i{font-style:normal;opacity:.7}
+.qc{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin-top:16px}
+.qc label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;font:inherit;font-size:16px;min-height:80px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.model{display:none;margin-top:12px;background:var(--okbg);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px}
+.model.show{display:block;animation:pop .25s ease-out}
+.board{position:static}
+.quizwrap .board{position:sticky}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.vid{margin:20px 0 8px}
+.vid video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid p{font-size:15px;color:var(--soft);margin:8px 0 0}
+.gd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.gd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Module 1: Discover AI</p>
+  <h1>1.1 You've Already Used AI Today</h1>
+
+  <figure class="vid" style="margin-inline:0">
+    <div class="gd"><iframe src="https://drive.google.com/file/d/1A1eIhPMCg0o6yTwHwHe7Hks5xblZoyD-/preview" title="Lesson 1.1 video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <p>Watch the video first, then read on. If the player doesn't load, <a href="https://drive.google.com/file/d/1A1eIhPMCg0o6yTwHwHe7Hks5xblZoyD-/view" target="_blank" rel="noopener">open the video on Google Drive</a>.</p>
+  </figure>
+
+  <section class="obj">
+    <h2>Module objectives</h2>
+    <ul>
+      <li>Spot AI everywhere around you, and explain what it actually is.</li>
+      <li>Know the difference between AI, ML, Deep Learning and GenAI (and stop mixing them up).</li>
+      <li>Understand how a machine "learns", and train your own AI in 10 minutes.</li>
+      <li>See how real companies use AI in your branch.</li>
+      <li>Know the risks, so you use AI like a pro, not like a beginner.</li>
+    </ul>
+  </section>
+
+  <h2>Think about your morning</h2>
+  <table class="stack">
+    <thead><tr><th>You did this</th><th>AI was doing this behind the scenes</th></tr></thead>
+    <tbody>
+      <tr><td>Unlocked your phone with your face</td><td>Matched your face against what it learned about you</td></tr>
+      <tr><td>Scrolled Instagram Reels</td><td>Picked the next reel it predicts you won't skip</td></tr>
+      <tr><td>Paid the canteen with UPI</td><td>Checked in milliseconds whether the payment looks like fraud</td></tr>
+      <tr><td>Opened Google Maps</td><td>Predicted traffic and your arrival time</td></tr>
+      <tr><td>Typed a message</td><td>Suggested the next word before you typed it</td></tr>
+      <tr><td>Asked ChatGPT for help with an assignment</td><td>Generated an answer word by word</td></tr>
+    </tbody>
+  </table>
+  <p>You didn't see any robot. That's the thing about AI: <b>it's invisible, and it's everywhere.</b></p>
+
+  <h2>So what is AI, really?</h2>
+  <div class="callout def"><b>Artificial Intelligence</b> is a computer's ability to do things that normally need human thinking: recognizing faces, understanding language, making decisions, predicting what happens next.</div>
+
+  <h2>The big idea: rules vs learning</h2>
+  <div class="vs">
+    <div>
+      <h3>Traditional program</h3>
+      <p>Works like a recipe: the programmer writes step-by-step instructions, and the computer follows them exactly. A conventional calculator, for example, simply performs the operations it is programmed to do. It does not learn from experience or improve its performance on its own.</p>
+      <div class="flow"><span>Rules</span><i>+</i><span>Data</span><i>→</i><span>Answers</span></div>
+    </div>
+    <div class="ai">
+      <h3>AI</h3>
+      <p>Instead of writing every rule, we show it examples and it figures out the rules itself.</p>
+      <div class="flow"><span>Examples</span><i>+</i><span>Answers</span><i>→</i><span>Rules it learned</span></div>
+    </div>
+  </div>
+
+  <h3>Example: spotting spam in mail</h3>
+  <ul>
+    <li><b>Old way: write rules.</b> "If the email says 'lottery', mark it spam." Scammers just write "l0ttery". Rule broken.</li>
+    <li><b>AI way:</b> show the computer a million emails already labelled spam or not spam. It learns the patterns on its own, including ones no human thought of. New trick from scammers? Feed it new examples and it learns again.</li>
+  </ul>
+  <div class="callout"><b>Real talk:</b> that's why AI took over. The world is too messy for hand-written rules.</div>
+
+  <section class="quizwrap">
+    <h2>Try this: AI or Not AI? (10 min)</h2>
+    <p class="lead">Decide for each one. Tap <b>Yes</b> if you think it uses AI, or <b>No</b> if it doesn't. You'll see the answer straight away.</p>
+    <div class="board" aria-live="polite">
+      <div class="top"><span class="lab" id="prog">0 of 8 answered</span><span class="sc">Score <b id="score">0</b> / 8</span></div>
+      <div class="slots" id="slots"></div>
+    </div>
+    <ol class="list" id="list"></ol>
+    <section class="result" id="result" aria-live="polite">
+      <h2 id="rh" style="margin-top:0"></h2>
+      <p id="rmsg"></p>
+      <div class="rule"><strong>Answers:</strong> AI = 2, 4, 6, 8 (they learned from data). Not AI = 1, 3, 5, 7 (fixed rules).</div>
+      <button type="button" id="again">Try again</button>
+    </section>
+  </section>
+
+  <h2>Quick check</h2>
+  <div class="qc">
+    <label for="qa">In one line, what's the difference between a normal program and AI?</label>
+    <textarea id="qa" placeholder="Type your answer here, then compare it with ours."></textarea>
+    <div class="btns"><button type="button" id="reveal" aria-expanded="false" aria-controls="model">Show answer</button></div>
+    <div class="model" id="model"><b>Sample answer:</b> A normal program follows rules that a programmer wrote, while AI learns the rules by itself from examples (data).</div>
+  </div>
+</main>
+<script>
+
+{
+const I={
+calc:'<rect x="6" y="3" width="20" height="26" rx="3"/><rect x="9" y="6" width="14" height="6" rx="1"/><path d="M10 17h0M16 17h0M22 17h0M10 22h0M16 22h0M22 22h0M10 26h0M16 26h0"/>',
+tv:'<rect x="3" y="6" width="26" height="17" rx="2"/><path d="M11 28h10M13 11l6 3.5-6 3.5z"/>',
+light:'<rect x="11" y="2" width="10" height="24" rx="3"/><circle cx="16" cy="8" r="2.4"/><circle cx="16" cy="14" r="2.4"/><circle cx="16" cy="20" r="2.4"/><path d="M16 26v4"/>',
+trans:'<path d="M3 7h12M9 4v3M5 7c1 5 4 8 8 9M13 7c-1 4-4 8-8 9"/><path d="M17 28l5-13 5 13M19 23h6"/>',
+micro:'<rect x="2" y="6" width="28" height="20" rx="2"/><rect x="5" y="9" width="16" height="14" rx="1"/><circle cx="26" cy="12" r="1.6"/><path d="M24.5 17h3M24.5 20h3"/>',
+card:'<rect x="2" y="7" width="28" height="18" rx="3"/><path d="M2 12h28M6 20h7"/><path d="M22 17l5 5M27 17l-5 5"/>',
+lift:'<rect x="5" y="3" width="22" height="26" rx="2"/><path d="M16 3v26M10 12l2-3 2 3M18 9l2 3 2-3"/>',
+face:'<circle cx="16" cy="17" r="10"/><path d="M12 21c2 2 6 2 8 0"/><circle cx="12.5" cy="15" r="1"/><circle cx="19.5" cy="15" r="1"/><path d="M7 9l-2-5 6 3M25 9l2-5-6 3"/>'
+};
+const Q=[
+{t:'A calculator',s:'Working out 245 × 12',ic:'calc',ai:false,why:'It follows fixed maths rules. 2 + 2 is always 4, and it never learns anything new.'},
+{t:'Netflix suggesting a show',s:'"Because you watched…"',ic:'tv',ai:true,why:'It learns from what you and millions of similar viewers watched, and predicts what you will enjoy next.'},
+{t:'A traffic light that changes every 60 seconds',s:'Same timing, all day',ic:'light',ai:false,why:'It runs on a fixed timer. It does not look at the traffic or learn from it.'},
+{t:'Google Translate',s:'English to Tamil, Hindi, and more',ic:'trans',ai:true,why:'It learned language patterns from billions of translated sentences, so it can translate new ones it has never seen.'},
+{t:'A microwave\'s 2-minute timer',s:'Beep after 2:00',ic:'micro',ai:false,why:'It simply counts down the time you set. It does the same thing every single time.'},
+{t:'Your bank blocking a weird card payment',s:'"Was this you?" message',ic:'card',ai:true,why:'It learned your normal spending pattern, so it spots a payment that doesn\'t fit and flags it as possible fraud.'},
+{t:'A lift going to the floor you pressed',s:'Press 5, go to 5',ic:'lift',ai:false,why:'It follows a simple rule: go to the floor that was pressed. No learning involved.'},
+{t:'Snapchat or Instagram face filters',s:'Dog ears, glasses, makeup',ic:'face',ai:true,why:'It was trained on lots of face images to find your eyes, nose and mouth instantly, even as you move.'}
+];
+const list=document.getElementById('list'),slots=document.getElementById('slots'),res=document.getElementById('result');
+let ans=[];
+function render(){
+  ans=Q.map(()=>null);
+  list.innerHTML=Q.map((q,i)=>`<li class="card" id="c${i}">
+    <div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32">${I[q.ic]}</svg></div>
+    <div class="q">${i+1}. ${q.t}<small>${q.s}</small></div>
+    <div class="btns" role="group" aria-label="Is ${q.t} AI?">
+      <button type="button" data-i="${i}" data-v="1">Yes, it's AI</button>
+      <button type="button" data-i="${i}" data-v="0">No, not AI</button>
+    </div>
+    <div class="fb" id="f${i}" aria-live="polite"></div>
+  </li>`).join('');
+  slots.innerHTML=Q.map((_,i)=>`<span class="slot" id="s${i}"></span>`).join('');
+  res.classList.remove('show');
+  update();
+}
+function update(){
+  const n=ans.filter(a=>a!==null).length,sc=ans.filter(a=>a===true).length;
+  document.getElementById('prog').textContent=n+' of 8 answered';
+  document.getElementById('score').textContent=sc;
+  if(n===Q.length){
+    const msg=sc===8?['Perfect score!','You can spot AI like a pro.']:sc>=6?['Great job!','You clearly get the difference. Check the ones you missed above.']:sc>=4?['Good start!','Read the reasons above, then try again.']:['Keep going!','Read the reasons above. You\'ll get it on the next try.'];
+    document.getElementById('rh').textContent=sc+' / 8. '+msg[0];
+    document.getElementById('rmsg').textContent=msg[1];
+    res.classList.add('show');
+    res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+  }
+}
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const i=+b.dataset.i;if(ans[i]!==null)return;
+  const q=Q[i],said=b.dataset.v==='1',right=said===q.ai;
+  ans[i]=right;
+  const card=document.getElementById('c'+i);
+  card.querySelectorAll('button').forEach(x=>x.disabled=true);
+  b.classList.add('picked');
+  card.classList.add('done',right?'r':'w');
+  const f=document.getElementById('f'+i);
+  f.className='fb show '+(right?'r':'w');
+  f.innerHTML=`<strong>${right?'Correct!':'Not quite.'} ${q.ai?'This IS AI.':'This is NOT AI.'}</strong>${q.why}`;
+  document.getElementById('s'+i).classList.add(right?'r':'w');
+  update();
+});
+document.getElementById('again').addEventListener('click',()=>{render();document.querySelector('.quizwrap').scrollIntoView();});
+render();
+}
+
+{
+const r=document.getElementById('reveal'),m=document.getElementById('model');
+r.addEventListener('click',()=>{const o=m.classList.toggle('show');r.textContent=o?'Hide answer':'Show answer';r.setAttribute('aria-expanded',o);});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.5: AI at Work: Real Cases From Every Branch</title>
+<meta name="claude:search" content="A beginner lesson page for a Discover AI course module. It opens with a lesson video, then shows how AI is used in civil, mechanical, electrical, electronics and computer science engineering through tabs with animated illustrations, a note on the AlphaFold Nobel Prize, an animated smart-factory conveyor with five steps, upcoming lab cards, and a quick check where students pick their branch and note a problem AI could solve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly, plain-spoken lesson for first-year engineering students.
+IDEA: a tour of the campus departments: one tab per branch, each with its own little animated scene.
+PICTURE: branch scenes (drone over a bridge, spinning gear, solar panel, chip, feed) and a moving bottling line.
+COLOUR and TYPE: white, black, concrete planes, safety yellow accents; Hanken Grotesk (same as 1.1 to 1.4).
+LAYOUT: one reading column; video, branch tabs, Nobel band, smart factory, labs, quick check.
+*/
+
+
+
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#f1f1ee);--soft:light-dark(#5b5b57,#b3b3ad);--plane:light-dark(#ededea,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--ok:light-dark(#0f7a3d,#5fd08f);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{font-weight:700;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 24px;color:var(--soft);max-width:60ch}
+.board{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;display:grid;gap:14px;position:sticky;top:8px;z-index:2;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.board .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.board .lab{font-size:15px;opacity:.8}
+.board .sc{font-size:28px;font-weight:700;white-space:nowrap}
+.board .sc b{color:var(--yel)}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.slot{height:12px;border-radius:6px;background:color-mix(in srgb,var(--bg) 22%,transparent);transition:background .3s}
+.slot.r{background:var(--yel)}.slot.w{background:#ff8a80}
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.card{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;align-items:center}
+.ic{width:56px;height:56px;border-radius:12px;background:var(--bg);display:grid;place-items:center;grid-row:span 2;align-self:start}
+.ic svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.q{font-weight:700;font-size:19px;line-height:1.3}
+.q small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 22px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:var(--yel);color:#151515;border-color:#151515}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+button.picked{opacity:1;background:var(--ink);color:var(--bg)}
+.fb{grid-column:1/-1;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px;display:none}
+.fb.show{display:block;animation:pop .25s ease-out}
+.fb.r{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.w{background:var(--nobg);border-left:5px solid var(--no)}
+.fb strong{display:block;font-size:17px}
+.fb.r strong{color:var(--ok)}.fb.w strong{color:var(--no)}
+.card.done.r{border-color:var(--ok)}.card.done.w{border-color:var(--no)}
+.result{margin-top:28px;border-radius:14px;padding:24px;background:var(--yel);color:#151515;display:none}
+.result.show{display:block;animation:pop .3s ease-out}
+.result h2{margin:0 0 6px;font-size:32px;line-height:1.1}
+.result p{margin:8px 0}
+.rule{background:#151515;color:#fff;border-radius:10px;padding:14px 16px;margin:14px 0}
+.result button{border-color:#151515;background:#151515;color:#fff}
+.result button:hover{background:#fff;color:#151515}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fb.show,.result.show{animation:none}.slot{transition:none}}
+@media(max-width:600px){.card{grid-template-columns:44px minmax(0,1fr)}.ic{width:44px;height:44px}.ic svg{width:28px;height:28px}.q{font-size:18px}.btns button{flex:1}.board{top:4px;padding:14px 16px}.board .sc{font-size:24px}}
+
+.wrap{max-width:820px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+p{max-width:68ch}
+.obj{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0 8px}
+.obj h2{margin:0 0 8px;font-size:20px}
+.obj ul{margin:0;padding-left:1.2em}.obj li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--ink);color:var(--bg);font-weight:700}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+tbody tr:nth-child(even){background:var(--plane)}
+.callout{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.def{font-size:19px;font-weight:500}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.vs>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--plane)}
+.vs h3{margin:0 0 6px;font-size:18px}
+.vs .ai{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:15px}
+.flow span{border:1.5px solid currentColor;border-radius:8px;padding:3px 10px}
+.flow i{font-style:normal;opacity:.7}
+.qc{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin-top:16px}
+.qc label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;font:inherit;font-size:16px;min-height:80px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.model{display:none;margin-top:12px;background:var(--okbg);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px}
+.model.show{display:block;animation:pop .25s ease-out}
+.board{position:static}
+.quizwrap .board{position:sticky}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.vid{margin:20px 0 8px}
+.vid video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid p{font-size:15px;color:var(--soft);margin:8px 0 0}
+
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:46ch;text-wrap:balance}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;margin-top:18px}
+.dia{background:var(--plane);border:1px solid var(--line);border-radius:18px;padding:12px}
+.dia svg{width:100%;height:auto;display:block}
+.ring{transform-box:fill-box;transform-origin:center bottom;transform:scale(.2);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.2),opacity .5s,filter .3s}
+.dia.in .ring{transform:none;opacity:1}
+.dia.in .r2{transition-delay:.2s}.dia.in .r3{transition-delay:.4s}.dia.in .r4{transition-delay:.6s}
+.ring text{font:700 17px "Hanken Grotesk",system-ui,sans-serif}
+.ring small{font-size:12px}
+.dia.focus .ring{opacity:.35}.dia.focus .ring.on{opacity:1;filter:drop-shadow(0 4px 10px rgb(0 0 0/.25))}
+.dia .cap{font-size:14px;color:var(--soft);text-align:center;margin:6px 0 2px}
+.fms{display:grid;gap:10px}
+.fm{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;text-align:left;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);background:var(--plane);border-radius:14px}
+.fm:hover:not(:disabled){background:var(--plane);color:var(--ink);border-color:var(--ink)}
+.fm.on{border-color:var(--ink);box-shadow:inset 5px 0 0 var(--yel)}
+.fi{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none}
+.fi svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ft b{display:block;font-size:17px;line-height:1.3}.ft em{font-style:normal;font-size:14px;background:var(--yel);color:#151515;border-radius:6px;padding:1px 8px;display:inline-block;margin:3px 0}
+.ft span{display:block;font-size:15px}.ft small{display:block;font-size:14px;color:var(--soft);margin-top:3px}
+.remember{margin:22px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:19px;font-weight:500}
+.remember b{color:var(--yel)}
+.nvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.nvg>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--plane)}
+.nvg h3{margin:0 0 4px}.nvg p{margin:6px 0 0;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px}
+.tag.y{background:var(--ok);color:var(--bg)}.tag.n{background:var(--soft);color:var(--bg)}
+.nvg svg{width:100%;height:110px;display:block;margin:10px 0 4px}
+.nvg svg text{font:600 12px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.bz{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.bz li{display:flex;gap:12px;align-items:flex-start;background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .2s}
+.bz li:hover{transform:translateY(-2px)}
+.bz b{display:block;font-size:16px;line-height:1.3}.bz div span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chips button.picked{background:var(--yel);color:#151515;border-color:#151515}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.music:hover:not(:disabled){background:var(--yel);color:#151515}
+.music svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music.on .bars{display:flex}.music .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){.ring{transition:none}.music .bars i{animation:none;height:10px}.bz li{transition:none}}
+@media(max-width:700px){.fam{grid-template-columns:minmax(0,1fr)}.nvg{grid-template-columns:minmax(0,1fr)}}
+
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:46ch;text-wrap:balance}
+.fi{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none}
+.fi svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pipe{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.pipe::before{content:"";position:absolute;left:6%;right:6%;top:36px;height:4px;background:var(--line);border-radius:2px;z-index:0}
+.pipe .dot{position:absolute;top:30px;left:6%;width:16px;height:16px;border-radius:50%;background:var(--yel);border:2px solid #151515;z-index:1;animation:run 5s ease-in-out infinite}
+@keyframes run{0%{left:6%}85%,100%{left:calc(94% - 16px)}}
+.st{position:relative;z-index:2;background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start;animation:lit 5s ease-in-out infinite;animation-delay:calc(var(--i)*1.3s - .2s)}
+@keyframes lit{0%,15%{box-shadow:0 0 0 3px var(--yel)}25%,100%{box-shadow:none}}
+.st b{font-size:18px}.st small{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.st .ai{font-size:15px}.st .ex{font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+.types{display:grid;gap:16px;margin-top:16px}
+.ty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--plane);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ty h3{margin:0 0 4px;font-size:20px}.ty h3 em{font-style:normal;background:var(--yel);color:#151515;border-radius:6px;padding:0 8px;font-size:15px;margin-left:6px;white-space:nowrap}
+.ty p{margin:6px 0;font-size:16px}.ty .ind{font-size:15px;border-left:4px solid var(--ink);padding-left:10px;color:var(--soft)}
+.ty .ind b{color:var(--ink)}
+.ty svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px}
+.ty svg text{font:600 11px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.lf text{fill:#fff}
+.pt{fill:var(--soft);animation:grp 4s ease-in-out infinite alternate}
+@keyframes grp{0%,30%{fill:var(--soft)}70%,100%{fill:var(--c)}}
+.lab text{opacity:0;animation:lb 4s ease-in-out infinite alternate}@keyframes lb{0%,60%{opacity:0}100%{opacity:1}}
+.tries text{font-size:13px}.tries .win{fill:var(--ok);font-weight:700}
+.arm{transform-origin:50px 98px;animation:sw 3s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(4deg)}}
+.mango{background:var(--plane);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.mango svg{width:100%;height:auto;display:block}.mango .t{font:600 13px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}.mango .t2{font:700 13px "Hanken Grotesk",system-ui,sans-serif}
+.act{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin-top:14px}
+.act ol,.act ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.act label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--plane)}
+.act input{width:22px;height:22px;margin:2px 0 0;accent-color:#151515;flex:none}
+.act input:checked+span{text-decoration:line-through;color:var(--soft)}
+.act .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yel);color:#151515;font-size:14px;margin-right:8px}
+.act a{color:var(--ink);font-weight:700}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;background:var(--ink);color:var(--bg)!important;text-decoration:none}
+.go:hover{background:var(--yel);color:#151515!important}
+.prog{font-size:15px;color:var(--soft)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.map div{background:var(--bg);border-radius:10px;padding:10px;font-size:14px;color:#151515;background:#fff}
+.map b{display:block;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chips button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.chips button.bad{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pipe .dot,.st,.pt,.lab text,.arm{animation:none}.lab text{opacity:1}.pt{fill:var(--c)}}
+@media(max-width:760px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe::before,.pipe .dot{display:none}.ty{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:46ch;text-wrap:balance}
+.fi{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none}
+.fi svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.act{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin-top:14px}
+.act ol,.act ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.act label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--plane)}
+.act input{width:22px;height:22px;margin:2px 0 0;accent-color:#151515;flex:none}
+.act input:checked+span{text-decoration:line-through;color:var(--soft)}
+.act a{color:var(--ink);font-weight:700}
+.prog{font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chips button.picked{background:var(--yel);color:#151515;border-color:#151515}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 0;padding-bottom:4px}
+.tabs button{display:flex;align-items:center;gap:8px;flex:none;font-weight:700;border:2px solid var(--line);background:var(--plane);border-radius:12px 12px 0 0;padding:6px 14px 6px 6px}
+.tabs .fi{width:34px;height:34px;border-radius:8px}.tabs .fi svg{width:22px;height:22px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button[aria-selected=true] .fi{background:var(--yel)}.tabs button[aria-selected=true] .fi svg{stroke:#151515}
+.tabs button.seen:not([aria-selected=true])::after{content:"\2713";color:var(--ok);margin-left:2px}
+.panels{border:2px solid var(--ink);border-radius:0 14px 14px 14px;padding:18px 20px}
+.pn[hidden]{display:none}.pn{animation:pop .25s ease-out}
+.pnh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center}
+.bn{margin:0;font-size:15px;color:var(--soft);font-weight:700}.pnh h3{font-size:26px;line-height:1.15;margin:2px 0 0}
+.pnh svg{width:100%;height:auto;display:block;background:var(--plane);border-radius:12px}
+svg .t{font:600 12px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}svg .al{fill:#b3261e}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.pb{background:var(--plane);border-radius:12px;padding:12px 14px;font-size:16px}.pb small{display:block;font-weight:700;font-size:14px;color:var(--soft)}
+.pb.fix{background:#fff6a8;color:#151515}.pb.fix small{color:#5b5b57}
+.more{margin:8px 0 0;padding-left:1.2em}.more li{margin:6px 0}
+.drone{animation:fly 4s ease-in-out infinite alternate}@keyframes fly{from{transform:translateX(-50px)}to{transform:translateX(20px)}}
+.scan{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
+.spin{animation:rot 6s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.sun{animation:blink 3s ease-in-out infinite}.ping{animation:blink 1s steps(2) infinite}
+.feed{animation:up 2.4s ease-in-out infinite alternate}@keyframes up{from{opacity:.4}to{opacity:1}}
+.nobel{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px}
+.nobel p{margin:0}.nobel b{color:var(--yel)}.nobel svg{width:100%;height:auto}
+.prot{stroke-dasharray:420;animation:draw 4s ease-in-out infinite alternate}@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.fac{background:var(--plane);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;overflow:hidden}.fac svg{width:100%;height:auto;display:block}
+.bt{animation:belt 6s linear infinite}@keyframes belt{from{transform:translateX(-30px)}to{transform:translateX(520px)}}
+.flow5{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow5 li{background:var(--plane);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;animation:lit 10s infinite;animation-delay:calc(var(--i)*2s)}
+.flow5 li>b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);margin-bottom:6px}
+@keyframes lit{0%,18%{background:#fff6a8;color:#151515;border-color:#151515}22%,100%{}}
+.labs{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.labs li{display:grid;gap:8px;background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:14px}
+.labs b{display:block;font-size:17px;line-height:1.3}.labs span{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.drone,.scan,.spin,.sun,.ping,.feed,.prot,.bt,.flow5 li,.pn{animation:none}.prot{stroke-dashoffset:0}}
+@media(max-width:760px){.pnh,.pf{grid-template-columns:minmax(0,1fr)}.flow5{grid-template-columns:minmax(0,1fr)}.labs{grid-template-columns:minmax(0,1fr)}.nobel{grid-template-columns:minmax(0,1fr)}.nobel svg{max-width:180px}}
+.gd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.gd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Module 1: Discover AI</p>
+  <h1>1.5 AI at Work: Real Cases From Every Branch</h1>
+  <p class="meta">Read time: 8 min</p>
+
+  <figure class="vid" style="margin-inline:0">
+    <div class="gd"><iframe src="https://drive.google.com/file/d/1qrZkm-0VKaWi1MVMgPOGV55DIsPfxWqw/preview" title="Lesson 1.5 video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <p>Watch the video first, then read on. If the player doesn't load, <a href="https://drive.google.com/file/d/1qrZkm-0VKaWi1MVMgPOGV55DIsPfxWqw/view" target="_blank" rel="noopener">open the video on Google Drive</a>.</p>
+  </figure>
+
+  <p class="hook">AI isn't just a Computer Science thing. Here's what it's doing in your branch right now.</p>
+  <p><b>Find yours first, then read at least two others.</b></p>
+  <div class="tabs" role="tablist" aria-label="Engineering branches"><button type="button" role="tab" id="t-civil" aria-controls="p-civil" aria-selected="true" tabindex="0"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22h28M5 22V14M27 22V14M2 14c5-6 23-6 28 0M10 22v-6M16 22v-7M22 22v-6"/></svg></span><span>Civil</span></button><button type="button" role="tab" id="t-mech" aria-controls="p-mech" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/><circle cx="16" cy="16" r="9"/></svg></span><span>Mechanical</span></button><button type="button" role="tab" id="t-elec" aria-controls="p-elec" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg></span><span>Electrical</span></button><button type="button" role="tab" id="t-ece" aria-controls="p-ece" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2"/><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4"/></svg></span><span>Electronics</span></button><button type="button" role="tab" id="t-cs" aria-controls="p-cs" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M10 28h12M16 23v5M11 11l-3 3 3 3M21 11l3 3-3 3M17 10l-2 8"/></svg></span><span>Computer Science</span></button></div>
+  <div class="panels"><section class="pn" role="tabpanel" id="p-civil" aria-labelledby="t-civil" >
+<div class="pnh"><div><p class="bn">Civil</p><h3>The bridge that tells you it’s tired</h3></div><svg viewBox="0 0 260 130" aria-hidden="true"><path d="M0 110h260" stroke="var(--soft)" stroke-width="2"/><path d="M10 70h240" stroke="var(--ink)" stroke-width="6"/><path d="M20 70c35-40 75-40 110 0 35-40 75-40 110 0" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M50 70v40M130 70v40M210 70v40" stroke="var(--ink)" stroke-width="6"/><path d="M95 76l5 8-4 6 5 9" stroke="#b3261e" stroke-width="2.5" fill="none"/><rect class="scan" x="84" y="72" width="26" height="32" rx="4" fill="none" stroke="#ffe600" stroke-width="3"/><g class="drone"><rect x="78" y="14" width="30" height="8" rx="3" fill="var(--ink)"/><path d="M70 12h16M100 12h16" stroke="var(--ink)" stroke-width="3"/><circle cx="93" cy="26" r="4" fill="#ffe600"/></g></svg></div>
+<div class="pf"><div class="pb"><small>Problem</small>Inspecting thousands of bridges, tunnels and buildings by hand is slow, risky and easy to get wrong.</div><div class="pb fix"><small>AI fix</small>Drones photograph every surface. A computer-vision model flags cracks, rust and spalling, and engineers check only the flagged spots.</div></div>
+<ul class="more"><li><b>Also happening:</b> sensors on bridges record vibration all day; AI learns the bridge’s normal “heartbeat” and raises an alert when it changes.</li><li><b>Real case:</b> Google Maps uses AI (developed with DeepMind) to predict traffic. In 2020 it reported up to 50% more accurate arrival times in cities such as Berlin, Sydney and Tokyo.</li></ul></section><section class="pn" role="tabpanel" id="p-mech" aria-labelledby="t-mech" hidden>
+<div class="pnh"><div><p class="bn">Mechanical</p><h3>Fix it before it breaks</h3></div><svg viewBox="0 0 260 130" aria-hidden="true"><g class="spin" style="transform-origin:70px 65px"><circle cx="70" cy="65" r="34" fill="none" stroke="var(--ink)" stroke-width="10" stroke-dasharray="10 8"/><circle cx="70" cy="65" r="22" fill="var(--plane)" stroke="var(--ink)" stroke-width="3"/></g><circle cx="70" cy="65" r="6" fill="var(--ink)"/><path d="M130 65h12l6-14 8 30 7-22 5 10h10l5-6 6 12 6-26 7 30h10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="217" cy="51" r="11" fill="none" stroke="#b3261e" stroke-width="2.5"/><text x="185" y="118" class="t">early warning</text></svg></div>
+<div class="pf"><div class="pb"><small>Problem</small>A machine breaking down without warning can stop a whole production line.</div><div class="pb fix"><small>AI fix</small>Predictive maintenance. Sensors measure vibration, temperature and current. AI spots the tiny early signs of a failing bearing or motor weeks before it fails, so it’s fixed during a planned shutdown.</div></div>
+<ul class="more"><li><b>Real case:</b> aircraft-engine makers such as Rolls-Royce stream sensor data from engines in flight and analyse it to plan maintenance before problems grow.</li><li><b>Real case:</b> John Deere’s See &amp; Spray uses cameras and machine learning on farm sprayers to tell crops from weeds and spray only the weeds.</li></ul></section><section class="pn" role="tabpanel" id="p-elec" aria-labelledby="t-elec" hidden>
+<div class="pnh"><div><p class="bn">Electrical</p><h3>A smarter grid</h3></div><svg viewBox="0 0 260 130" aria-hidden="true"><circle class="sun" cx="40" cy="30" r="14" fill="#ffe600" stroke="#151515" stroke-width="2"/><g transform="translate(20,62) skewX(-15)"><rect width="80" height="44" fill="#1240e0" stroke="var(--ink)" stroke-width="2"/><path d="M20 0v44M40 0v44M60 0v44M0 22h80" stroke="#9fb6ff"/></g><path d="M60 106v16" stroke="var(--ink)" stroke-width="3"/><path d="M170 120l15-90 15 90M174 96h22M178 70h14M162 42h46" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M110 84c20-30 40-36 56-40" stroke="var(--ink)" stroke-dasharray="4 4" fill="none"/><path d="M210 44c20 6 30 20 40 40" stroke="var(--ink)" stroke-dasharray="4 4" fill="none"/></svg></div>
+<div class="pf"><div class="pb"><small>Problem</small>Solar and wind power change with the weather, but the grid has to stay perfectly balanced every second.</div><div class="pb fix"><small>AI fix</small>Models forecast electricity demand and solar output hours ahead, so operators can plan other sources in time. Neural networks also help solar panels track their maximum power point when clouds pass.</div></div>
+<ul class="more"><li><b>Real case:</b> Google DeepMind’s AI cut the energy used to cool Google’s data centres by up to 40% (2016), by learning how to run the cooling system better than fixed rules could.</li></ul></section><section class="pn" role="tabpanel" id="p-ece" aria-labelledby="t-ece" hidden>
+<div class="pnh"><div><p class="bn">Electronics</p><h3>Tiny chips, big brains</h3></div><svg viewBox="0 0 260 130" aria-hidden="true"><rect x="20" y="40" width="70" height="56" rx="10" fill="var(--plane)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="55" cy="68" r="14" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="55" y="114" class="t" text-anchor="middle">pump</text><g class="wave"><path d="M96 60c6-8 6 24 12 16s6-24 12-16 6 24 12 16" fill="none" stroke="var(--soft)" stroke-width="2"/></g><rect x="140" y="44" width="48" height="48" rx="6" fill="#151515"/><path d="M150 38v6M164 38v6M178 38v6M150 92v6M164 92v6M178 92v6" stroke="var(--ink)" stroke-width="2.5"/><text x="164" y="73" text-anchor="middle" fill="#ffe600" class="t">AI</text><path class="ping" d="M196 68h40" stroke="#b3261e" stroke-width="3" marker-end="url(#a5)"/><defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#b3261e"/></marker></defs><text x="216" y="60" class="t" text-anchor="middle">1 alert</text></svg></div>
+<div class="pf"><div class="pb"><small>Problem</small>Sending every sensor reading to the cloud uses battery, bandwidth and time.</div><div class="pb fix"><small>AI fix</small>TinyML and Edge AI. A small model runs right on the microcontroller. A pump sensor “listens” for an abnormal sound and sends just one alert instead of streaming data all day.</div></div>
+<ul class="more"><li><b>Also happening:</b> cameras with AI inspect every circuit board on a production line for missing parts and bad solder joints.</li></ul></section><section class="pn" role="tabpanel" id="p-cs" aria-labelledby="t-cs" hidden>
+<div class="pnh"><div><p class="bn">Computer Science</p><h3>The algorithm knows you</h3></div><svg viewBox="0 0 260 130" aria-hidden="true"><rect x="70" y="6" width="120" height="118" rx="14" fill="var(--plane)" stroke="var(--ink)" stroke-width="2.5"/><g class="feed" style="animation-delay:0.0s"><rect x="82" y="18" width="40" height="26" rx="4" fill="#ffe600"/><rect x="128" y="22" width="50" height="6" rx="3" fill="var(--soft)"/><rect x="128" y="33" width="34" height="6" rx="3" fill="var(--line)"/></g><g class="feed" style="animation-delay:0.4s"><rect x="82" y="52" width="40" height="26" rx="4" fill="#7aa7ff"/><rect x="128" y="56" width="50" height="6" rx="3" fill="var(--soft)"/><rect x="128" y="67" width="34" height="6" rx="3" fill="var(--line)"/></g><g class="feed" style="animation-delay:0.8s"><rect x="82" y="86" width="40" height="26" rx="4" fill="#ff8a80"/><rect x="128" y="90" width="50" height="6" rx="3" fill="var(--soft)"/><rect x="128" y="101" width="34" height="6" rx="3" fill="var(--line)"/></g><text x="200" y="40" class="t">Because you</text><text x="200" y="54" class="t">watched…</text></svg></div>
+<div class="pf"><div class="pb"><small>Problem</small>Millions of videos, songs and products. What should each person see?</div><div class="pb fix"><small>AI fix</small>Recommendation systems learn from what millions of people watch, skip and buy. That’s your YouTube home page and your Instagram feed.</div></div>
+<ul class="more"><li><b>Also happening:</b> banks and payment apps use AI to spot unusual transactions in milliseconds and block fraud.</li></ul></section></div>
+  <p class="prog" id="seen" aria-live="polite"></p>
+
+  <h2>Science: AI wins a Nobel</h2>
+  <div class="nobel">
+    <svg viewBox="0 0 160 120" aria-hidden="true"><path class="prot" d="M14 90c10-30 30-40 40-20s-10 40 10 40 20-60 40-60 10 30 30 20 10-40-4-50" fill="none" stroke="#ffe600" stroke-width="7" stroke-linecap="round"/><path d="M14 90c10-30 30-40 40-20s-10 40 10 40 20-60 40-60 10 30 30 20 10-40-4-50" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <p>Google DeepMind's <b>AlphaFold</b> predicts the 3D shape of proteins, a problem biologists had struggled with for 50 years. Its creators shared the <b>2024 Nobel Prize in Chemistry</b>. AI is now speeding up medicine and materials research.</p>
+  </div>
+
+  <h2>A day inside a smart factory</h2>
+  <p>Welcome to <b>Industry 4.0</b>, where machines, sensors and software all talk to each other.</p>
+  <div class="fac"><svg viewBox="0 0 520 150" role="img" aria-label="Bottles move along a conveyor under a sensor, a PLC-controlled filling valve and an AI camera">
+<rect x="0" y="104" width="520" height="14" rx="7" fill="var(--ink)"/><circle cx="14" cy="111" r="4" fill="var(--soft)"/><circle cx="56" cy="111" r="4" fill="var(--soft)"/><circle cx="98" cy="111" r="4" fill="var(--soft)"/><circle cx="140" cy="111" r="4" fill="var(--soft)"/><circle cx="182" cy="111" r="4" fill="var(--soft)"/><circle cx="224" cy="111" r="4" fill="var(--soft)"/><circle cx="266" cy="111" r="4" fill="var(--soft)"/><circle cx="308" cy="111" r="4" fill="var(--soft)"/><circle cx="350" cy="111" r="4" fill="var(--soft)"/><circle cx="392" cy="111" r="4" fill="var(--soft)"/><circle cx="434" cy="111" r="4" fill="var(--soft)"/><circle cx="476" cy="111" r="4" fill="var(--soft)"/><circle cx="518" cy="111" r="4" fill="var(--soft)"/>
+<g class="bt" style="animation-delay:0.0s"><rect x="0" y="62" width="22" height="40" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="2" y="70" width="18" height="30" rx="3" fill="#7aa7ff"/><rect x="6" y="54" width="10" height="9" fill="var(--ink)"/></g><g class="bt" style="animation-delay:-1.2s"><rect x="0" y="62" width="22" height="40" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="2" y="70" width="18" height="30" rx="3" fill="#7aa7ff"/><rect x="6" y="54" width="10" height="9" fill="var(--ink)"/></g><g class="bt" style="animation-delay:-2.4s"><rect x="0" y="62" width="22" height="40" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="2" y="88" width="18" height="12" rx="3" fill="#7aa7ff"/><rect x="6" y="54" width="10" height="9" fill="var(--ink)"/></g><g class="bt" style="animation-delay:-3.5999999999999996s"><rect x="0" y="62" width="22" height="40" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="2" y="70" width="18" height="30" rx="3" fill="#7aa7ff"/><rect x="6" y="54" width="10" height="9" fill="var(--ink)"/></g><g class="bt" style="animation-delay:-4.8s"><rect x="0" y="62" width="22" height="40" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="2" y="70" width="18" height="30" rx="3" fill="#7aa7ff"/><rect x="6" y="54" width="10" height="9" fill="var(--ink)"/></g>
+<g><rect x="90" y="8" width="40" height="28" rx="4" fill="var(--plane)" stroke="var(--ink)" stroke-width="2"/><text x="110" y="27" text-anchor="middle" class="t">Sensor</text><path d="M110 36v20" stroke="#ffe600" stroke-width="3" stroke-dasharray="3 3"/></g>
+<g><rect x="190" y="4" width="54" height="34" rx="4" fill="var(--plane)" stroke="var(--ink)" stroke-width="2"/><text x="217" y="26" text-anchor="middle" class="t">PLC valve</text><path d="M217 38v14" stroke="var(--ink)" stroke-width="5"/></g>
+<g><rect x="310" y="10" width="46" height="26" rx="6" fill="#151515"/><circle cx="333" cy="23" r="7" fill="#ffe600"/><text x="333" y="52" text-anchor="middle" class="t">AI camera</text></g>
+<g><rect x="420" y="6" width="90" height="40" rx="6" fill="var(--plane)" stroke="var(--ink)" stroke-width="2"/><text x="465" y="23" text-anchor="middle" class="t">Dashboard</text><text x="465" y="38" text-anchor="middle" class="t al">Valve 3 slowing</text></g>
+</svg></div>
+  <ol class="flow5"><li style="--i:0"><b>1</b><span>A <b>sensor</b> counts every bottle on the conveyor.</span></li><li style="--i:1"><b>2</b><span>A <b>PLC</b>, the factory’s control computer, runs the filling valves.</span></li><li style="--i:2"><b>3</b><span>A <b>camera with AI</b> checks every bottle and rejects any that are under-filled.</span></li><li style="--i:3"><b>4</b><span>Sensor data streams to an <b>AI model</b> that notices one valve is slowly getting slower.</span></li><li style="--i:4"><b>5</b><span>The <b>maintenance team</b> gets an alert on their dashboard and fixes it at the next break. No breakdown, no lost production.</span></li></ol>
+
+  <h2>Coming up in your labs</h2>
+  <p>You'll see this for real.</p>
+  <ul class="labs"><li><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="2"/><path d="M9 9h14M9 14h4M15 14h4M9 19h4M15 19h4M21 14v6"/></svg></span><div><b>Schneider Electric Automation Lab</b><span>Program a real PLC and an operator screen.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4.5"/></svg></span><div><b>SMC AIT-400 AI Lab</b><span>Watch AI vision and predictive maintenance run on industrial hardware.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24h15a6 6 0 000-12 8 8 0 00-15.5 2A5 5 0 009 24z"/></svg></span><div><b>IICT GmbH Online Lab</b><span>Connect devices, stream data and run Edge AI.</span></div></li></ul>
+
+  <h2>Quick check</h2>
+  <div class="qc">
+    <label id="qb">Pick your branch.</label>
+    <div class="chips" id="qchips" role="group" aria-labelledby="qb"><button type="button" data-k="Civil" aria-pressed="false">Civil</button><button type="button" data-k="Mechanical" aria-pressed="false">Mechanical</button><button type="button" data-k="Electrical" aria-pressed="false">Electrical</button><button type="button" data-k="Electronics" aria-pressed="false">Electronics</button><button type="button" data-k="Computer Science" aria-pressed="false">Computer Science</button><button type="button" data-k="Other" aria-pressed="false">Other</button></div>
+    <label for="idea" style="margin-top:10px">Name one problem in it you think AI could solve.</label>
+    <textarea id="idea" placeholder="For example: spotting leaks in water pipes from pressure readings."></textarea>
+    <p class="prog" id="saved" aria-live="polite">Keep it; it could become your capstone project. Your answer is saved on this device.</p>
+  </div>
+</main>
+
+<button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span id="mlab">Music: off</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<script>
+{
+
+/* branch tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')],seen=new Set(['civil']),seenEl=document.getElementById('seen');
+function pick(t,focus){
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  t.classList.add('seen');seen.add(t.id.slice(2));if(focus)t.focus();
+  seenEl.textContent='Branches read: '+seen.size+' of 5'+(seen.size>=3?'. Nice, you read at least two others!':'');
+}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{
+  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});
+tabs[0].classList.add('seen');seenEl.textContent='Branches read: 1 of 5';
+
+/* quick check, saved on this device */
+const K='l15-quick',qc=[...document.querySelectorAll('#qchips button')],idea=document.getElementById('idea'),sv=document.getElementById('saved');
+let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const mark=()=>qc.forEach(b=>{const on=b.dataset.k===st.b;b.classList.toggle('picked',on);b.setAttribute('aria-pressed',on)});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));sv.textContent='Saved. Keep it; it could become your capstone project.'}catch(e){}};
+if(st.t)idea.value=st.t;mark();
+document.getElementById('qchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.b=b.dataset.k;mark();save();});
+idea.addEventListener('input',()=>{st.t=idea.value;save();});
+
+/* light background music, made live in the browser (no audio file, no copyright) */
+const btn=document.getElementById('music'),lab=document.getElementById('mlab'),vid=document.getElementById('vid');
+let ctx=null,master=null,timer=null,want=false,step=0,next=0;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]]; /* Cmaj7, Am7, Fmaj7, G */
+const hz=m=>440*2**((m-69)/12);
+function note(m,t,d,v,type){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.4,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05);
+}
+function schedule(){
+  while(next<ctx.currentTime+1.2){
+    const c=chords[Math.floor(step/8)%4],beat=.42;
+    if(step%8===0){c.forEach(m=>note(m-12,next,beat*8,.05,'sine'));note(c[0]-24,next,beat*8,.07,'triangle');}
+    const arp=[0,1,2,3,2,1,2,3][step%8];
+    if(step%2===0||Math.random()<.4)note(c[arp]+12,next,beat*2.2,.035,'sine');
+    next+=beat;step++;
+  }
+}
+function start(){
+  try{
+    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.6;
+      const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;master.disconnect();master.connect(lp);lp.connect(ctx.destination);}
+    ctx.resume();next=ctx.currentTime+.1;
+    if(!timer)timer=setInterval(schedule,300);schedule();
+  }catch(e){lab.textContent='Music not available';}
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}if(ctx)ctx.suspend();}
+function show(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?(vid&&!vid.paused?'Music: paused for video':'Music: on'):'Music: off';}
+btn.addEventListener('click',()=>{want=!want;if(want&&(!vid||vid.paused))start();else stop();show();});
+if(vid){vid.addEventListener('play',()=>{stop();show()});
+  ['pause','ended'].forEach(ev=>vid.addEventListener(ev,()=>{if(want)start();show()}));}
+}
+</script>
+</body>
+</html>
