@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:09,020
+We have collected data, cleaned it, and analysed the numbers. But how can we
+
+3
+00:00:09,020 --> 00:00:11,556
+communicate our findings clearly?
+
+4
+00:00:11,836 --> 00:00:17,062
+The answer is data visualisation. Charts help us understand information
+
+5
+00:00:17,062 --> 00:00:22,804
+quickly and identify patterns that may not be obvious from a table of numbers.
+
+6
+00:00:23,404 --> 00:00:27,052
+Let us understand some commonly used charts.
+
+7
+00:00:27,332 --> 00:00:29,984
+If you want to show how electricity
+
+8
+00:00:29,984 --> 00:00:33,620
+consumption changes over time, use a line chart.
+
+9
+00:00:33,900 --> 00:00:39,080
+If you want to compare the average energy consumption of different building
+
+10
+00:00:39,080 --> 00:00:40,668
+types, use a bar chart.
+
+11
+00:00:40,948 --> 00:00:46,204
+If you want to understand how values are distributed, use a histogram.
+
+12
+00:00:46,484 --> 00:00:49,418
+If you want to identify the relationship
+
+13
+00:00:49,418 --> 00:00:53,012
+between two numerical values, use a scatter plot.
+
+14
+00:00:53,292 --> 00:00:58,530
+For example, we can compare the floor area of a building with its monthly
+
+15
+00:00:58,530 --> 00:01:00,252
+electricity consumption.
+
+16
+00:01:00,532 --> 00:01:05,970
+A box plot helps us understand the spread of values and identify possible
+
+17
+00:01:05,970 --> 00:01:08,428
+outliers across different groups.
+
+18
+00:01:08,708 --> 00:01:12,308
+A heatmap helps us visualise multiple correlations
+
+19
+00:01:12,308 --> 00:01:15,260
+at the same time using different colours.
+
+20
+00:01:15,860 --> 00:01:19,964
+Now, let us create a scatter plot using Python.
+
+21
+00:01:20,244 --> 00:01:25,620
+We will compare building floor area with monthly electricity consumption.
+
+22
+00:01:25,900 --> 00:01:30,460
+First, we use plt.scatter() to plot the data.
+
+23
+00:01:30,740 --> 00:01:35,900
+Next, we add labels to both axes, including their units.
+
+24
+00:01:36,180 --> 00:01:42,300
+We also provide a meaningful title and use plt.show() to display the chart.
+
+25
+00:01:42,580 --> 00:01:47,460
+When we observe the chart, we can investigate whether larger buildings
+
+26
+00:01:47,460 --> 00:01:49,900
+generally consume more electricity.
+
+27
+00:01:50,500 --> 00:01:55,252
+Remember three important rules when creating professional charts.
+
+28
+00:01:55,532 --> 00:01:59,684
+First, the title should communicate the main finding.
+
+29
+00:01:59,964 --> 00:02:04,380
+Second, both axes must have clear labels and units.
+
+30
+00:02:04,660 --> 00:02:08,689
+Third, avoid unnecessary decorations. Keep your
+
+31
+00:02:08,689 --> 00:02:11,860
+charts simple and easy to understand.
+
+32
+00:02:12,140 --> 00:02:17,468
+And remember, avoid misleading visuals such as 3D pie charts.
+
+33
+00:02:18,068 --> 00:02:20,540
+Now, it is your turn!
+
+34
+00:02:20,820 --> 00:02:22,929
+Create a bar chart showing the
+
+35
+00:02:22,929 --> 00:02:26,724
+average electricity consumption of each building type.
+
+36
+00:02:27,004 --> 00:02:32,020
+Practise creating charts and learn how to communicate data clearly.
+
+37
+00:02:32,300 --> 00:02:34,172
+Thank you!
+

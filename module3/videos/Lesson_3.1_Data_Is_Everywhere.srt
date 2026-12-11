@@ -1,0 +1,164 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:07,644
+Have you ever used Spotify to listen to your favourite songs?
+
+3
+00:00:07,924 --> 00:00:12,743
+At the end of every year, Spotify shows you something interesting called
+
+4
+00:00:12,743 --> 00:00:17,897
+Spotify Wrapped. It tells you your most-listened-to songs, favourite artists,
+
+5
+00:00:17,897 --> 00:00:21,244
+and how many minutes you spent listening to music.
+
+6
+00:00:21,524 --> 00:00:25,628
+But have you ever wondered how Spotify knows all this?
+
+7
+00:00:25,908 --> 00:00:29,652
+The answer is simple: DATA ANALYSIS!
+
+8
+00:00:29,932 --> 00:00:35,055
+Spotify collects information about your listening activities and converts that
+
+9
+00:00:35,055 --> 00:00:37,420
+information into meaningful results.
+
+10
+00:00:38,020 --> 00:00:44,068
+Data is not just used in music applications. It is everywhere!
+
+11
+00:00:44,348 --> 00:00:49,573
+For example, cricket teams analyse ball-by-ball data to understand players'
+
+12
+00:00:49,573 --> 00:00:52,220
+performance and plan their strategies.
+
+13
+00:00:52,500 --> 00:00:57,999
+Similarly, factories collect information from machines to identify problems
+
+14
+00:00:57,999 --> 00:01:00,492
+and prevent unexpected breakdowns.
+
+15
+00:01:00,772 --> 00:01:06,191
+Power companies analyse electricity meter readings to understand consumption
+
+16
+00:01:06,191 --> 00:01:08,188
+and plan electricity supply.
+
+17
+00:01:08,468 --> 00:01:14,889
+So, whether it is music, sports, manufacturing, or electricity, data helps us
+
+18
+00:01:14,889 --> 00:01:16,724
+make better decisions.
+
+19
+00:01:17,324 --> 00:01:21,500
+Now, let us understand what data actually means.
+
+20
+00:01:21,780 --> 00:01:25,308
+Data is a collection of recorded facts.
+
+21
+00:01:25,588 --> 00:01:28,689
+These facts can be in different forms,
+
+22
+00:01:28,689 --> 00:01:32,524
+such as numbers, text, images, or measurements.
+
+23
+00:01:32,804 --> 00:01:37,460
+Let's look at five important types of data used in engineering.
+
+24
+00:01:38,060 --> 00:01:44,189
+First, Tabular Data. This is information arranged in rows and columns, just
+
+25
+00:01:44,189 --> 00:01:50,400
+like an Excel sheet. For example, concrete testing results containing cement
+
+26
+00:01:50,400 --> 00:01:53,996
+quantity, water quantity, age, and strength.
+
+27
+00:01:54,276 --> 00:02:00,569
+Second, Time Series Data. These are values recorded over time. For example,
+
+28
+00:02:00,569 --> 00:02:05,772
+measuring the temperature of an industrial motor every second.
+
+29
+00:02:06,052 --> 00:02:12,927
+Third, Image Data. This consists of pictures made up of pixels. For example,
+
+30
+00:02:12,927 --> 00:02:17,812
+images of welding defects, cracks, and circuit boards.
+
+31
+00:02:18,092 --> 00:02:23,573
+Fourth, Text Data. This includes words and sentences, such as machine
+
+32
+00:02:23,573 --> 00:02:27,068
+maintenance reports and customer complaints.
+
+33
+00:02:27,348 --> 00:02:33,177
+Finally, Sensor or Signal Data. This consists of readings collected from
+
+34
+00:02:33,177 --> 00:02:35,363
+sensors, such as vibration,
+
+35
+00:02:35,363 --> 00:02:39,492
+electrical current, and accelerometer measurements.
+
+36
+00:02:40,092 --> 00:02:43,596
+Students, remember one important thing:
+
+37
+00:02:43,876 --> 00:02:48,388
+Data is everywhere, and it contains valuable information.
+
+38
+00:02:48,668 --> 00:02:53,563
+When we collect, analyse, and understand this data, we can use Artificial
+
+39
+00:02:53,563 --> 00:02:57,788
+Intelligence and Machine Learning to solve real-world problems.
+
+40
+00:02:58,068 --> 00:03:04,068
+So, always remember: Data is the foundation of Artificial Intelligence!
+
+41
+00:03:04,348 --> 00:03:06,220
+Thank you!
+
