@@ -1,0 +1,223 @@
+1
+00:00:00,600 --> 00:00:03,038
+Hello, students!
+
+2
+00:00:03,038 --> 00:00:05,787
+Let's test your Python knowledge.
+
+3
+00:00:05,787 --> 00:00:09,287
+Here are ten multiple choice questions.
+
+4
+00:00:09,287 --> 00:00:11,475
+For each one, pause the video,
+
+5
+00:00:11,475 --> 00:00:14,263
+choose your answer, then play to check.
+
+6
+00:00:15,582 --> 00:00:17,470
+Question 1.
+
+7
+00:00:17,470 --> 00:00:19,957
+What does print 10 percent 3 show?
+
+8
+00:00:20,876 --> 00:00:23,688
+The answer is B, 1.
+
+9
+00:00:23,688 --> 00:00:26,638
+The percent sign gives the remainder.
+
+10
+00:00:26,638 --> 00:00:30,526
+3 goes into 10 three times, with 1 left over.
+
+11
+00:00:31,850 --> 00:00:33,700
+Question 2.
+
+12
+00:00:33,700 --> 00:00:37,312
+What type is 25, written inside quotes?
+
+13
+00:00:38,224 --> 00:00:41,199
+The answer is C, str.
+
+14
+00:00:41,199 --> 00:00:45,711
+Anything inside quotes is text, even if it looks like a number.
+
+15
+00:00:47,038 --> 00:00:48,988
+Question 3.
+
+16
+00:00:48,988 --> 00:00:51,238
+Which is a valid variable name?
+
+17
+00:00:52,164 --> 00:00:55,876
+The answer is D, beam underscore length.
+
+18
+00:00:55,876 --> 00:00:58,464
+Names can't have spaces or hyphens,
+
+19
+00:00:58,464 --> 00:01:00,551
+and can't start with a number.
+
+20
+00:01:01,890 --> 00:01:03,790
+Question 4.
+
+21
+00:01:03,790 --> 00:01:06,102
+With temp equal to 78,
+
+22
+00:01:06,102 --> 00:01:09,427
+what does the motor code from lesson 2.2 print?
+
+23
+00:01:10,352 --> 00:01:13,339
+The answer is B, WARNING.
+
+24
+00:01:13,339 --> 00:01:17,514
+78 is greater than 70, but not greater than 90,
+
+25
+00:01:17,514 --> 00:01:19,489
+so the elif branch runs.
+
+26
+00:01:20,822 --> 00:01:22,809
+Question 5.
+
+27
+00:01:22,809 --> 00:01:26,034
+Which numbers does range 1 comma 4 give?
+
+28
+00:01:26,956 --> 00:01:30,731
+The answer is C: 1, 2 and 3.
+
+29
+00:01:30,731 --> 00:01:33,518
+range stops before the last number.
+
+30
+00:01:34,834 --> 00:01:36,834
+Question 6.
+
+31
+00:01:36,834 --> 00:01:39,259
+What does input always return?
+
+32
+00:01:40,176 --> 00:01:43,076
+The answer is B, text.
+
+33
+00:01:43,076 --> 00:01:47,363
+That's why we wrap it in float or int when we need a number.
+
+34
+00:01:48,702 --> 00:01:50,652
+Question 7.
+
+35
+00:01:50,652 --> 00:01:53,702
+If x is the list 4, 8, 15,
+
+36
+00:01:53,702 --> 00:01:56,914
+what is x minus 1, in square brackets?
+
+37
+00:01:57,836 --> 00:02:00,823
+The answer is C, 15.
+
+38
+00:02:00,823 --> 00:02:03,798
+Minus 1 always means the last item.
+
+39
+00:02:05,114 --> 00:02:06,976
+Question 8.
+
+40
+00:02:06,976 --> 00:02:10,276
+Which keyword sends a value back from a function?
+
+41
+00:02:11,200 --> 00:02:14,050
+The answer is C, return.
+
+42
+00:02:14,050 --> 00:02:17,300
+print only shows a value on screen.
+
+43
+00:02:17,300 --> 00:02:19,700
+return actually sends it back.
+
+44
+00:02:21,022 --> 00:02:22,897
+Question 9.
+
+45
+00:02:22,897 --> 00:02:24,922
+What's the best structure to look up
+
+46
+00:02:24,922 --> 00:02:27,372
+a material's density by its name?
+
+47
+00:02:28,308 --> 00:02:31,620
+The answer is B, a dictionary.
+
+48
+00:02:31,620 --> 00:02:35,596
+You look things up by name, like contacts in your phone.
+
+49
+00:02:36,906 --> 00:02:38,806
+Question 10.
+
+50
+00:02:38,806 --> 00:02:42,906
+What happens when you run 5, in quotes, plus 3?
+
+51
+00:02:43,832 --> 00:02:47,007
+The answer is C, a TypeError.
+
+52
+00:02:47,007 --> 00:02:49,894
+You can't add text and a number.
+
+53
+00:02:49,894 --> 00:02:53,095
+Convert first, with int or str.
+
+54
+00:02:54,422 --> 00:02:56,934
+How many did you get right?
+
+55
+00:02:56,934 --> 00:03:01,297
+Now try the interactive quiz on the Module 2 quiz page.
+
+56
+00:03:01,297 --> 00:03:05,060
+You have unlimited attempts, and your best score counts.

@@ -1,0 +1,103 @@
+1
+00:00:00,600 --> 00:00:04,237
+Welcome to Part B: fill in the blanks.
+
+2
+00:00:04,237 --> 00:00:06,013
+Pause after each question,
+
+3
+00:00:06,013 --> 00:00:09,450
+say or write your answer, then play to check.
+
+4
+00:00:10,782 --> 00:00:12,632
+Blank 1.
+
+5
+00:00:12,632 --> 00:00:16,720
+In Colab, you run a cell by pressing Shift plus what?
+
+6
+00:00:17,636 --> 00:00:19,174
+Enter!
+
+7
+00:00:19,174 --> 00:00:21,624
+Shift plus Enter runs the cell.
+
+8
+00:00:22,946 --> 00:00:24,721
+Blank 2.
+
+9
+00:00:24,721 --> 00:00:27,271
+2 double star 3 equals what?
+
+10
+00:00:28,192 --> 00:00:28,667
+8.
+
+11
+00:00:28,667 --> 00:00:31,167
+Double star means power.
+
+12
+00:00:31,167 --> 00:00:33,542
+2 times 2 times 2 is 8.
+
+13
+00:00:34,870 --> 00:00:36,732
+Blank 3.
+
+14
+00:00:36,732 --> 00:00:40,632
+To add an item to the end of a list, you use dot what?
+
+15
+00:00:41,556 --> 00:00:43,156
+append!
+
+16
+00:00:43,156 --> 00:00:46,931
+For example, playlist dot append, Levitating.
+
+17
+00:00:48,282 --> 00:00:50,082
+Blank 4.
+
+18
+00:00:50,082 --> 00:00:53,444
+Positions in a Python list start from which number?
+
+19
+00:00:54,368 --> 00:00:55,843
+Zero!
+
+20
+00:00:55,843 --> 00:00:58,643
+The first item is at position 0.
+
+21
+00:00:59,966 --> 00:01:01,916
+Blank 5.
+
+22
+00:01:01,916 --> 00:01:06,016
+To handle an error without crashing, use try and what?
+
+23
+00:01:06,916 --> 00:01:08,528
+except!
+
+24
+00:01:08,528 --> 00:01:12,591
+Try this, and if it breaks, do that instead of crashing.
+
+25
+00:01:13,906 --> 00:01:15,631
+Well done!
+
+26
+00:01:15,631 --> 00:01:18,681
+Next, Part C: match the following.

@@ -1,0 +1,251 @@
+1
+00:00:00,600 --> 00:00:03,038
+Hello, students!
+
+2
+00:00:03,038 --> 00:00:05,087
+It's project time.
+
+3
+00:00:05,087 --> 00:00:07,300
+You'll build a machine health checker,
+
+4
+00:00:07,300 --> 00:00:10,650
+the kind of logic real factories use.
+
+5
+00:00:10,650 --> 00:00:13,363
+It uses everything from this module.
+
+6
+00:00:14,694 --> 00:00:16,656
+Here's the mission.
+
+7
+00:00:16,656 --> 00:00:20,569
+A factory sends you a CSV file of machine readings:
+
+8
+00:00:20,569 --> 00:00:24,369
+the temperature, and the vibration, of each machine.
+
+9
+00:00:25,292 --> 00:00:29,729
+Some readings are broken, so your program must survive bad data.
+
+10
+00:00:30,658 --> 00:00:33,958
+Your program labels every machine as OK,
+
+11
+00:00:33,958 --> 00:00:37,520
+WATCH, or CRITICAL, and then prints a summary.
+
+12
+00:00:38,896 --> 00:00:40,696
+Step one.
+
+13
+00:00:40,696 --> 00:00:44,459
+In real life, the factory sends the file.
+
+14
+00:00:44,459 --> 00:00:48,358
+Here, we create a sample file ourselves.
+
+15
+00:00:48,358 --> 00:00:53,171
+First, import csv, Python's tool for CSV files.
+
+16
+00:00:54,102 --> 00:00:56,927
+The data is a list of rows.
+
+17
+00:00:56,927 --> 00:00:58,727
+The first row is the header:
+
+18
+00:00:58,727 --> 00:01:02,290
+machine, temperature, and vibration.
+
+19
+00:01:02,290 --> 00:01:04,552
+Then five machines.
+
+20
+00:01:04,552 --> 00:01:08,477
+Look at M3: its temperature says error.
+
+21
+00:01:08,477 --> 00:01:10,227
+That's our broken reading.
+
+22
+00:01:11,156 --> 00:01:15,344
+Then with open creates the file, machines.csv,
+
+23
+00:01:15,344 --> 00:01:18,856
+and the csv writer writes all the rows into it.
+
+24
+00:01:20,186 --> 00:01:24,686
+Step two: a function that decides the health status.
+
+25
+00:01:24,686 --> 00:01:27,611
+It takes the temperature and the vibration.
+
+26
+00:01:28,528 --> 00:01:31,853
+If the temperature is above 85 degrees,
+
+27
+00:01:31,853 --> 00:01:35,841
+or the vibration is above 7, it's CRITICAL.
+
+28
+00:01:35,841 --> 00:01:38,816
+The word or means: either one is enough.
+
+29
+00:01:39,702 --> 00:01:46,152
+Otherwise, above 70 degrees, or vibration above 5, means WATCH.
+
+30
+00:01:46,152 --> 00:01:48,252
+And everything else is OK.
+
+31
+00:01:49,572 --> 00:01:51,372
+Step three.
+
+32
+00:01:51,372 --> 00:01:54,372
+A dictionary will count the results.
+
+33
+00:01:54,372 --> 00:01:56,747
+Every status starts at zero.
+
+34
+00:01:57,674 --> 00:01:59,887
+We open the file.
+
+35
+00:01:59,887 --> 00:02:04,049
+csv.DictReader gives us each row as a dictionary,
+
+36
+00:02:04,049 --> 00:02:06,886
+so we can look up values by column name.
+
+37
+00:02:07,816 --> 00:02:11,991
+Inside try, we turn the readings into numbers.
+
+38
+00:02:11,991 --> 00:02:15,578
+If a reading is broken, except catches the ValueError,
+
+39
+00:02:15,578 --> 00:02:16,741
+prints a message,
+
+40
+00:02:16,741 --> 00:02:19,879
+and continue jumps straight to the next machine.
+
+41
+00:02:20,790 --> 00:02:25,265
+For good readings, our health function decides the status.
+
+42
+00:02:25,265 --> 00:02:28,665
+We add one to that count, and print the result.
+
+43
+00:02:29,588 --> 00:02:31,475
+Let's run it!
+
+44
+00:02:31,475 --> 00:02:33,463
+M1 is OK.
+
+45
+00:02:33,463 --> 00:02:35,563
+M2 is CRITICAL.
+
+46
+00:02:35,563 --> 00:02:38,438
+M3 has a bad reading, so it's skipped,
+
+47
+00:02:38,438 --> 00:02:40,463
+and the program keeps going.
+
+48
+00:02:41,386 --> 00:02:45,523
+M4 is on WATCH, and M5 is CRITICAL.
+
+49
+00:02:45,523 --> 00:02:50,624
+Finally, the summary: one OK, one WATCH, and two CRITICAL.
+
+50
+00:02:51,952 --> 00:02:53,927
+Want to level up?
+
+51
+00:02:53,927 --> 00:02:56,502
+Add three more machines of your own.
+
+52
+00:02:57,414 --> 00:03:01,601
+Add a third sensor, such as current in amps, to the rule.
+
+53
+00:03:02,516 --> 00:03:05,754
+And print which machine has the highest temperature.
+
+54
+00:03:07,082 --> 00:03:11,144
+Real talk: right now, you wrote the rule.
+
+55
+00:03:11,144 --> 00:03:14,582
+Above 85 degrees is critical.
+
+56
+00:03:14,582 --> 00:03:19,432
+In Module 4, you'll let the computer learn the rule from data.
+
+57
+00:03:19,432 --> 00:03:22,407
+That's the jump from programming to AI!
+
+58
+00:03:23,344 --> 00:03:25,957
+And in your IICT online lab,
+
+59
+00:03:25,957 --> 00:03:29,069
+you'll run Python on a connected remote device:
+
+60
+00:03:29,069 --> 00:03:32,606
+read live sensor values, store them in a list,
+
+61
+00:03:32,606 --> 00:03:36,694
+calculate the average, and flag abnormal readings.
+
+62
+00:03:36,694 --> 00:03:39,656
+Same skills, real hardware.
+
+63
+00:03:39,656 --> 00:03:40,819
+Well done!

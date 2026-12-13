@@ -1,0 +1,179 @@
+1
+00:00:00,600 --> 00:00:03,038
+Hello, students!
+
+2
+00:00:03,038 --> 00:00:06,025
+One variable holds one value.
+
+3
+00:00:06,025 --> 00:00:09,675
+But AI works with thousands of values.
+
+4
+00:00:09,675 --> 00:00:13,025
+Today, we learn two ways to store lots of data:
+
+5
+00:00:13,025 --> 00:00:14,800
+lists and dictionaries.
+
+6
+00:00:16,134 --> 00:00:19,197
+A list is like your music playlist.
+
+7
+00:00:19,197 --> 00:00:24,159
+It's ordered, and you can add, remove, or change songs.
+
+8
+00:00:24,159 --> 00:00:26,334
+Square brackets make a list.
+
+9
+00:00:27,260 --> 00:00:30,572
+.append() adds a song to the end of the list.
+
+10
+00:00:31,498 --> 00:00:34,048
+Now we have 4 songs.
+
+11
+00:00:34,048 --> 00:00:40,248
+And playlist[-1] gives the last song: Levitating.
+
+12
+00:00:41,160 --> 00:00:44,597
+Remember: playlist[0] is the first item,
+
+13
+00:00:44,597 --> 00:00:47,560
+because positions start at 0.
+
+14
+00:00:47,560 --> 00:00:50,410
+And minus 1 is always the last item.
+
+15
+00:00:51,726 --> 00:00:54,563
+Lists can hold numbers too.
+
+16
+00:00:54,563 --> 00:00:58,138
+Here are four loads on a beam, in kilonewtons.
+
+17
+00:00:59,060 --> 00:01:02,235
+Python has built-in tools for lists.
+
+18
+00:01:02,235 --> 00:01:06,535
+max gives the biggest load, 22.0.
+
+19
+00:01:06,535 --> 00:01:10,585
+min gives the smallest, 9.75.
+
+20
+00:01:10,585 --> 00:01:14,310
+And sum adds them all, 62.25.
+
+21
+00:01:15,578 --> 00:01:19,691
+A dictionary is like the contacts app on your phone.
+
+22
+00:01:19,691 --> 00:01:23,103
+You look things up by name, not by position.
+
+23
+00:01:24,016 --> 00:01:27,066
+Curly brackets make a dictionary.
+
+24
+00:01:27,066 --> 00:01:30,329
+Each entry is a pair: a key, like steel,
+
+25
+00:01:30,329 --> 00:01:35,691
+and a value, like 7850 kilograms per cubic metre.
+
+26
+00:01:36,630 --> 00:01:40,105
+To add a new entry, just assign it.
+
+27
+00:01:40,105 --> 00:01:44,280
+Now copper, 8960, is in the dictionary.
+
+28
+00:01:45,236 --> 00:01:49,461
+To look something up, use the key in square brackets.
+
+29
+00:01:49,461 --> 00:01:52,511
+The density of steel is 7850.
+
+30
+00:01:53,434 --> 00:01:57,159
+And this line finds the key with the biggest value.
+
+31
+00:01:57,159 --> 00:01:59,572
+The densest material is copper.
+
+32
+00:02:00,904 --> 00:02:05,066
+Here's a pro shortcut, called a list comprehension.
+
+33
+00:02:05,066 --> 00:02:07,366
+It builds a new list in one line.
+
+34
+00:02:08,286 --> 00:02:09,899
+Read it like English:
+
+35
+00:02:09,899 --> 00:02:15,274
+c times 9 by 5 plus 32, for each c in celsius.
+
+36
+00:02:15,274 --> 00:02:17,549
+A whole loop, in one line!
+
+37
+00:02:18,476 --> 00:02:24,314
+The result: 68, 77, and 86 degrees Fahrenheit.
+
+38
+00:02:25,658 --> 00:02:27,358
+Quick check!
+
+39
+00:02:27,358 --> 00:02:30,458
+To store each student's marks by roll number,
+
+40
+00:02:30,458 --> 00:02:33,820
+would you use a list, or a dictionary?
+
+41
+00:02:33,820 --> 00:02:35,145
+Pause and think.
+
+42
+00:02:36,064 --> 00:02:37,939
+A dictionary!
+
+43
+00:02:37,939 --> 00:02:42,214
+The roll number is the key, and the marks are the value.
+
+44
+00:02:42,214 --> 00:02:45,751
+You look up by name, not by position.
+
+45
+00:02:45,751 --> 00:02:47,714
+See you in the next lesson!

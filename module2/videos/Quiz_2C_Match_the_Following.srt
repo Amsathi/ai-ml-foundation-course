@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:04,213
+Welcome to Part C: match the following.
+
+2
+00:00:04,213 --> 00:00:07,837
+Five Python words and symbols, and five meanings.
+
+3
+00:00:09,174 --> 00:00:11,662
+Here are the two columns.
+
+4
+00:00:11,662 --> 00:00:12,724
+Pause the video,
+
+5
+00:00:12,724 --> 00:00:17,224
+and match each item in column A with its meaning in column B.
+
+6
+00:00:17,224 --> 00:00:19,537
+Then play to see the answers.
+
+7
+00:00:20,868 --> 00:00:22,606
+Let's check.
+
+8
+00:00:22,606 --> 00:00:26,193
+One: for repeats code for each item.
+
+9
+00:00:26,193 --> 00:00:27,356
+That's b.
+
+10
+00:00:28,274 --> 00:00:31,199
+Two: if makes a decision.
+
+11
+00:00:31,199 --> 00:00:32,337
+That's c.
+
+12
+00:00:33,256 --> 00:00:37,319
+Three: def defines a reusable function.
+
+13
+00:00:37,319 --> 00:00:38,531
+That's a.
+
+14
+00:00:39,462 --> 00:00:45,275
+Four: curly brackets with steel, 7850, is a dictionary.
+
+15
+00:00:45,275 --> 00:00:47,700
+Key and value pairs.
+
+16
+00:00:47,700 --> 00:00:48,837
+That's e.
+
+17
+00:00:49,748 --> 00:00:55,161
+And five: square brackets with 1, 2, 3, is a list.
+
+18
+00:00:55,161 --> 00:00:56,336
+That's d.
+
+19
+00:00:57,650 --> 00:00:59,875
+Congratulations!
+
+20
+00:00:59,875 --> 00:01:02,313
+You've finished Module 2.
+
+21
+00:01:02,313 --> 00:01:06,488
+Take the full interactive quiz on the Module 2 quiz page.
+
+22
+00:01:06,488 --> 00:01:08,925
+Your best score counts.
+
+23
+00:01:08,925 --> 00:01:10,788
+See you in Module 3!

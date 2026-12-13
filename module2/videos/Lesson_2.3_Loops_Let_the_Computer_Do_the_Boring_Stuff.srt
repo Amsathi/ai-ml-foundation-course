@@ -1,0 +1,227 @@
+1
+00:00:00,600 --> 00:00:03,038
+Hello, students!
+
+2
+00:00:03,038 --> 00:00:04,888
+Computers never get bored,
+
+3
+00:00:04,888 --> 00:00:07,888
+and they never get tired of repeating.
+
+4
+00:00:07,888 --> 00:00:11,450
+A loop runs the same code again and again.
+
+5
+00:00:11,450 --> 00:00:12,775
+Let's see how.
+
+6
+00:00:14,094 --> 00:00:17,169
+Here are five temperature readings from a motor,
+
+7
+00:00:17,169 --> 00:00:18,631
+stored in a list.
+
+8
+00:00:19,556 --> 00:00:22,143
+We start a running total at zero.
+
+9
+00:00:23,074 --> 00:00:24,874
+Now the loop.
+
+10
+00:00:24,874 --> 00:00:28,086
+for r in readings means: take each reading,
+
+11
+00:00:28,086 --> 00:00:30,624
+one by one, and call it r.
+
+12
+00:00:31,536 --> 00:00:34,474
+For each reading, the indented line runs,
+
+13
+00:00:34,474 --> 00:00:36,849
+and adds r to the total.
+
+14
+00:00:36,849 --> 00:00:40,461
+Five readings, so this line runs five times.
+
+15
+00:00:41,390 --> 00:00:42,540
+After the loop,
+
+16
+00:00:42,540 --> 00:00:46,903
+we divide the total by the number of readings, using len.
+
+17
+00:00:46,903 --> 00:00:50,190
+The average is 34.28 degrees.
+
+18
+00:00:51,524 --> 00:00:55,287
+Now let's loop again, and look for trouble.
+
+19
+00:00:55,287 --> 00:00:58,924
+Is any reading more than 1.2 times the average?
+
+20
+00:00:59,842 --> 00:01:04,605
+1.2 times 34.28 is about 41.
+
+21
+00:01:04,605 --> 00:01:09,355
+Only one reading is above that: 45.0.
+
+22
+00:01:09,355 --> 00:01:12,404
+So we get ALERT 45.0.
+
+23
+00:01:13,320 --> 00:01:16,057
+Real talk: this is a baby version of
+
+24
+00:01:16,057 --> 00:01:19,082
+what real factory monitoring does.
+
+25
+00:01:19,082 --> 00:01:21,707
+Spot the reading that's way off normal,
+
+26
+00:01:21,707 --> 00:01:23,945
+before the machine breaks down.
+
+27
+00:01:25,278 --> 00:01:28,053
+What if you just want to count?
+
+28
+00:01:28,053 --> 00:01:29,865
+Use range.
+
+29
+00:01:29,865 --> 00:01:33,965
+range(1, 4) gives 1, 2 and 3.
+
+30
+00:01:33,965 --> 00:01:36,440
+It stops before the last number.
+
+31
+00:01:37,364 --> 00:01:41,701
+So for floor 1, the load is 120 kilonewtons.
+
+32
+00:01:42,634 --> 00:01:45,434
+Floor 2, 240.
+
+33
+00:01:45,434 --> 00:01:48,771
+And floor 3, 360.
+
+34
+00:01:48,771 --> 00:01:51,871
+Three floors, and the loop stops.
+
+35
+00:01:51,871 --> 00:01:54,146
+The number 4 is never used.
+
+36
+00:01:55,480 --> 00:01:59,617
+A while loop repeats as long as something is true.
+
+37
+00:01:59,617 --> 00:02:04,492
+A water tank starts empty, at zero litres, at minute zero.
+
+38
+00:02:05,406 --> 00:02:08,256
+While the level is below 1000 litres,
+
+39
+00:02:08,256 --> 00:02:12,994
+the pump adds 150 litres, and one more minute passes.
+
+40
+00:02:13,940 --> 00:02:17,752
+After 6 minutes we have 900 litres.
+
+41
+00:02:17,752 --> 00:02:21,627
+Still below 1000, so one more round.
+
+42
+00:02:21,627 --> 00:02:25,502
+After 7 minutes, we have 1050 litres.
+
+43
+00:02:25,502 --> 00:02:28,853
+Now the condition is False, and the loop stops.
+
+44
+00:02:29,770 --> 00:02:33,095
+Plot twist: if the condition never becomes False,
+
+45
+00:02:33,095 --> 00:02:35,358
+the loop runs forever.
+
+46
+00:02:35,358 --> 00:02:39,820
+If Colab seems to hang, press the stop button next to the cell.
+
+47
+00:02:41,152 --> 00:02:42,852
+Quick check!
+
+48
+00:02:42,852 --> 00:02:46,540
+What numbers does range 2 comma 6 give?
+
+49
+00:02:46,540 --> 00:02:47,865
+Pause and think.
+
+50
+00:02:48,798 --> 00:02:52,623
+The answer is 2, 3, 4 and 5.
+
+51
+00:02:52,623 --> 00:02:56,348
+It starts at 2, and stops just before 6.
+
+52
+00:02:57,660 --> 00:02:59,373
+Your turn!
+
+53
+00:02:59,373 --> 00:03:04,873
+Print the 7 times table, from 7 times 1 up to 7 times 10.
+
+54
+00:03:04,873 --> 00:03:09,248
+Hint: use a for loop with range 1 comma 11.
+
+55
+00:03:09,248 --> 00:03:11,097
+Why 11?
+
+56
+00:03:11,097 --> 00:03:14,773
+Because range stops before the last number.
+
+57
+00:03:14,773 --> 00:03:16,060
+Happy looping!
