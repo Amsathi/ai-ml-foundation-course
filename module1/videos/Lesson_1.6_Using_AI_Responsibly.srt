@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:06,806
+Artificial Intelligence is powerful. It can help us learn, work and solve complex problems.
+
+2
+00:00:07,086 --> 00:00:12,172
+But does that mean we should trust everything AI produces? Absolutely not!
+
+3
+00:00:12,722 --> 00:00:16,566
+Let's understand four important risks of using AI.
+
+4
+00:00:16,846 --> 00:00:23,595
+First, AI can be biased. Imagine a company using AI to select candidates for a job.
+
+5
+00:00:23,875 --> 00:00:30,814
+If the training data mostly contains applications from men, the AI may unfairly favour male candidates.
+
+6
+00:00:31,094 --> 00:00:36,925
+This is called AI bias. AI can learn unfair patterns from the data we provide.
+
+7
+00:00:37,205 --> 00:00:47,999
+Second, AI can give false information. Sometimes, tools like ChatGPT generate answers that sound very confident but are actually incorrect.
+
+8
+00:00:48,279 --> 00:00:58,299
+These made-up responses are called hallucinations. So, always verify important facts, calculations, technical information and references.
+
+9
+00:00:58,579 --> 00:01:04,117
+Third, AI can create fake content. Have you heard of deepfakes?
+
+10
+00:01:04,397 --> 00:01:12,048
+AI can generate realistic-looking videos, images and voices of people saying things they never actually said.
+
+11
+00:01:12,328 --> 00:01:17,451
+Before believing or sharing shocking content, check whether it is genuine.
+
+12
+00:01:17,731 --> 00:01:28,987
+Fourth, protect your personal information. Never enter passwords, Aadhaar numbers, confidential documents or sensitive project information into public AI tools.
+
+13
+00:01:29,267 --> 00:01:31,117
+Always think about your data privacy.
+
+14
+00:01:31,667 --> 00:01:34,233
+Now, let's clear up a few common myths.
+
+15
+00:01:34,513 --> 00:01:38,939
+AI does not think or feel like humans. It can make mistakes.
+
+16
+00:01:39,219 --> 00:01:41,517
+It will not simply replace every engineer,
+
+17
+00:01:41,797 --> 00:01:45,788
+and you do not need to be a coding expert to start learning AI.
+
+18
+00:01:46,338 --> 00:01:54,558
+In fact, engineers who understand how to use AI responsibly will have valuable opportunities across different industries.
+
+19
+00:01:54,838 --> 00:02:02,099
+You could become a Machine Learning Engineer, Data Analyst, Computer Vision Engineer or Industrial AI Engineer.
+
+20
+00:02:02,649 --> 00:02:04,311
+Remember three golden rules:
+
+21
+00:02:04,591 --> 00:02:07,648
+Verify important AI outputs,
+
+22
+00:02:07,928 --> 00:02:10,346
+question suspicious content
+
+23
+00:02:10,626 --> 00:02:12,633
+and protect your personal data.
+
+24
+00:02:13,183 --> 00:02:18,361
+AI is a powerful tool. Use it wisely, responsibly and ethically!

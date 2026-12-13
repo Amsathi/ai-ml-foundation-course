@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:01,939
+Hello, students!
+
+2
+00:00:02,219 --> 00:00:08,309
+Now that we have completed Module 1, it's time to test your understanding of Artificial Intelligence.
+
+3
+00:00:08,859 --> 00:00:16,888
+In this quiz, you will answer 10 multiple-choice questions covering the important concepts we have learned in this module.
+
+4
+00:00:17,168 --> 00:00:21,167
+Let's quickly understand what you need to know before attempting the quiz.
+
+5
+00:00:21,717 --> 00:00:30,366
+First, remember that Artificial Intelligence means making computers perform tasks that normally require human intelligence.
+
+6
+00:00:30,646 --> 00:00:38,414
+Machine Learning is a part of AI where computers learn patterns from examples rather than depending only on manually written rules.
+
+7
+00:00:38,964 --> 00:00:42,666
+Next, understand the basic machine learning process:
+
+8
+00:00:42,946 --> 00:00:48,909
+We start with Data, use it for Training, develop a Model, and finally generate a Prediction.
+
+9
+00:00:49,459 --> 00:00:53,958
+You should also know that ChatGPT is an example of Generative AI.
+
+10
+00:00:54,238 --> 00:00:58,505
+Today's AI systems mainly belong to Narrow AI.
+
+11
+00:00:58,785 --> 00:01:06,207
+Artificial General Intelligence, which can perform any intellectual task like a human, has not yet been achieved.
+
+12
+00:01:06,757 --> 00:01:10,596
+Now, let's understand the three important types of learning.
+
+13
+00:01:10,876 --> 00:01:14,458
+Supervised Learning: learning from labelled examples.
+
+14
+00:01:14,738 --> 00:01:20,982
+Unsupervised Learning: finding hidden patterns or groups in data without predefined labels.
+
+15
+00:01:21,262 --> 00:01:26,692
+Reinforcement Learning: learning through trial and error using rewards and feedback.
+
+16
+00:01:27,242 --> 00:01:35,869
+In industrial applications, AI helps predict machine failures using sensor data. This is called Predictive Maintenance.
+
+17
+00:01:36,149 --> 00:01:46,789
+Another important concept is AI Hallucination. This happens when an AI system generates information that sounds correct but is actually false or made up.
+
+18
+00:01:47,339 --> 00:01:56,491
+Finally, remember why AI has grown rapidly: huge amounts of data, powerful computing hardware, and improved algorithms.
+
+19
+00:01:57,041 --> 00:02:00,380
+Your quiz contains 10 multiple-choice questions.
+
+20
+00:02:00,660 --> 00:02:08,464
+You can attempt it as many times as you want. The options will be shuffled each time, and your best score will be counted.
+
+21
+00:02:08,744 --> 00:02:13,205
+So, read every question carefully before selecting your answer.
+
+22
+00:02:13,755 --> 00:02:17,885
+Don't just memorise the answers. Understand the concepts.
+
+23
+00:02:18,165 --> 00:02:22,955
+Take the quiz, check your understanding, and aim for your best score.
+
+24
+00:02:23,235 --> 00:02:25,996
+All the best, students! Let's get started!

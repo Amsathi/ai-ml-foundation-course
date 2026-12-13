@@ -1,0 +1,135 @@
+1
+00:00:00,000 --> 00:00:01,939
+Hello, students!
+
+2
+00:00:02,489 --> 00:00:09,954
+You may have heard these four terms many times: Artificial Intelligence, Machine Learning, Deep Learning and Generative AI.
+
+3
+00:00:10,234 --> 00:00:11,878
+But are they all the same?
+
+4
+00:00:12,158 --> 00:00:13,372
+Not exactly!
+
+5
+00:00:13,652 --> 00:00:19,658
+Think of them as members of one big family. Let us understand how they are connected.
+
+6
+00:00:20,208 --> 00:00:25,163
+First, Artificial Intelligence, or AI. AI is the biggest family.
+
+7
+00:00:25,163 --> 00:00:36,542
+It refers to computers performing tasks that normally require human intelligence, such as recognising faces, making decisions and solving problems.
+
+8
+00:00:36,822 --> 00:00:49,195
+Second, Machine Learning, or ML. Machine Learning is a part of AI. Here, computers learn patterns from data instead of depending only on fixed instructions.
+
+9
+00:00:49,475 --> 00:00:54,319
+For example, Netflix recommending movies based on your viewing history.
+
+10
+00:00:54,599 --> 00:01:05,898
+Third, Deep Learning, or DL. Deep Learning is a part of Machine Learning. It uses artificial neural networks with multiple layers to learn complex patterns.
+
+11
+00:01:06,178 --> 00:01:09,985
+For example, face recognition and voice assistants.
+
+12
+00:01:10,265 --> 00:01:23,329
+Finally, Generative AI, or GenAI. Generative AI uses deep learning models to create new content, such as text, images, music and computer code.
+
+13
+00:01:23,609 --> 00:01:26,867
+ChatGPT is a popular example.
+
+14
+00:01:27,147 --> 00:01:34,641
+Remember this relationship: Every Generative AI belongs to Deep Learning, every Deep Learning method belongs to Machine Learning,
+
+15
+00:01:34,641 --> 00:01:38,649
+and every Machine Learning method belongs to Artificial Intelligence.
+
+16
+00:01:39,199 --> 00:01:42,656
+Now, let us understand two more important terms.
+
+17
+00:01:42,936 --> 00:01:46,606
+Narrow AI is designed to perform a specific task.
+
+18
+00:01:46,886 --> 00:01:54,783
+For example, face recognition can recognise your face, but it cannot independently drive a car or write an assignment.
+
+19
+00:01:55,063 --> 00:02:00,089
+Almost all AI systems we use today are examples of Narrow AI.
+
+20
+00:02:00,369 --> 00:02:10,399
+General AI, also called AGI, refers to a hypothetical AI system that could perform a wide range of intellectual tasks at a human-like level.
+
+21
+00:02:10,679 --> 00:02:13,877
+True AGI has not yet been achieved.
+
+22
+00:02:14,427 --> 00:02:17,824
+You will also hear some important AI-related terms.
+
+23
+00:02:18,104 --> 00:02:22,860
+Data Science means finding useful information and insights from data.
+
+24
+00:02:23,140 --> 00:02:27,345
+Computer Vision helps computers understand images and videos.
+
+25
+00:02:27,625 --> 00:02:35,403
+NLP, or Natural Language Processing, helps computers understand and generate human language.
+
+26
+00:02:35,683 --> 00:02:42,911
+LLM, or Large Language Model, is a type of AI model trained to understand and generate language.
+
+27
+00:02:43,191 --> 00:02:48,942
+Robotics combines machines, sensors and control systems to perform physical tasks.
+
+28
+00:02:49,222 --> 00:02:54,399
+IoT connects everyday devices and machines through the internet.
+
+29
+00:02:54,679 --> 00:03:01,556
+And Edge AI means running AI directly on devices instead of depending entirely on cloud computing.
+
+30
+00:03:02,106 --> 00:03:05,750
+Excellent, students! Let's finish with a quick question.
+
+31
+00:03:06,030 --> 00:03:12,180
+Is ChatGPT Artificial Intelligence, Machine Learning, Deep Learning or Generative AI?
+
+32
+00:03:13,060 --> 00:03:14,903
+The answer is all four!
+
+33
+00:03:15,183 --> 00:03:20,036
+Remember, these technologies are connected, but each has a different role.
+
+34
+00:03:20,586 --> 00:03:24,873
+Keep exploring, keep learning, and see you in the next lesson!

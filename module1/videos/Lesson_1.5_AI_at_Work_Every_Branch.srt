@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:06,963
+Do you think Artificial Intelligence is useful only for Computer Science students? Absolutely not!
+
+2
+00:00:07,243 --> 00:00:13,513
+AI is transforming almost every engineering branch. Let's look at some real-world examples.
+
+3
+00:00:14,063 --> 00:00:20,660
+First, Civil Engineering. Imagine inspecting hundreds of bridges for cracks and damage.
+
+4
+00:00:20,940 --> 00:00:32,704
+Instead of checking everything manually, drones capture images, and AI identifies possible cracks or structural damage. Engineers can then focus on areas that need attention.
+
+5
+00:00:32,984 --> 00:00:42,116
+Next, Mechanical Engineering. What if a machine could tell us that it is going to fail before it actually breaks? That's called predictive maintenance.
+
+6
+00:00:42,396 --> 00:00:56,289
+AI analyses vibration, temperature and other sensor data to identify early signs of machine failure. Companies such as Rolls-Royce use engine data to support maintenance planning.
+
+7
+00:00:56,569 --> 00:01:07,076
+In Electrical Engineering, AI helps predict electricity demand and renewable energy production. This helps operators manage the power grid more efficiently.
+
+8
+00:01:07,356 --> 00:01:16,918
+In Electronics Engineering, TinyML and Edge AI allow small AI models to run directly on devices such as microcontrollers.
+
+9
+00:01:17,198 --> 00:01:24,335
+For example, a sensor can identify abnormal machine sounds without continuously sending all its data to the cloud.
+
+10
+00:01:24,615 --> 00:01:35,995
+For Computer Science students, AI powers recommendation systems on YouTube and Instagram. It also helps banks identify suspicious transactions and prevent fraud.
+
+11
+00:01:36,275 --> 00:01:39,483
+And here's something exciting for Science students.
+
+12
+00:01:39,483 --> 00:01:49,232
+Google DeepMind's AlphaFold predicts protein structures and contributed to a major scientific breakthrough recognised by the 2024 Nobel Prize in Chemistry.
+
+13
+00:01:49,782 --> 00:01:52,141
+Now, imagine a smart factory.
+
+14
+00:01:52,421 --> 00:02:03,089
+Sensors collect information, PLCs control machines, AI cameras inspect products, and dashboards alert maintenance teams when something goes wrong.
+
+15
+00:02:03,369 --> 00:02:06,728
+This is Industry 4.0 in action.
+
+16
+00:02:07,278 --> 00:02:18,388
+In your upcoming labs, you will experience these technologies through the Schneider Electric Automation Lab, SMC AIT-400 AI Lab and IICT Online Lab.
+
+17
+00:02:18,938 --> 00:02:23,123
+Remember: AI is not limited to one branch.
+
+18
+00:02:23,403 --> 00:02:28,580
+Every engineering student can use AI to solve real-world problems.
+
+19
+00:02:29,130 --> 00:02:36,507
+Your challenge: Think about your own engineering branch. What is one problem that AI could solve?
+
+20
+00:02:37,287 --> 00:02:39,888
+That idea could become your future project!

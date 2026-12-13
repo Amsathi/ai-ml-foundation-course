@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:07,588
+Have you ever wondered how a computer learns to recognise a fruit or identify a defective product?
+
+2
+00:00:07,868 --> 00:00:10,223
+Let's understand this with a simple example.
+
+3
+00:00:10,773 --> 00:00:17,032
+Imagine we want to train an AI system to identify good and defective products in a factory.
+
+4
+00:00:17,312 --> 00:00:20,431
+The learning process has four important steps.
+
+5
+00:00:20,981 --> 00:00:33,227
+Step 1: Data. First, we collect many images of products. Some images are labelled Good and others are labelled Defective. These examples are the data.
+
+6
+00:00:33,507 --> 00:00:43,962
+Step 2: Training. Next, we provide these images to the computer. The AI studies them and identifies patterns, such as shape, colour, cracks and surface defects.
+
+7
+00:00:44,242 --> 00:00:53,150
+Step 3: Model. After training, the computer develops a model. Think of the model as the knowledge it has learned from the examples.
+
+8
+00:00:53,430 --> 00:01:03,359
+Step 4: Prediction. Now, when we show it a new product, the model predicts whether it is good or defective. This process is also called inference.
+
+9
+00:01:03,639 --> 00:01:08,401
+So, remember these four steps: Data → Training → Model → Prediction.
+
+10
+00:01:08,951 --> 00:01:12,227
+Now, let's look at three ways machines learn.
+
+11
+00:01:12,507 --> 00:01:20,794
+First, Supervised Learning. The AI learns using examples with correct answers, just like studying with an answer key.
+
+12
+00:01:21,074 --> 00:01:29,066
+Second, Unsupervised Learning. The AI receives data without labels and discovers patterns or groups by itself.
+
+13
+00:01:29,346 --> 00:01:40,522
+Third, Reinforcement Learning. The AI learns through trial and error, receiving rewards for good actions and penalties for poor actions, just like learning to ride a bicycle.
+
+14
+00:01:41,072 --> 00:01:45,230
+But remember one important principle: Garbage in, garbage out.
+
+15
+00:01:45,510 --> 00:01:51,228
+If we train an AI using poor-quality or limited data, its predictions may also be poor.
+
+16
+00:01:51,508 --> 00:01:58,273
+For example, an AI trained only on yellow mangoes may fail to recognise ripe green mangoes.
+
+17
+00:01:58,823 --> 00:02:04,957
+Finally, you can experience machine learning yourself using Google's Teachable Machine.
+
+18
+00:02:05,237 --> 00:02:12,987
+Collect webcam images, create classes, train a model and test its predictions, all without writing code.
+
+19
+00:02:13,537 --> 00:02:19,405
+Quick question: In this activity, what do the 50 photos collected for each class represent?
+
+20
+00:02:20,485 --> 00:02:22,188
+That's right: Data!
