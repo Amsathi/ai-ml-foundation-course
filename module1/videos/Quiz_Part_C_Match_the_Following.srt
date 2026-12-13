@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:01,939
+Hello, students!
+
+2
+00:00:02,219 --> 00:00:06,841
+Welcome to Part C of our Module 1 quiz: Match the Following.
+
+3
+00:00:07,121 --> 00:00:16,502
+In this section, you will match five important AI technologies with their correct descriptions. Let's quickly understand each one with simple examples.
+
+4
+00:00:17,052 --> 00:00:26,235
+First, Computer Vision. Computer Vision is a technology that enables computers to understand and interpret images and videos.
+
+5
+00:00:26,515 --> 00:00:34,657
+For example, facial recognition on your smartphone and defect detection in manufacturing industries use Computer Vision.
+
+6
+00:00:34,937 --> 00:00:40,718
+So, remember: Computer Vision means AI that understands images and videos.
+
+7
+00:00:40,998 --> 00:00:50,316
+Next, NLP stands for Natural Language Processing. It helps computers understand, process and generate human language.
+
+8
+00:00:50,596 --> 00:01:00,250
+For example, voice assistants, chatbots and language translation applications use NLP. Remember: NLP is related to human language.
+
+9
+00:01:00,530 --> 00:01:08,811
+Third, Generative AI. Generative AI creates new content such as text, images, videos and computer code.
+
+10
+00:01:09,091 --> 00:01:17,777
+For example, ChatGPT can generate text and explanations, while image-generation tools can create pictures from text prompts.
+
+11
+00:01:18,057 --> 00:01:21,763
+Remember: Generative AI means creating new content.
+
+12
+00:01:22,043 --> 00:01:34,205
+Fourth, IoT stands for Internet of Things. It refers to everyday devices, sensors and machines connected through the internet to collect and exchange data.
+
+13
+00:01:34,485 --> 00:01:42,077
+For example, smartwatches, smart home devices and industrial sensors are IoT applications.
+
+14
+00:01:42,357 --> 00:01:52,054
+Finally, Deep Learning. Deep Learning is a branch of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns.
+
+15
+00:01:52,334 --> 00:01:58,713
+It is widely used in image recognition, speech recognition and advanced AI applications.
+
+16
+00:01:59,263 --> 00:02:04,382
+Excellent, students! You have now revised five important AI technologies.
+
+17
+00:02:04,662 --> 00:02:09,912
+Read both columns carefully, understand their meanings, and match the correct pairs.
+
+18
+00:02:10,192 --> 00:02:10,956
+All the best!

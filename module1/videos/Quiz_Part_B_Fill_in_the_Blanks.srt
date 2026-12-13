@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:01,939
+Hello, students!
+
+2
+00:00:02,219 --> 00:00:07,281
+Let's continue our Module 1 quiz with Part B: Fill in the Blanks.
+
+3
+00:00:07,561 --> 00:00:16,675
+There are five questions in this section. Each question carries one mark. Before attempting them, let's revise the important concepts.
+
+4
+00:00:17,225 --> 00:00:24,031
+First, what do we call the process of using a trained machine learning model to make predictions on new data?
+
+5
+00:00:24,711 --> 00:00:27,389
+This process is called Inference.
+
+6
+00:00:27,669 --> 00:00:33,607
+Remember: Training teaches the model, while inference uses the trained model to produce predictions.
+
+7
+00:00:34,157 --> 00:00:38,853
+Second, when was the term Artificial Intelligence first introduced?
+
+8
+00:00:39,533 --> 00:00:45,730
+The term Artificial Intelligence was first used in 1956, during the Dartmouth Conference,
+
+9
+00:00:46,010 --> 00:00:51,584
+organised by John McCarthy and other researchers. Remember this important year!
+
+10
+00:00:52,134 --> 00:00:58,257
+Third, remember this famous expression: Garbage in, garbage out. What does it mean?
+
+11
+00:00:58,937 --> 00:01:05,346
+If we provide poor-quality or incorrect data to an AI system, the results will also be unreliable.
+
+12
+00:01:05,626 --> 00:01:10,071
+So, good-quality data is essential for good AI results.
+
+13
+00:01:10,621 --> 00:01:16,682
+Fourth, what do we call AI that runs directly on a small device instead of depending on cloud computing?
+
+14
+00:01:17,362 --> 00:01:19,294
+It is called Edge AI.
+
+15
+00:01:19,574 --> 00:01:27,774
+For example, AI running directly on a smartphone, camera, or industrial sensor is an example of Edge AI.
+
+16
+00:01:28,324 --> 00:01:32,115
+Finally, India's personal data protection law is called
+
+17
+00:01:32,395 --> 00:01:35,716
+the Digital Personal Data Protection Act, 2023.
+
+18
+00:01:35,996 --> 00:01:41,937
+This law focuses on protecting individuals' digital personal data and regulating its processing.
+
+19
+00:01:42,487 --> 00:01:47,418
+Excellent! You have now revised five important concepts from Module 1.
+
+20
+00:01:47,698 --> 00:01:53,142
+Attempt all five questions, understand the concepts, and aim for full marks.
+
+21
+00:01:53,422 --> 00:01:55,467
+All the best, students!

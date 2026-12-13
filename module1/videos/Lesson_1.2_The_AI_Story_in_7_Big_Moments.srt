@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:01,939
+Hello, students!
+
+2
+00:00:02,489 --> 00:00:06,353
+Did you know that Artificial Intelligence is not a new invention?
+
+3
+00:00:06,633 --> 00:00:10,506
+The idea of AI started more than 75 years ago.
+
+4
+00:00:10,785 --> 00:00:15,142
+However, it has become powerful and popular only in recent years.
+
+5
+00:00:15,692 --> 00:00:19,884
+Let's travel through seven important moments in the history of AI!
+
+6
+00:00:20,164 --> 00:00:32,253
+First, 1950: Alan Turing. Alan Turing raised an important question: Can machines think? This question helped establish the foundation of modern AI.
+
+7
+00:00:32,533 --> 00:00:44,581
+Second, 1956: The Birth of AI. The term Artificial Intelligence was introduced at the Dartmouth workshop in the United States. AI officially became a field of study.
+
+8
+00:00:44,861 --> 00:00:58,031
+Third, 1997: Deep Blue. IBM's Deep Blue computer defeated world chess champion Garry Kasparov. It demonstrated the power of computers in strategic decision-making.
+
+9
+00:00:58,311 --> 00:01:08,288
+Fourth, 2012: the Deep Learning Revolution. AlexNet achieved a major breakthrough in image recognition, bringing deep learning into the spotlight.
+
+10
+00:01:08,568 --> 00:01:19,681
+Fifth, 2016: AlphaGo. Google DeepMind's AlphaGo defeated Go champion Lee Sedol. It showed that AI could discover strategies that surprised even experts.
+
+11
+00:01:19,961 --> 00:01:29,656
+Sixth, 2022: ChatGPT. ChatGPT launched and brought conversational AI to millions of people around the world.
+
+12
+00:01:29,936 --> 00:01:43,291
+Seventh, 2024: AI in Science. The Nobel Prizes in Physics and Chemistry recognised major contributions involving AI, including neural networks and protein structure prediction.
+
+13
+00:01:43,841 --> 00:01:46,308
+Now, here is an interesting question.
+
+14
+00:01:46,588 --> 00:01:52,553
+If AI existed since 1950, why has it become so powerful today?
+
+15
+00:01:52,833 --> 00:01:55,820
+The answer is three important developments.
+
+16
+00:01:56,370 --> 00:02:07,329
+First: Data. Today, smartphones, websites, cameras and sensors generate enormous amounts of data. AI uses this data to learn patterns.
+
+17
+00:02:07,609 --> 00:02:17,106
+Second: Computing Power. Powerful GPUs help computers process huge amounts of information and train AI models much faster.
+
+18
+00:02:17,386 --> 00:02:28,720
+Third: Better Algorithms. New techniques, especially deep learning and transformers, have improved how AI systems learn, understand and generate information.
+
+19
+00:02:29,000 --> 00:02:33,596
+When these three developments came together, AI advanced rapidly!
+
+20
+00:02:34,146 --> 00:02:42,708
+Excellent, students! Remember these three important reasons behind the growth of AI: Data, Computing Power and Better Algorithms.
+
+21
+00:02:42,988 --> 00:02:45,733
+AI did not become powerful overnight.
+
+22
+00:02:46,013 --> 00:02:50,963
+It developed through decades of research, experimentation and innovation.
+
+23
+00:02:51,513 --> 00:03:00,505
+Now, here is a quick question for you: Which do you think is most important for AI: Data, Computing Power or Better Algorithms?
+
+24
+00:03:00,785 --> 00:03:04,007
+Think about it and discuss your answer with your classmates.
+
+25
+00:03:04,557 --> 00:03:05,935
+See you in the next lesson!

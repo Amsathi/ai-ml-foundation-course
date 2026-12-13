@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:01,939
+Hello, students!
+
+2
+00:00:02,219 --> 00:00:04,371
+Let me ask you a simple question.
+
+3
+00:00:04,921 --> 00:00:07,626
+Have you used Artificial Intelligence today?
+
+4
+00:00:07,906 --> 00:00:15,331
+You might say no! But the truth is, you have probably used AI more than twenty times today without even realising it.
+
+5
+00:00:15,611 --> 00:00:17,032
+Let me show you how!
+
+6
+00:00:17,582 --> 00:00:18,786
+Think about your morning.
+
+7
+00:00:19,066 --> 00:00:23,642
+When you unlocked your phone using your face, AI helped recognise you.
+
+8
+00:00:23,922 --> 00:00:29,765
+When you watched Instagram Reels, AI recommended videos based on your interests.
+
+9
+00:00:30,045 --> 00:00:36,020
+When you made a UPI payment, AI helped detect suspicious transactions.
+
+10
+00:00:36,300 --> 00:00:41,831
+When you opened Google Maps, AI helped predict traffic conditions and your arrival time.
+
+11
+00:00:42,111 --> 00:00:46,354
+Even when you typed a message, AI suggested the next word.
+
+12
+00:00:46,634 --> 00:00:51,984
+And when you asked ChatGPT a question, AI generated a response for you.
+
+13
+00:00:52,264 --> 00:00:56,397
+So, let me ask you: Which of these have you used today?
+
+14
+00:00:57,347 --> 00:00:59,268
+You didn't see a robot, right?
+
+15
+00:00:59,548 --> 00:01:04,836
+That's the interesting thing about AI. It is often invisible, but it is everywhere!
+
+16
+00:01:05,386 --> 00:01:08,789
+So, what exactly is Artificial Intelligence?
+
+17
+00:01:09,069 --> 00:01:15,632
+Artificial Intelligence is a computer's ability to perform tasks that normally require human intelligence.
+
+18
+00:01:15,912 --> 00:01:23,221
+For example, recognising faces, understanding language, making decisions and predicting what might happen next.
+
+19
+00:01:23,501 --> 00:01:27,858
+In simple words, AI helps computers perform intelligent tasks.
+
+20
+00:01:28,408 --> 00:01:33,765
+Now, let's understand the difference between traditional programming and AI.
+
+21
+00:01:34,045 --> 00:01:41,773
+In traditional programming, a programmer writes step-by-step instructions, and the computer follows those instructions.
+
+22
+00:01:42,053 --> 00:01:49,925
+Think about a calculator. It performs calculations based on the operations you enter. It does not learn from experience.
+
+23
+00:01:50,205 --> 00:01:52,093
+But AI works differently.
+
+24
+00:01:52,373 --> 00:01:59,652
+Instead of writing every single rule, we provide examples and data, and the computer learns patterns from them.
+
+25
+00:01:59,932 --> 00:02:06,531
+For example, to identify spam emails, traditional programming uses predefined rules.
+
+26
+00:02:06,811 --> 00:02:14,720
+But AI learns from thousands or even millions of examples of spam and genuine emails to recognise patterns.
+
+27
+00:02:15,000 --> 00:02:18,007
+That's the power of Artificial Intelligence!
+
+28
+00:02:18,557 --> 00:02:22,527
+Now, let's do a quick activity! Think about these examples.
+
+29
+00:02:22,807 --> 00:02:25,345
+Netflix recommending a movie: AI!
+
+30
+00:02:25,625 --> 00:02:27,704
+Google Translate: AI!
+
+31
+00:02:27,984 --> 00:02:30,010
+A calculator: not AI!
+
+32
+00:02:30,290 --> 00:02:32,592
+A microwave timer: not AI!
+
+33
+00:02:32,872 --> 00:02:40,366
+Why? Because AI learns patterns from data, while these traditional devices follow fixed instructions.
+
+34
+00:02:40,916 --> 00:02:45,778
+Excellent, students! Before we finish, remember this important difference:
+
+35
+00:02:46,058 --> 00:02:51,992
+Traditional programming follows rules written by humans, whereas AI learns patterns from data.
+
+36
+00:02:52,542 --> 00:02:58,459
+Now, think about this question: Can you identify three examples of AI that you use every day?
+
+37
+00:02:58,739 --> 00:03:00,879
+Discuss them with your friends.
+
+38
+00:03:01,429 --> 00:03:02,807
+See you in the next lesson!
