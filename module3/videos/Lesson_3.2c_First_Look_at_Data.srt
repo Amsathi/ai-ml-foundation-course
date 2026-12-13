@@ -1,216 +1,216 @@
 1
-00:00:00,500 --> 00:00:02,900
+00:00:00,500 --> 00:00:02,437
 Hello, students!
 
 2
-00:00:03,180 --> 00:00:07,731
+00:00:02,663 --> 00:00:07,217
 In our previous lesson, we created a dataset containing electricity
 
 3
-00:00:07,731 --> 00:00:11,196
+00:00:07,217 --> 00:00:10,683
 consumption information for eight campus buildings.
 
 4
-00:00:11,476 --> 00:00:14,130
+00:00:10,963 --> 00:00:13,842
 But before analysing any dataset, we
 
 5
-00:00:14,130 --> 00:00:17,668
+00:00:13,842 --> 00:00:17,680
 need to understand what information it contains.
 
 6
-00:00:17,948 --> 00:00:24,788
+00:00:17,983 --> 00:00:23,088
 How many rows are there? How many columns? Are there any missing values?
 
 7
-00:00:25,068 --> 00:00:30,252
+00:00:23,297 --> 00:00:27,670
 pandas provides some very useful commands to answer these questions.
 
 8
-00:00:30,532 --> 00:00:33,436
+00:00:27,906 --> 00:00:31,054
 Let's explore them one by one!
 
 9
-00:00:34,036 --> 00:00:37,756
+00:00:31,705 --> 00:00:35,178
 First, let's look at four important commands.
 
 10
-00:00:38,036 --> 00:00:40,388
+00:00:35,439 --> 00:00:37,633
 The first command is:
 
 11
-00:00:40,668 --> 00:00:42,876
+00:00:37,894 --> 00:00:39,790
 df.head()
 
 12
-00:00:43,156 --> 00:00:48,726
+00:00:40,030 --> 00:00:44,813
 This displays the first five rows of our dataset. It helps us quickly
 
 13
-00:00:48,726 --> 00:00:51,148
+00:00:44,813 --> 00:00:46,892
 understand how our data looks.
 
 14
-00:00:51,428 --> 00:00:53,300
+00:00:47,133 --> 00:00:48,446
 Next:
 
 15
-00:00:53,580 --> 00:00:55,788
+00:00:48,643 --> 00:00:50,192
 df.shape
 
 16
-00:00:56,068 --> 00:00:59,692
+00:00:50,389 --> 00:00:52,932
 This tells us the number of rows and columns.
 
 17
-00:00:59,972 --> 00:01:05,222
+00:00:53,129 --> 00:00:58,278
 In our example, the result is eight and five. That means we have eight
 
 18
-00:01:05,222 --> 00:01:08,372
+00:00:58,278 --> 00:01:01,367
 buildings and five columns of information.
 
 19
-00:01:08,652 --> 00:01:10,932
+00:01:01,642 --> 00:01:05,120
 The third command is:
 
 20
-00:01:11,212 --> 00:01:13,468
+00:01:05,547 --> 00:01:07,562
 df.info()
 
 21
-00:01:13,748 --> 00:01:19,954
+00:01:07,812 --> 00:01:13,353
 This gives us information about column names, data types, and how many values
 
 22
-00:01:19,954 --> 00:01:25,676
+00:01:13,353 --> 00:01:18,461
 are available in each column. It also helps us identify missing values.
 
 23
-00:01:25,956 --> 00:01:27,828
+00:01:18,711 --> 00:01:20,339
 Finally:
 
 24
-00:01:28,108 --> 00:01:30,604
+00:01:20,583 --> 00:01:22,753
 df.describe()
 
 25
-00:01:30,884 --> 00:01:36,879
+00:01:22,997 --> 00:01:28,210
 This displays statistical information such as count, mean, minimum, maximum,
 
 26
-00:01:36,879 --> 00:01:39,956
+00:01:28,210 --> 00:01:30,885
 and other values for numerical columns.
 
 27
-00:01:40,236 --> 00:01:44,844
+00:01:31,129 --> 00:01:35,566
 These four commands give us a quick overview of our dataset.
 
 28
-00:01:45,444 --> 00:01:49,812
+00:01:36,143 --> 00:01:40,234
 Now, let's learn how to select specific information.
 
 29
-00:01:50,092 --> 00:01:54,628
+00:01:40,497 --> 00:01:44,577
 Suppose we want to display only electricity consumption.
 
 30
-00:01:54,908 --> 00:01:56,780
+00:01:44,829 --> 00:01:46,050
 We use:
 
 31
-00:01:57,060 --> 00:02:01,812
+00:01:46,233 --> 00:01:49,333
 df["energy_kwh"]
 
 32
-00:02:02,092 --> 00:02:05,716
+00:01:49,515 --> 00:01:51,879
 This displays the energy consumption column.
 
 33
-00:02:05,996 --> 00:02:10,868
+00:01:52,062 --> 00:01:56,945
 Next, what if we want information about office buildings only?
 
 34
-00:02:11,148 --> 00:02:13,020
+00:01:57,226 --> 00:01:58,657
 We use:
 
 35
-00:02:13,300 --> 00:02:17,140
+00:01:58,871 --> 00:02:01,805
 df[df["type"] == "Office"]
 
 36
-00:02:17,420 --> 00:02:21,980
+00:02:02,019 --> 00:02:05,504
 This filters the dataset and displays only office buildings.
 
 37
-00:02:22,260 --> 00:02:25,591
+00:02:05,718 --> 00:02:08,905
 Similarly, if we want buildings consuming
 
 38
-00:02:25,591 --> 00:02:29,004
+00:02:08,905 --> 00:02:12,171
 more than 15,000 kilowatt-hours, we write:
 
 39
-00:02:29,284 --> 00:02:35,092
+00:02:12,439 --> 00:02:17,188
 df[df["energy_kwh"] > 15000]
 
 40
-00:02:35,372 --> 00:02:39,860
+00:02:17,417 --> 00:02:21,086
 This gives us buildings A, C, F, and G.
 
 41
-00:02:40,140 --> 00:02:45,161
+00:02:21,315 --> 00:02:26,262
 Finally, what if we want to identify the three buildings with the highest
 
 42
-00:02:45,161 --> 00:02:46,812
+00:02:26,262 --> 00:02:27,889
 electricity consumption?
 
 43
-00:02:47,092 --> 00:02:48,964
+00:02:28,165 --> 00:02:29,914
 We use:
 
 44
-00:02:49,244 --> 00:02:56,684
+00:02:30,176 --> 00:02:37,129
 df.sort_values("energy_kwh", ascending=False).head(3)
 
 45
-00:02:56,964 --> 00:03:02,328
+00:02:37,391 --> 00:02:42,404
 This sorts the data from highest to lowest and displays the top three
 
 46
-00:03:02,328 --> 00:03:04,116
+00:02:42,404 --> 00:02:44,075
 buildings: C, A, and G.
 
 47
-00:03:04,716 --> 00:03:08,796
+00:02:44,635 --> 00:02:48,150
 Before we finish, here is a quick question for you.
 
 48
-00:03:09,076 --> 00:03:12,148
+00:02:48,391 --> 00:02:51,091
 What does df.shape tell us?
 
 49
-00:03:12,428 --> 00:03:15,102
+00:02:51,337 --> 00:02:53,647
 Does it show the first five rows, the
 
 50
-00:03:15,102 --> 00:03:18,644
+00:02:53,647 --> 00:02:56,707
 number of rows and columns, or the average value?
 
 51
-00:03:18,924 --> 00:03:21,228
+00:02:56,949 --> 00:02:59,156
 Think about your answer!
 
 52
-00:03:21,508 --> 00:03:24,723
+00:02:59,425 --> 00:03:02,509
 Remember, understanding your dataset is the
 
 53
-00:03:24,723 --> 00:03:28,012
+00:03:02,509 --> 00:03:05,664
 first step towards successful data analysis.
 
 54
-00:03:28,292 --> 00:03:30,788
+00:03:05,933 --> 00:03:08,130
 Thank you, students!
 

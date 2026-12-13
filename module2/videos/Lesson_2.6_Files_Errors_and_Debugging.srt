@@ -1,187 +1,188 @@
 1
-00:00:00,600 --> 00:00:03,038
+00:00:00,600 --> 00:00:02,483
 Hello, students!
 
 2
-00:00:03,038 --> 00:00:07,550
+00:00:02,483 --> 00:00:06,685
 Real data lives in files, and real data is messy.
 
 3
-00:00:07,550 --> 00:00:11,100
+00:00:06,685 --> 00:00:10,254
 Today you learn how to make your code survive bad data,
 
 4
-00:00:11,100 --> 00:00:14,162
+00:00:10,254 --> 00:00:13,332
 and how to read error messages like a pro.
 
 5
-00:00:15,486 --> 00:00:19,286
+00:00:14,663 --> 00:00:18,246
 Most real data lives in CSV files.
 
 6
-00:00:19,286 --> 00:00:22,911
+00:00:18,246 --> 00:00:22,191
 CSV means comma separated values.
 
 7
-00:00:22,911 --> 00:00:26,524
+00:00:22,191 --> 00:00:25,763
 They're simple tables, and Excel can open them too.
 
 8
-00:00:27,452 --> 00:00:30,052
+00:00:26,681 --> 00:00:28,983
 But real data is messy.
 
 9
-00:00:30,052 --> 00:00:32,152
+00:00:28,983 --> 00:00:30,581
 Sensors glitch.
 
 10
-00:00:32,152 --> 00:00:35,464
+00:00:30,581 --> 00:00:33,854
 A reading might say error, instead of a number.
 
 11
-00:00:36,394 --> 00:00:39,244
+00:00:34,773 --> 00:00:37,460
 And people type wrong values.
 
 12
-00:00:39,244 --> 00:00:43,381
+00:00:37,460 --> 00:00:41,549
 Your code has to survive all of that, without crashing.
 
 13
-00:00:44,704 --> 00:00:47,729
+00:00:42,856 --> 00:00:45,308
 Here's a reading that says error.
 
 14
-00:00:47,729 --> 00:00:50,791
+00:00:45,308 --> 00:00:48,292
 If we try to turn it into a number with float,
 
 15
-00:00:50,791 --> 00:00:53,116
+00:00:48,292 --> 00:00:50,558
 Python crashes with a ValueError.
 
 16
-00:00:54,078 --> 00:00:56,815
+00:00:51,496 --> 00:00:54,033
 So we put it inside try.
 
 17
-00:00:56,815 --> 00:00:58,990
+00:00:54,033 --> 00:00:56,611
 Try means: try this.
 
 18
-00:00:59,924 --> 00:01:03,424
+00:00:57,718 --> 00:01:01,194
 And except means: if it breaks with a ValueError,
 
 19
-00:01:03,424 --> 00:01:05,599
+00:01:01,194 --> 00:01:03,355
 do this instead of crashing.
 
 20
-00:01:06,538 --> 00:01:11,913
+00:01:04,287 --> 00:01:09,534
 So our program prints, Bad reading, skipped, and keeps going.
 
 21
-00:01:11,913 --> 00:01:15,175
+00:01:09,534 --> 00:01:13,009
 That's how real programs survive messy data.
 
 22
-00:01:16,504 --> 00:01:20,991
+00:01:14,424 --> 00:01:18,476
 When your code breaks, Python shows a red error message.
 
 23
-00:01:20,991 --> 00:01:22,829
+00:01:18,476 --> 00:01:19,920
 Don't panic!
 
 24
-00:01:22,829 --> 00:01:24,954
+00:01:19,920 --> 00:01:21,590
 Read the last line.
 
 25
-00:01:24,954 --> 00:01:27,441
+00:01:21,590 --> 00:01:23,594
 It tells you what went wrong.
 
 26
-00:01:27,441 --> 00:01:29,429
+00:01:23,594 --> 00:01:25,491
 Here's your error decoder.
 
 27
-00:01:30,366 --> 00:01:34,416
+00:01:26,385 --> 00:01:30,203
 SyntaxError: Python can't even read the line.
 
 28
-00:01:34,416 --> 00:01:38,003
+00:01:30,203 --> 00:01:34,363
 Usually a colon, bracket or quote is missing.
 
 29
-00:01:38,924 --> 00:01:43,761
+00:01:35,432 --> 00:01:40,209
 IndentationError: the spaces at the start of a line are wrong.
 
 30
-00:01:43,761 --> 00:01:47,436
+00:01:40,209 --> 00:01:43,793
 Indent by 4 spaces under if, for and def.
 
 31
-00:01:48,370 --> 00:01:52,107
+00:01:44,704 --> 00:01:48,010
 NameError: Python doesn't know that name.
 
 32
-00:01:52,107 --> 00:01:55,770
+00:01:48,010 --> 00:01:51,728
 Check your spelling, or run the earlier cell first.
 
 33
-00:01:56,688 --> 00:02:01,475
+00:01:52,660 --> 00:01:56,605
 TypeError: the wrong type, like adding text to a number.
 
 34
-00:02:01,475 --> 00:02:04,788
+00:01:56,605 --> 00:01:59,945
 Convert it with int, float or str.
 
 35
-00:02:05,726 --> 00:02:07,901
+00:02:00,891 --> 00:02:03,043
 ValueError: the right type,
 
 36
-00:02:07,901 --> 00:02:11,676
+00:02:03,043 --> 00:02:06,778
 but the wrong value, like float of abc.
 
 37
-00:02:11,676 --> 00:02:14,838
+00:02:06,778 --> 00:02:10,116
 Check the input, or use try and except.
 
 38
-00:02:15,772 --> 00:02:19,722
+00:02:11,102 --> 00:02:14,749
 KeyError: that dictionary key doesn't exist.
 
 39
-00:02:19,722 --> 00:02:22,584
+00:02:14,749 --> 00:02:17,511
 Check its spelling, and capital letters.
 
 40
-00:02:23,514 --> 00:02:27,664
+00:02:18,408 --> 00:02:22,780
 And IndexError: that list position doesn't exist.
 
 41
-00:02:27,664 --> 00:02:30,514
+00:02:22,780 --> 00:02:25,810
 Remember, positions start at 0.
 
 42
-00:02:31,848 --> 00:02:34,035
+00:02:27,228 --> 00:02:28,421
 Here's a pro move.
 
 43
-00:02:34,035 --> 00:02:37,135
+00:02:28,421 --> 00:02:31,431
 Paste the error into a Gen AI chatbot,
 
 44
-00:02:37,135 --> 00:02:40,873
+00:02:31,431 --> 00:02:35,060
 and ask: explain this error in simple words.
 
 45
-00:02:41,798 --> 00:02:46,273
+00:02:35,958 --> 00:02:39,690
 But then, fix it yourself, so you actually learn.
 
 46
-00:02:46,273 --> 00:02:48,298
+00:02:39,690 --> 00:02:41,848
 Next up: the mini-project,
 
 47
-00:02:48,298 --> 00:02:50,948
+00:02:41,848 --> 00:02:44,672
 where you use everything from this module!
+

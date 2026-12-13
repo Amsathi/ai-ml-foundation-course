@@ -1,199 +1,200 @@
 1
-00:00:00,600 --> 00:00:03,038
+00:00:00,600 --> 00:00:02,483
 Hello, students!
 
 2
-00:00:03,038 --> 00:00:05,812
+00:00:02,483 --> 00:00:04,615
 Today you build your own tools.
 
 3
-00:00:05,812 --> 00:00:09,138
+00:00:04,615 --> 00:00:07,927
 In Python, these tools are called functions.
 
 4
-00:00:10,446 --> 00:00:13,146
+00:00:09,229 --> 00:00:11,467
 A function is a mini-machine.
 
 5
-00:00:13,146 --> 00:00:15,546
+00:00:11,467 --> 00:00:14,030
 You give it inputs, it does the work,
 
 6
-00:00:15,546 --> 00:00:17,521
+00:00:14,030 --> 00:00:16,139
 and it gives back an answer.
 
 7
-00:00:18,452 --> 00:00:23,552
+00:00:17,133 --> 00:00:21,654
 The best part: you write it once, and use it a thousand times.
 
 8
-00:00:23,552 --> 00:00:26,527
+00:00:21,654 --> 00:00:24,403
 You've already used functions made by others,
 
 9
-00:00:26,527 --> 00:00:29,439
+00:00:24,403 --> 00:00:27,093
 like print, len and round.
 
 10
-00:00:29,439 --> 00:00:31,389
+00:00:27,093 --> 00:00:28,974
 Now let's make our own.
 
 11
-00:00:32,714 --> 00:00:36,189
+00:00:30,251 --> 00:00:33,458
 Let's build a tool that finds the area of a circle,
 
 12
-00:00:36,189 --> 00:00:38,451
+00:00:33,458 --> 00:00:35,546
 like the cross section of a pipe.
 
 13
-00:00:39,352 --> 00:00:41,989
+00:00:36,378 --> 00:00:37,656
 First, import math.
 
 14
-00:00:41,989 --> 00:00:47,802
+00:00:37,656 --> 00:00:42,925
 This unlocks ready-made tools, like math.pi, and math.sqrt.
 
 15
-00:00:48,726 --> 00:00:51,526
+00:00:43,763 --> 00:00:46,108
 def starts the function.
 
 16
-00:00:51,526 --> 00:00:53,401
+00:00:46,108 --> 00:00:47,934
 circle_area is its name,
 
 17
-00:00:53,401 --> 00:00:57,288
+00:00:47,934 --> 00:00:51,718
 and diameter, in brackets, is the input.
 
 18
-00:00:57,288 --> 00:00:59,301
+00:00:51,718 --> 00:00:53,623
 We call it a parameter.
 
 19
-00:01:00,236 --> 00:01:04,711
+00:00:54,507 --> 00:00:58,751
 Inside, indented, the function finds the radius.
 
 20
-00:01:04,711 --> 00:01:09,136
+00:00:58,751 --> 00:01:03,661
 Then return sends the answer back: pi times radius squared.
 
 21
-00:01:10,066 --> 00:01:12,154
+00:01:04,693 --> 00:01:07,337
 Now we use it.
 
 22
-00:01:12,154 --> 00:01:17,629
+00:01:07,337 --> 00:01:12,349
 For a 200 millimetre pipe, the diameter is 0.2 metres.
 
 23
-00:01:17,629 --> 00:01:21,954
+00:01:12,349 --> 00:01:16,743
 The area is 0.0314 square metres.
 
 24
-00:01:23,296 --> 00:01:26,271
+00:01:18,106 --> 00:01:21,070
 Let's recap the three key words.
 
 25
-00:01:26,271 --> 00:01:29,184
+00:01:21,070 --> 00:01:24,272
 def starts the function: then the name,
 
 26
-00:01:29,184 --> 00:01:31,971
+00:01:24,272 --> 00:01:27,335
 the inputs in brackets, and a colon.
 
 27
-00:01:32,886 --> 00:01:35,611
+00:01:28,341 --> 00:01:30,836
 return sends the answer back.
 
 28
-00:01:35,611 --> 00:01:37,186
+00:01:30,836 --> 00:01:32,372
 If you forget return,
 
 29
-00:01:37,186 --> 00:01:40,686
+00:01:32,372 --> 00:01:35,785
 the function gives back a special value called None.
 
 30
-00:01:41,612 --> 00:01:44,112
+00:01:36,688 --> 00:01:39,157
 And import brings in ready-made tools,
 
 31
-00:01:44,112 --> 00:01:47,137
+00:01:39,157 --> 00:01:42,144
 so you don't have to build everything yourself.
 
 32
-00:01:48,458 --> 00:01:50,996
+00:01:43,448 --> 00:01:45,599
 Here's a toolkit with three functions,
 
 33
-00:01:50,996 --> 00:01:55,783
+00:01:45,599 --> 00:01:49,655
 one each for mechanical, electrical, and money problems.
 
 34
-00:01:55,783 --> 00:01:58,958
+00:01:49,655 --> 00:01:53,093
 Notice a function can take more than one input.
 
 35
-00:01:59,920 --> 00:02:04,883
+00:01:54,135 --> 00:01:58,529
 kinetic energy is half times mass times velocity squared.
 
 36
-00:02:04,883 --> 00:02:07,745
+00:01:58,529 --> 00:02:01,460
 A one tonne car at 20 metres per second,
 
 37
-00:02:07,745 --> 00:02:12,233
+00:02:01,460 --> 00:02:06,057
 that's 72 kilometres per hour, has 200,000 joules.
 
 38
-00:02:13,158 --> 00:02:17,396
+00:02:07,004 --> 00:02:10,822
 parallel finds the total of two resistors in parallel.
 
 39
-00:02:17,396 --> 00:02:20,721
+00:02:10,822 --> 00:02:14,616
 Two 100 ohm resistors give 50 ohms.
 
 40
-00:02:21,644 --> 00:02:25,494
+00:02:15,669 --> 00:02:18,462
 And emi calculates a monthly loan payment.
 
 41
-00:02:25,494 --> 00:02:28,144
+00:02:18,462 --> 00:02:21,251
 A 5 lakh loan at 9 percent for 5
 
 42
-00:02:28,144 --> 00:02:32,682
+00:02:21,251 --> 00:02:26,028
 years costs 10,379 rupees every month.
 
 43
-00:02:34,010 --> 00:02:37,610
+00:02:27,426 --> 00:02:31,307
 Real talk: big AI programs are just hundreds of
 
 44
-00:02:37,610 --> 00:02:40,947
+00:02:31,307 --> 00:02:34,904
 small functions like these, stacked together.
 
 45
-00:02:41,872 --> 00:02:43,597
+00:02:35,902 --> 00:02:37,342
 Your turn.
 
 46
-00:02:43,597 --> 00:02:47,847
+00:02:37,342 --> 00:02:40,892
 Write a function that converts Celsius to Fahrenheit.
 
 47
-00:02:47,847 --> 00:02:52,747
+00:02:40,892 --> 00:02:44,987
 Multiply by 9, divide by 5, and add 32.
 
 48
-00:02:52,747 --> 00:02:55,122
+00:02:44,987 --> 00:02:47,290
 Test it with 100.
 
 49
-00:02:55,122 --> 00:02:57,722
+00:02:47,290 --> 00:02:49,187
 You should get 212.
 
 50
-00:02:57,722 --> 00:02:59,297
+00:02:49,187 --> 00:02:50,559
 See you next time!
+
