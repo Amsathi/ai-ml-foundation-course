@@ -1,0 +1,216 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:05,100
+Welcome back!
+
+3
+00:00:05,380 --> 00:00:08,579
+In this video, we are going to revise Part
+
+4
+00:00:08,579 --> 00:00:12,388
+A of our Module 3 Quiz: Multiple Choice Questions.
+
+5
+00:00:12,668 --> 00:00:17,492
+Let's go through all ten questions and understand the correct answers.
+
+6
+00:00:18,092 --> 00:00:21,567
+Question 1: Hourly power demand over a week
+
+7
+00:00:21,567 --> 00:00:24,476
+is an example of which type of data?
+
+8
+00:00:24,756 --> 00:00:28,452
+The correct answer is B – Time Series Data.
+
+9
+00:00:28,732 --> 00:00:32,329
+Why? Because power demand is recorded at
+
+10
+00:00:32,329 --> 00:00:36,196
+regular time intervals, such as every hour.
+
+11
+00:00:36,796 --> 00:00:41,716
+Question 2: Which function is used to load a CSV file?
+
+12
+00:00:41,996 --> 00:00:46,292
+The correct answer is A – pd.read_csv().
+
+13
+00:00:46,572 --> 00:00:52,644
+We use this pandas function to import data from a CSV file into Python.
+
+14
+00:00:53,244 --> 00:00:57,828
+Question 3: What does df.isnull().sum() show?
+
+15
+00:00:58,108 --> 00:01:02,092
+The correct answer is B – Missing values per column.
+
+16
+00:01:02,372 --> 00:01:05,781
+This function helps us identify how many empty
+
+17
+00:01:05,781 --> 00:01:09,116
+or missing values are present in each column.
+
+18
+00:01:09,716 --> 00:01:15,764
+Question 4: What is the median of 3, 12, 5, 8 and 50?
+
+19
+00:01:16,044 --> 00:01:18,876
+The correct answer is D – 8.
+
+20
+00:01:19,156 --> 00:01:23,996
+Arrange the numbers in ascending order: 3, 5,
+
+21
+00:01:23,996 --> 00:01:27,868
+8, 12 and 50. The middle value is 8.
+
+22
+00:01:28,468 --> 00:01:33,844
+Question 5: Why do we use the median when data contains outliers?
+
+23
+00:01:34,124 --> 00:01:38,900
+The correct answer is B – Extreme values hardly affect it.
+
+24
+00:01:39,180 --> 00:01:42,478
+For example, one unusually high electricity
+
+25
+00:01:42,478 --> 00:01:46,236
+reading will not significantly change the median.
+
+26
+00:01:46,836 --> 00:01:49,366
+Question 6: Which chart is best for
+
+27
+00:01:49,366 --> 00:01:53,052
+showing the distribution of one numerical variable?
+
+28
+00:01:53,332 --> 00:01:56,548
+The correct answer is B – Histogram.
+
+29
+00:01:56,828 --> 00:02:02,156
+A histogram helps us understand how numerical values are distributed.
+
+30
+00:02:02,756 --> 00:02:06,230
+Question 7: What does a correlation of
+
+31
+00:02:06,230 --> 00:02:10,436
+minus 0.85 between speed and travel time mean?
+
+32
+00:02:10,716 --> 00:02:14,580
+The correct answer is D – Strong negative link.
+
+33
+00:02:14,860 --> 00:02:20,741
+It means that as speed increases, travel time tends to decrease. Remember,
+
+34
+00:02:20,741 --> 00:02:24,556
+correlation does not necessarily mean causation.
+
+35
+00:02:25,156 --> 00:02:28,360
+Question 8: Which expression keeps only
+
+36
+00:02:28,360 --> 00:02:32,140
+rows where energy consumption is above 15,000?
+
+37
+00:02:32,420 --> 00:02:34,892
+The correct answer is A.
+
+38
+00:02:35,172 --> 00:02:42,818
+We use df[df["energy_kwh"] > 15000] to filter and display only the rows that
+
+39
+00:02:42,818 --> 00:02:45,132
+satisfy this condition.
+
+40
+00:02:45,732 --> 00:02:53,796
+Question 9: A room sensor reads 999 degrees Celsius. What should we do first?
+
+41
+00:02:54,076 --> 00:02:59,188
+The correct answer is C – Check whether it is a glitch or a real event.
+
+42
+00:02:59,468 --> 00:03:05,692
+Never delete unusual data immediately. First, investigate whether it is a
+
+43
+00:03:05,692 --> 00:03:08,420
+sensor error or a genuine event.
+
+44
+00:03:09,020 --> 00:03:15,860
+Question 10: Creating kwh_per_m2 using two existing columns is called what?
+
+45
+00:03:16,140 --> 00:03:19,740
+The correct answer is A – Feature Engineering.
+
+46
+00:03:20,020 --> 00:03:22,947
+It means creating a new useful feature
+
+47
+00:03:22,947 --> 00:03:26,260
+from existing data to improve our analysis.
+
+48
+00:03:26,860 --> 00:03:29,644
+Excellent work, students!
+
+49
+00:03:29,924 --> 00:03:35,511
+You have now revised ten important concepts related to data types, pandas,
+
+50
+00:03:35,511 --> 00:03:40,268
+statistics, visualisation, correlation and feature engineering.
+
+51
+00:03:40,548 --> 00:03:43,122
+Remember, understanding data is an
+
+52
+00:03:43,122 --> 00:03:46,452
+essential skill for Artificial Intelligence.
+
+53
+00:03:46,732 --> 00:03:52,060
+Keep practising, and get ready to explore Machine Learning in Module 4!
+
+54
+00:03:52,340 --> 00:03:54,908
+See you in the next module!
+

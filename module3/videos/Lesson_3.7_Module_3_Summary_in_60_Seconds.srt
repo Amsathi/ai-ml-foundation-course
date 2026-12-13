@@ -1,0 +1,84 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:09,020
+Before we move to Module 4, let us quickly revise what we have learned in
+
+3
+00:00:09,020 --> 00:00:11,340
+Module 3: Data Skills for AI.
+
+4
+00:00:11,940 --> 00:00:18,138
+First, data comes in different forms, such as tables, time series, images,
+
+5
+00:00:18,138 --> 00:00:20,148
+text and sensor signals.
+
+6
+00:00:20,428 --> 00:00:26,680
+Second, we use pandas to load and explore data. Always begin with head(),
+
+7
+00:00:26,680 --> 00:00:29,164
+shape, info() and describe().
+
+8
+00:00:29,444 --> 00:00:35,183
+Third, remember to clean your data before analysing it. Check for missing
+
+9
+00:00:35,183 --> 00:00:39,428
+values, duplicates, incorrect data types and outliers.
+
+10
+00:00:39,708 --> 00:00:45,349
+Next, statistical methods such as mean, median, correlation and groupby help
+
+11
+00:00:45,349 --> 00:00:48,540
+us understand the story behind the numbers.
+
+12
+00:00:48,820 --> 00:00:53,990
+We also learned feature engineering. For example, calculating energy
+
+13
+00:00:53,990 --> 00:00:58,780
+consumption per square metre helps us compare buildings fairly.
+
+14
+00:00:59,060 --> 00:01:04,028
+Finally, good charts help us communicate our findings clearly.
+
+15
+00:01:04,628 --> 00:01:07,412
+Excellent work, students!
+
+16
+00:01:07,692 --> 00:01:13,188
+You have now learned how to collect, clean, explore and understand data.
+
+17
+00:01:13,468 --> 00:01:16,123
+But what happens when we want a computer
+
+18
+00:01:16,123 --> 00:01:19,708
+to learn patterns from this data and make predictions?
+
+19
+00:01:19,988 --> 00:01:25,364
+That is exactly what we will explore in Module 4: Machine Learning.
+
+20
+00:01:25,644 --> 00:01:29,772
+Get ready to train your first machine learning models!
+
+21
+00:01:30,052 --> 00:01:32,476
+See you in Module 4!
+

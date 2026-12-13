@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:05,100
+Welcome back!
+
+3
+00:00:05,380 --> 00:00:11,548
+In this video, let us revise Part B of our Module 3 Quiz: Fill in the Blanks.
+
+4
+00:00:11,828 --> 00:00:17,566
+We have five important questions covering pandas, data cleaning, statistics
+
+5
+00:00:17,566 --> 00:00:19,172
+and Python libraries.
+
+6
+00:00:19,452 --> 00:00:21,948
+Let's understand each one.
+
+7
+00:00:22,548 --> 00:00:27,204
+Question 1: A pandas table is called a ______.
+
+8
+00:00:27,484 --> 00:00:30,412
+The correct answer is DataFrame.
+
+9
+00:00:30,692 --> 00:00:36,606
+In Python, pandas uses a DataFrame to store data in rows and columns, just
+
+10
+00:00:36,606 --> 00:00:38,684
+like an Excel spreadsheet.
+
+11
+00:00:38,964 --> 00:00:42,267
+For example, student names, marks and roll
+
+12
+00:00:42,267 --> 00:00:45,492
+numbers can all be stored in a DataFrame.
+
+13
+00:00:46,092 --> 00:00:51,852
+Question 2: The pandas method that removes repeated rows is ______.
+
+14
+00:00:52,132 --> 00:00:55,444
+The correct answer is drop_duplicates().
+
+15
+00:00:55,724 --> 00:01:00,932
+Sometimes, our dataset may contain the same record more than once.
+
+16
+00:01:01,212 --> 00:01:06,540
+We use drop_duplicates() to remove repeated rows and maintain cleaner data.
+
+17
+00:01:07,140 --> 00:01:12,828
+Question 3: Correlation values lie between minus one and ______.
+
+18
+00:01:13,108 --> 00:01:16,060
+The correct answer is plus one.
+
+19
+00:01:16,340 --> 00:01:20,660
+Correlation values range from minus one to plus one.
+
+20
+00:01:20,940 --> 00:01:26,237
+A positive value indicates a positive relationship, while a negative value
+
+21
+00:01:26,237 --> 00:01:31,678
+indicates a negative relationship. A value close to zero indicates little or
+
+22
+00:01:31,678 --> 00:01:33,324
+no linear relationship.
+
+23
+00:01:33,924 --> 00:01:39,996
+Question 4: The Python library for fast maths on whole arrays is ______.
+
+24
+00:01:40,276 --> 00:01:43,108
+The correct answer is NumPy.
+
+25
+00:01:43,388 --> 00:01:48,788
+NumPy is a powerful Python library used for numerical calculations.
+
+26
+00:01:49,068 --> 00:01:52,294
+It helps us perform mathematical operations
+
+27
+00:01:52,294 --> 00:01:55,596
+efficiently on large collections of numbers.
+
+28
+00:01:56,196 --> 00:02:01,332
+Question 5: IQR stands for Inter-______ Range.
+
+29
+00:02:01,612 --> 00:02:04,468
+The correct answer is Quartile.
+
+30
+00:02:04,748 --> 00:02:08,036
+IQR means Interquartile Range.
+
+31
+00:02:08,316 --> 00:02:13,489
+It measures the spread of the middle 50% of the data and is useful for
+
+32
+00:02:13,489 --> 00:02:15,780
+identifying potential outliers.
+
+33
+00:02:16,380 --> 00:02:19,164
+Excellent work, students!
+
+34
+00:02:19,444 --> 00:02:24,841
+Remember these five important concepts: DataFrame, drop_duplicates(),
+
+35
+00:02:24,841 --> 00:02:28,204
+correlation, NumPy and Interquartile Range.
+
+36
+00:02:28,484 --> 00:02:34,172
+These concepts are essential for working with data in Artificial Intelligence.
+
+37
+00:02:34,452 --> 00:02:39,564
+Keep practising, and get ready for Module 4: Machine Learning!
+
+38
+00:02:39,844 --> 00:02:42,412
+See you in the next module!
+

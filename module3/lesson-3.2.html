@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 NumPy and pandas: Your Data Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#f1f1ee);--soft:light-dark(#5b5b57,#b3b3ad);--plane:light-dark(#ededea,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--ok:light-dark(#0f7a3d,#5fd08f);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b);--code:#0d1117}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 90px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h1{font-weight:700;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+p{max-width:68ch}
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:50ch;text-wrap:balance}
+.obj{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0 8px}
+.obj h2{margin:0 0 8px;font-size:20px}.obj ul{margin:0;padding-left:1.2em}.obj li{margin:4px 0}
+.vid{margin:24px 0 8px}
+.vid video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid figcaption{font-size:15px;color:var(--soft);margin:8px 0 0}
+.vid .vt{font-weight:700;font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.vid .vt span{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px;font-size:14px}
+.callout{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.remember{margin:22px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:19px;font-weight:500}
+.remember b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--ink);color:var(--bg);font-weight:700}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+tbody tr:nth-child(even){background:var(--plane)}
+td.miss{color:var(--no);font-weight:700}
+.tscroll{overflow-x:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
+p code,li code,td code,.q code,.fbk code,label code,span code{background:var(--plane);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+pre.py{background:var(--code);color:#e6edf3;border-radius:12px;padding:14px 18px;overflow-x:auto;font-size:15px;line-height:1.6;margin:12px 0}
+pre.py .kw{color:#ff7b72}pre.py .st{color:#a5d6ff}pre.py .nu{color:#79c0ff}pre.py .fn{color:#d2a8ff}pre.py .cm{color:#8b949e}
+pre.out{background:light-dark(#eef7f1,#10241a);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;overflow-x:auto;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile .e{font-size:30px;line-height:1}.tile b{display:block;font-size:17px;margin-top:6px}.tile span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+/* activities */
+.act{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.act>.lab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 10px;margin-bottom:8px}
+.q{font-weight:700;font-size:18px;line-height:1.35;margin:6px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--yel);color:#151515;border-color:#151515}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:1}
+button.bad{background:var(--nobg);border-color:var(--no);color:var(--ink);opacity:1}
+.opts.code button{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:15px}
+.fbk{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px}
+.fbk.show{display:block;animation:pop .25s ease-out}
+.fbk.r{background:var(--okbg);border-left:5px solid var(--ok)}.fbk.w{background:var(--nobg);border-left:5px solid var(--no)}
+.fbk b:first-child{display:block}.fbk.r b:first-child{color:var(--ok)}.fbk.w b:first-child{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+input[type=text]{min-width:180px;flex:1;max-width:320px}
+input.ok,select.ok{border-color:var(--ok);background:var(--okbg)}input.bad,select.bad{border-color:var(--no);background:var(--nobg)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mrow b{font-size:17px}
+.mkey{display:grid;gap:6px;margin:10px 0;background:var(--plane);border-radius:12px;padding:12px 14px;font-size:15px}
+.board{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;position:sticky;top:8px;z-index:3;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.board .sc{font-size:26px;font-weight:700}.board .sc b{color:var(--yel)}
+.board button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:36px;padding:4px 14px;font-size:14px}
+.pbar{flex:1 1 160px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.flip button{min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--plane);border:1.5px solid var(--line);border-radius:14px;font-weight:400}
+.flip button b{font-size:18px}.flip button small{font-size:13px;color:var(--soft)}
+.flip button.on{background:var(--ink);color:var(--bg)}.flip button.on small{color:var(--yel)}
+.slider{display:grid;gap:8px;margin:12px 0}
+input[type=range]{width:100%;accent-color:#151515}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{background:var(--plane);border-radius:12px;padding:10px 12px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:14px;color:var(--soft)}
+svg.fig{width:100%;height:auto;display:block;background:var(--plane);border-radius:14px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.music:hover:not(:disabled){background:var(--yel);color:#151515}
+.music svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music.on .bars{display:flex}.music .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.navl{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.navl a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Module 3: Data Fundamentals and Analytics</p>
+  <h1>3.2 NumPy and pandas: Your Data Toolkit</h1>
+  <p class="meta">Read time: 10 min · Activities: 15 min</p>
+  <p class="hook">Eight power readings, one line of code each. NumPy does maths on a whole list at once, and pandas turns tables into something you can control with Python.</p>
+  <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Use NumPy to find the mean, max and position of the max in an array</li><li>Create a pandas DataFrame and read a CSV file</li><li>Take a first look at any dataset with <code>head()</code>, <code>shape</code>, <code>info()</code> and <code>describe()</code></li><li>Select columns and filter rows</li></ul></div>
+<h2>Part 1: NumPy, maths on a whole list at once</h2><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>NumPy: Maths on a Whole List at Once</p>
+<video controls preload="metadata" playsinline poster="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.jpg"><source src="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><p>NumPy stands for <b>Numerical Python</b>. Its superpower: one operation works on the <i>entire</i> array, so you don't write loops.</p><pre class="py"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+load_kw = np.<span class="fn">array</span>([<span class="nu">210</span>, <span class="nu">190</span>, <span class="nu">185</span>, <span class="nu">200</span>, <span class="nu">260</span>, <span class="nu">340</span>, <span class="nu">420</span>, <span class="nu">390</span>])
+<span class="fn">print</span>(load_kw.<span class="fn">mean</span>())
+<span class="fn">print</span>(load_kw.<span class="fn">max</span>())
+<span class="fn">print</span>(load_kw.<span class="fn">argmax</span>())
+<span class="fn">print</span>(load_kw * <span class="nu">1.05</span>)</code></pre><pre class="out">274.375
+420
+6
+[220.5  199.5  194.25 210.   273.   357.   441.   409.5 ]</pre><div class="callout"><b>Why is argmax 6 and not 7?</b> Python counts from zero. Position 6 is the seventh reading, 420 kW.</div><h3>Predict the output</h3><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="mcq" data-a="0"><span class="lab">Predict the output</span><div class="q"><code>a = np.array([4, 8, 6])</code><br>What does <code>print(a.mean())</code> show?</div><div class="opts code"><button type="button">6.0</button><button type="button">18</button><button type="button">8</button><button type="button">3</button></div><div class="ex" hidden> (4 + 8 + 6) ÷ 3 = 6.0</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Predict the output</span><div class="q"><code>a = np.array([4, 8, 6])</code><br>What does <code>print(a.argmax())</code> show?</div><div class="opts code"><button type="button">8</button><button type="button">2</button><button type="button">1</button><button type="button">0</button></div><div class="ex" hidden> The maximum is 8, at position 1 (counting from 0).</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Predict the output</span><div class="q"><code>a = np.array([100, 200])</code><br>What does <code>print(a * 2)</code> show?</div><div class="opts code"><button type="button">[100 200 100 200]</button><button type="button">[200 400]</button><button type="button">600</button><button type="button">Error</button></div><div class="ex" hidden> NumPy multiplies every element. No loop needed.</div><div class="fbk" role="status"></div></div><h2>Part 2: pandas, Excel with superpowers</h2><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>pandas: Excel, But with Superpowers</p>
+<video controls preload="metadata" playsinline poster="videos/Lesson_3.2b_pandas_Excel_With_Superpowers.jpg"><source src="videos/Lesson_3.2b_pandas_Excel_With_Superpowers.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.2b_pandas_Excel_With_Superpowers.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.2b_pandas_Excel_With_Superpowers.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><p>A pandas table is called a <b>DataFrame</b>. Here is our campus dataset: eight buildings and their monthly electricity use.</p><pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="st">&quot;building&quot;</span>:   [<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;D&quot;</span>, <span class="st">&quot;E&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;H&quot;</span>],
+    <span class="st">&quot;type&quot;</span>:       [<span class="st">&quot;Office&quot;</span>, <span class="st">&quot;Hostel&quot;</span>, <span class="st">&quot;Lab&quot;</span>, <span class="st">&quot;Office&quot;</span>, <span class="st">&quot;Hostel&quot;</span>, <span class="st">&quot;Lab&quot;</span>, <span class="st">&quot;Office&quot;</span>, <span class="st">&quot;Hostel&quot;</span>],
+    <span class="st">&quot;floor_area&quot;</span>: [<span class="nu">1100</span>, <span class="nu">900</span>, <span class="nu">980</span>, <span class="nu">650</span>, <span class="nu">850</span>, <span class="nu">720</span>, <span class="nu">1100</span>, <span class="kw">None</span>],
+    <span class="st">&quot;occupancy&quot;</span>:  [<span class="nu">170</span>, <span class="nu">180</span>, <span class="nu">140</span>, <span class="nu">50</span>, <span class="nu">160</span>, <span class="nu">80</span>, <span class="nu">170</span>, <span class="nu">150</span>],
+    <span class="st">&quot;energy_kwh&quot;</span>: [<span class="nu">19000</span>, <span class="nu">13500</span>, <span class="nu">22000</span>, <span class="nu">9000</span>, <span class="nu">12000</span>, <span class="nu">16000</span>, <span class="nu">17500</span>, <span class="nu">12000</span>],
+})
+
+<span class="cm"># or read the same data from a file:</span>
+df = pd.<span class="fn">read_csv</span>(<span class="st">&quot;buildings.csv&quot;</span>)</code></pre><div class="tscroll"><table><thead><tr><th>building</th><th>type</th><th>floor_area</th><th>occupancy</th><th>energy_kwh</th></tr></thead><tbody><tr><td>A</td><td>Office</td><td>1,100</td><td>170</td><td>19,000</td></tr><tr><td>B</td><td>Hostel</td><td>900</td><td>180</td><td>13,500</td></tr><tr><td>C</td><td>Lab</td><td>980</td><td>140</td><td>22,000</td></tr><tr><td>D</td><td>Office</td><td>650</td><td>50</td><td>9,000</td></tr><tr><td>E</td><td>Hostel</td><td>850</td><td>160</td><td>12,000</td></tr><tr><td>F</td><td>Lab</td><td>720</td><td>80</td><td>16,000</td></tr><tr><td>G</td><td>Office</td><td>1,100</td><td>170</td><td>17,500</td></tr><tr><td>H</td><td>Hostel</td><td class="miss">NaN</td><td>150</td><td>12,000</td></tr></tbody></table></div><div class="callout">Building H's floor area is <b>missing</b> (shown as NaN). Real datasets often have gaps like this. We'll fix it in Lesson 3.3.</div><div class="act" data-q="fib" data-a='[&quot;read_csv&quot;, &quot;pd.read_csv&quot;, &quot;read_csv()&quot;]'><span class="lab">Complete the code</span><div class="q">Complete the code to load a CSV file: <code>df = pd.______("buildings.csv")</code></div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> <code>pd.read_csv()</code> turns a CSV file into a DataFrame in one line.</div><div class="fbk" role="status"></div></div><h2>Part 3: First look at the data</h2><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 3</span>First Look at Data: Exploring and Filtering</p>
+<video controls preload="metadata" playsinline poster="videos/Lesson_3.2c_First_Look_at_Data.jpg"><source src="videos/Lesson_3.2c_First_Look_at_Data.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.2c_First_Look_at_Data.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.2c_First_Look_at_Data.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><div class="tscroll"><table><thead><tr><th>Command</th><th>What it tells you</th><th>Our result</th></tr></thead><tbody>
+<tr><td><code>df.head()</code></td><td>First 5 rows</td><td>Buildings A to E</td></tr><tr><td><code>df.shape</code></td><td>(rows, columns)</td><td>(8, 5)</td></tr>
+<tr><td><code>df.info()</code></td><td>Column names, types, non-missing counts</td><td>floor_area: 7 non-null, so 1 missing</td></tr><tr><td><code>df.describe()</code></td><td>Count, mean, min, max and more</td><td>Mean energy 15,125 kWh</td></tr></tbody></table></div>
+<h3>Selecting and filtering</h3><pre class="py"><code>df[<span class="st">&quot;energy_kwh&quot;</span>]                     <span class="cm"># one column</span>
+df[df[<span class="st">&quot;type&quot;</span>] == <span class="st">&quot;Office&quot;</span>]            <span class="cm"># only offices: A, D, G</span>
+df[df[<span class="st">&quot;energy_kwh&quot;</span>] &gt; <span class="nu">15000</span>]          <span class="cm"># A, C, F, G</span>
+df.<span class="fn">sort_values</span>(<span class="st">&quot;energy_kwh&quot;</span>, ascending=<span class="kw">False</span>).<span class="fn">head</span>(<span class="nu">3</span>)   <span class="cm"># C, A, G</span></code></pre><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">What does <code>df.shape</code> tell us?</div><div class="opts"><button type="button">The first five rows</button><button type="button">The number of rows and columns</button><button type="button">The average value</button><button type="button">The column names</button></div><div class="ex" hidden> For our campus data it's (8, 5): 8 buildings, 5 columns.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">Which command shows how many values are present in each column, so you can spot missing ones?</div><div class="opts"><button type="button"><code>df.head()</code></button><button type="button"><code>df.shape</code></button><button type="button"><code>df.info()</code></button><button type="button"><code>df.sort_values()</code></button></div><div class="ex" hidden> info() lists the non-null count for each column. floor_area shows 7 of 8.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Predict the output</span><div class="q">Which buildings does <code>df[df["type"] == "Lab"]</code> return?</div><div class="opts"><button type="button">A and G</button><button type="button">C and F</button><button type="button">B, E and H</button><button type="button">Only C</button></div><div class="ex" hidden> C and F are the two labs.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Predict the output</span><div class="q"><code>df.sort_values("energy_kwh").head(1)</code> sorts lowest first. Which building appears?</div><div class="opts"><button type="button">C</button><button type="button">A</button><button type="button">D</button><button type="button">H</button></div><div class="ex" hidden> D uses the least: 9,000 kWh. Without <code>ascending=False</code>, sorting goes lowest to highest.</div><div class="fbk" role="status"></div></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each command to what it does.</div><div class="mkey"><div><b>A</b> &nbsp;Number of rows and columns</div><div><b>B</b> &nbsp;Loads a CSV file into a DataFrame</div><div><b>C</b> &nbsp;Shows the first five rows</div><div><b>D</b> &nbsp;Statistics: count, mean, min, max</div></div><div class="mrow"><b>1. <code>df.head()</code></b><select data-a="C" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="mrow"><b>2. <code>df.shape</code></b><select data-a="A" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="mrow"><b>3. <code>df.describe()</code></b><select data-a="D" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="mrow"><b>4. <code>pd.read_csv()</code></b><select data-a="B" aria-label="Match for item 4"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> </div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: cleaning messy data.</p>
+<nav class="navl"><a href="lesson-3.1.html">← 3.1 Data Is Everywhere</a><a href="lesson-3.3.html">3.3 Cleaning Data →</a></nav>
+</main>
+<button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span id="mlab">Music: off</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<script>
+(()=>{
+const acts=[...document.querySelectorAll('[data-q]')];
+const total=acts.length, done=new Map();
+const sc=document.getElementById('score'), bar=document.getElementById('pbar');
+function upd(){ if(!sc) return; const r=[...done.values()].filter(Boolean).length; sc.innerHTML='Score: <b>'+r+'</b> / '+total; if(bar) bar.style.width=(done.size/total*100)+'%';
+  const fin=document.getElementById('final'); if(fin&&done.size===total){fin.hidden=false;fin.querySelector('b').textContent=r+' / '+total;} }
+function fb(el,ok,html){const f=el.querySelector('.fbk'); f.className='fbk show '+(ok?'r':'w'); f.innerHTML=html;}
+const norm=s=>s.toLowerCase().replace(/[\s_\-()'"`.]/g,'').replace(/^plus/,'+');
+acts.forEach(el=>{
+  const t=el.dataset.q, ex=el.querySelector('.ex')?.innerHTML||'';
+  if(t==='mcq'){
+    const bs=[...el.querySelectorAll('.opts button')], ans=+el.dataset.a;
+    bs.forEach((b,i)=>b.addEventListener('click',()=>{
+      if(done.has(el)) return; const ok=i===ans; done.set(el,ok);
+      bs.forEach(x=>x.disabled=true); b.classList.add(ok?'ok':'bad'); bs[ans].classList.add('ok');
+      fb(el,ok,(ok?'<b>Correct!</b>':'<b>Not quite. The answer is '+bs[ans].innerHTML+'.</b>')+ex); upd();
+    }));
+  } else if(t==='fib'){
+    const inp=el.querySelector('input'), btn=el.querySelector('button.chk'), acc=JSON.parse(el.dataset.a);
+    const go=()=>{ if(!inp.value.trim()) return; const ok=acc.some(a=>norm(a)===norm(inp.value)); if(!done.has(el)) done.set(el,ok);
+      inp.className=ok?'ok':'bad'; if(ok){inp.disabled=true;btn.disabled=true;}
+      fb(el,ok,(ok?'<b>Correct!</b>':'<b>Not yet. Try again, or reveal the answer.</b>')+(ok?ex:'')); 
+      if(!ok&&!el.querySelector('.rev')){const r=document.createElement('button');r.className='rev';r.type='button';r.textContent='Show answer';r.onclick=()=>{inp.value=acc[0];inp.className='ok';inp.disabled=true;btn.disabled=true;r.remove();fb(el,true,'<b>Answer: '+acc[0]+'</b>'+ex);};btn.after(r);} upd(); };
+    btn.addEventListener('click',go); inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+  } else if(t==='match'){
+    const ss=[...el.querySelectorAll('select')], btn=el.querySelector('button.chk');
+    btn.addEventListener('click',()=>{ if(ss.some(s=>!s.value)){fb(el,false,'<b>Pick an answer for every row first.</b>');return;}
+      let n=0; ss.forEach(s=>{const ok=s.value===s.dataset.a; s.className=ok?'ok':'bad'; if(ok)n++;});
+      const ok=n===ss.length; if(!done.has(el)) done.set(el,ok);
+      if(ok){ss.forEach(s=>s.disabled=true);btn.disabled=true;}
+      fb(el,ok,(ok?'<b>All '+n+' correct!</b>':'<b>'+n+' of '+ss.length+' correct.</b> Red rows are wrong. Change them and check again.')+(ok?ex:'')); upd(); });
+  }
+});
+document.getElementById('reset')?.addEventListener('click',()=>location.reload());
+document.querySelectorAll('.flip button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');const s=b.querySelector('small'),t=b.dataset;s.textContent=b.classList.contains('on')?t.back:t.hint;b.setAttribute('aria-pressed',b.classList.contains('on'));}));
+upd();
+/* light background music, made live in the browser (no audio file, no copyright) */
+const btn=document.getElementById('music'),lab=document.getElementById('mlab'),vids=[...document.querySelectorAll('video')];
+let ctx=null,master=null,timer=null,want=false,step=0,next=0;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];
+const hz=m=>440*2**((m-69)/12);
+function note(m,t,d,v,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.4,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05);}
+function schedule(){while(next<ctx.currentTime+1.2){const c=chords[Math.floor(step/8)%4],beat=.42;
+  if(step%8===0){c.forEach(m=>note(m-12,next,beat*8,.05,'sine'));note(c[0]-24,next,beat*8,.07,'triangle');}
+  const arp=[0,1,2,3,2,1,2,3][step%8]; if(step%2===0||Math.random()<.4)note(c[arp]+12,next,beat*2.2,.035,'sine'); next+=beat;step++;}}
+function start(){try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.6;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;master.connect(lp);lp.connect(ctx.destination);}
+  ctx.resume();next=ctx.currentTime+.1;if(!timer)timer=setInterval(schedule,300);schedule();}catch(e){lab.textContent='Music not available';}}
+function stop(){if(timer){clearInterval(timer);timer=null;}if(ctx)ctx.suspend();}
+const playing=()=>vids.some(v=>!v.paused&&!v.ended);
+function show(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?(playing()?'Music: paused for video':'Music: on'):'Music: off';}
+btn.addEventListener('click',()=>{want=!want;if(want&&!playing())start();else stop();show();});
+vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.pause()});stop();show()});
+  ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
+})();
+</script>
+</body>
+</html>

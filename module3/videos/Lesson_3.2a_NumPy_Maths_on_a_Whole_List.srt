@@ -1,0 +1,184 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:07,140
+Imagine you are working in a power generation plant.
+
+3
+00:00:07,420 --> 00:00:12,984
+You need to monitor electricity demand at different times of the day. You have
+
+4
+00:00:12,984 --> 00:00:15,196
+eight different power readings.
+
+5
+00:00:15,476 --> 00:00:20,630
+Now, how can you calculate the average demand, find the highest demand, and
+
+6
+00:00:20,630 --> 00:00:23,516
+increase all the readings by five percent?
+
+7
+00:00:23,796 --> 00:00:27,876
+Doing these calculations one by one would take time.
+
+8
+00:00:28,156 --> 00:00:31,396
+This is where NumPy becomes useful!
+
+9
+00:00:31,996 --> 00:00:35,308
+NumPy stands for Numerical Python.
+
+10
+00:00:35,588 --> 00:00:38,088
+It is a popular Python library used
+
+11
+00:00:38,088 --> 00:00:41,732
+for numerical calculations and working with arrays.
+
+12
+00:00:42,012 --> 00:00:47,214
+One of its biggest advantages is that we can perform mathematical operations
+
+13
+00:00:47,214 --> 00:00:51,252
+on an entire array at once, without writing separate loops.
+
+14
+00:00:51,532 --> 00:00:55,204
+Let's understand this with a practical example.
+
+15
+00:00:55,804 --> 00:00:59,716
+First, we import NumPy using the statement:
+
+16
+00:00:59,996 --> 00:01:02,780
+import numpy as np
+
+17
+00:01:03,060 --> 00:01:08,868
+Here, we are importing the NumPy library and giving it a short name, np.
+
+18
+00:01:09,148 --> 00:01:14,500
+Next, we create an array containing eight electricity demand readings:
+
+19
+00:01:14,780 --> 00:01:29,732
+load_kw = np.array([210, 190, 185, 200, 260, 340, 420, 390])
+
+20
+00:01:30,012 --> 00:01:33,358
+These values represent power demand in kilowatts
+
+21
+00:01:33,358 --> 00:01:35,868
+at eight different times of the day.
+
+22
+00:01:36,148 --> 00:01:39,772
+Now, let's perform some calculations.
+
+23
+00:01:40,052 --> 00:01:42,308
+First, we use:
+
+24
+00:01:42,588 --> 00:01:45,804
+print(load_kw.mean())
+
+25
+00:01:46,084 --> 00:01:54,484
+This calculates the average power demand. The result is 274.375 kilowatts.
+
+26
+00:01:54,764 --> 00:01:56,636
+Next:
+
+27
+00:01:56,916 --> 00:02:00,252
+print(load_kw.max())
+
+28
+00:02:00,532 --> 00:02:06,412
+This identifies the maximum power demand, which is 420 kilowatts.
+
+29
+00:02:06,692 --> 00:02:09,572
+Now, look at this statement:
+
+30
+00:02:09,852 --> 00:02:13,524
+print(load_kw.argmax())
+
+31
+00:02:13,804 --> 00:02:19,780
+It identifies the position of the maximum value. The result is 6.
+
+32
+00:02:20,060 --> 00:02:26,596
+Remember, Python indexing starts from zero. Therefore, position 6 represents
+
+33
+00:02:26,596 --> 00:02:30,380
+the seventh reading, which is 420 kilowatts.
+
+34
+00:02:30,660 --> 00:02:33,804
+Finally, look at this statement:
+
+35
+00:02:34,084 --> 00:02:38,524
+print(load_kw * 1.05)
+
+36
+00:02:38,804 --> 00:02:40,916
+What does this do?
+
+37
+00:02:41,196 --> 00:02:46,788
+It increases every value in the array by five percent in a single operation.
+
+38
+00:02:47,068 --> 00:02:52,112
+We don't need to write a separate calculation for each value. NumPy
+
+39
+00:02:52,112 --> 00:02:56,404
+automatically performs the operation on the entire array.
+
+40
+00:02:57,004 --> 00:03:00,364
+So, students, what have we learned?
+
+41
+00:03:00,644 --> 00:03:06,181
+Using NumPy, we can calculate the average, find the maximum value, identify
+
+42
+00:03:06,181 --> 00:03:11,276
+its position, and perform mathematical operations on an entire array.
+
+43
+00:03:11,556 --> 00:03:14,099
+The biggest advantage is that we don't
+
+44
+00:03:14,099 --> 00:03:17,244
+need to write loops for these array operations.
+
+45
+00:03:17,524 --> 00:03:23,452
+NumPy makes numerical calculations easier, faster, and more efficient.
+
+46
+00:03:23,732 --> 00:03:25,604
+Thank you!
+

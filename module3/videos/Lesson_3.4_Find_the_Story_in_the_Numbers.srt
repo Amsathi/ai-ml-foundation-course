@@ -1,0 +1,224 @@
+1
+00:00:00,500 --> 00:00:02,900
+Hello, students!
+
+2
+00:00:03,180 --> 00:00:06,358
+In our previous lessons, we learned how
+
+3
+00:00:06,358 --> 00:00:10,596
+to create, explore, and clean datasets using pandas.
+
+4
+00:00:10,876 --> 00:00:13,780
+But here is an important question.
+
+5
+00:00:14,060 --> 00:00:16,517
+Once we have clean data, how do we
+
+6
+00:00:16,517 --> 00:00:20,276
+understand what the numbers are actually telling us?
+
+7
+00:00:20,556 --> 00:00:23,964
+This is where data analysis comes in.
+
+8
+00:00:24,244 --> 00:00:29,116
+Let's continue with our campus electricity consumption example.
+
+9
+00:00:29,716 --> 00:00:34,420
+First, let's understand five important statistical measures.
+
+10
+00:00:34,700 --> 00:00:39,332
+The mean is the average electricity consumption of all buildings.
+
+11
+00:00:39,612 --> 00:00:44,436
+The median is the middle value when all the readings are arranged in order.
+
+12
+00:00:44,716 --> 00:00:50,020
+The standard deviation tells us how much the values differ from the average.
+
+13
+00:00:50,300 --> 00:00:52,662
+The minimum and maximum identify
+
+14
+00:00:52,662 --> 00:00:56,132
+the lowest and highest electricity consumption.
+
+15
+00:00:56,412 --> 00:01:00,212
+Finally, the 75th percentile tells us the value
+
+16
+00:01:00,212 --> 00:01:04,092
+below which 75 percent of the observations fall.
+
+17
+00:01:04,372 --> 00:01:10,084
+These five measures help us understand the overall behaviour of our dataset.
+
+18
+00:01:10,364 --> 00:01:15,188
+Now, remember this important difference between mean and median.
+
+19
+00:01:15,468 --> 00:01:21,324
+Imagine five numbers: 2, 9, 4, 7, and 100.
+
+20
+00:01:21,604 --> 00:01:26,356
+The mean is 24.4, but the median is only 7.
+
+21
+00:01:26,636 --> 00:01:28,508
+Why?
+
+22
+00:01:28,788 --> 00:01:33,804
+Because the extreme value, 100, pulls the average upwards.
+
+23
+00:01:34,404 --> 00:01:37,740
+Next, let's understand correlation.
+
+24
+00:01:38,020 --> 00:01:43,156
+Correlation tells us how two variables move in relation to each other.
+
+25
+00:01:43,436 --> 00:01:47,372
+Its value ranges from minus one to plus one.
+
+26
+00:01:47,652 --> 00:01:53,220
+A value close to plus one means both variables tend to increase together.
+
+27
+00:01:53,500 --> 00:01:55,833
+A value close to minus one means
+
+28
+00:01:55,833 --> 00:01:59,332
+one tends to increase while the other decreases.
+
+29
+00:01:59,612 --> 00:02:04,244
+A value close to zero indicates little linear relationship.
+
+30
+00:02:04,524 --> 00:02:11,565
+In our campus dataset, electricity consumption has a correlation of 0.69 with
+
+31
+00:02:11,565 --> 00:02:15,588
+floor area, compared to 0.37 with occupancy.
+
+32
+00:02:15,868 --> 00:02:21,199
+This suggests that building size has a stronger relationship with electricity
+
+33
+00:02:21,199 --> 00:02:23,068
+consumption in our dataset.
+
+34
+00:02:23,348 --> 00:02:27,524
+But remember: correlation does not mean causation!
+
+35
+00:02:28,124 --> 00:02:33,904
+Now, suppose we want to compare electricity consumption across offices,
+
+36
+00:02:33,904 --> 00:02:36,020
+hostels, and laboratories.
+
+37
+00:02:36,300 --> 00:02:41,096
+We can use the pandas groupby() function to calculate the average energy
+
+38
+00:02:41,096 --> 00:02:43,428
+consumption for each building type.
+
+39
+00:02:43,708 --> 00:02:48,364
+But is comparing total electricity consumption always fair?
+
+40
+00:02:48,644 --> 00:02:50,828
+Not necessarily!
+
+41
+00:02:51,108 --> 00:02:56,532
+A large building naturally may consume more electricity than a small building.
+
+42
+00:02:56,812 --> 00:02:59,270
+So, let's create a new measurement
+
+43
+00:02:59,270 --> 00:03:02,740
+called electricity consumption per square metre.
+
+44
+00:03:03,020 --> 00:03:07,364
+We divide total energy consumption by floor area.
+
+45
+00:03:07,644 --> 00:03:13,572
+This gives us a fairer comparison of energy efficiency across buildings.
+
+46
+00:03:13,852 --> 00:03:16,439
+Creating a meaningful new column from
+
+47
+00:03:16,439 --> 00:03:19,516
+existing data is called Feature Engineering.
+
+48
+00:03:19,796 --> 00:03:25,067
+In our example, laboratories have higher energy consumption per square metre
+
+49
+00:03:25,067 --> 00:03:29,852
+because they contain equipment that requires significant electricity.
+
+50
+00:03:30,452 --> 00:03:33,500
+So, students, remember:
+
+51
+00:03:33,780 --> 00:03:38,242
+Statistics help us understand data, correlation helps us identify
+
+52
+00:03:38,242 --> 00:03:43,459
+relationships, grouping helps us compare categories, and feature engineering
+
+53
+00:03:43,459 --> 00:03:46,068
+helps us discover meaningful insights.
+
+54
+00:03:46,348 --> 00:03:52,732
+The real power of data analysis is not just calculating numbers. It is finding
+
+55
+00:03:52,732 --> 00:03:54,532
+the story behind them!
+
+56
+00:03:54,812 --> 00:03:56,684
+Thank you!
+
