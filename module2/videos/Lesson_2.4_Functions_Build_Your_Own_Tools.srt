@@ -1,0 +1,199 @@
+1
+00:00:00,600 --> 00:00:03,038
+Hello, students!
+
+2
+00:00:03,038 --> 00:00:05,812
+Today you build your own tools.
+
+3
+00:00:05,812 --> 00:00:09,138
+In Python, these tools are called functions.
+
+4
+00:00:10,446 --> 00:00:13,146
+A function is a mini-machine.
+
+5
+00:00:13,146 --> 00:00:15,546
+You give it inputs, it does the work,
+
+6
+00:00:15,546 --> 00:00:17,521
+and it gives back an answer.
+
+7
+00:00:18,452 --> 00:00:23,552
+The best part: you write it once, and use it a thousand times.
+
+8
+00:00:23,552 --> 00:00:26,527
+You've already used functions made by others,
+
+9
+00:00:26,527 --> 00:00:29,439
+like print, len and round.
+
+10
+00:00:29,439 --> 00:00:31,389
+Now let's make our own.
+
+11
+00:00:32,714 --> 00:00:36,189
+Let's build a tool that finds the area of a circle,
+
+12
+00:00:36,189 --> 00:00:38,451
+like the cross section of a pipe.
+
+13
+00:00:39,352 --> 00:00:41,989
+First, import math.
+
+14
+00:00:41,989 --> 00:00:47,802
+This unlocks ready-made tools, like math.pi, and math.sqrt.
+
+15
+00:00:48,726 --> 00:00:51,526
+def starts the function.
+
+16
+00:00:51,526 --> 00:00:53,401
+circle_area is its name,
+
+17
+00:00:53,401 --> 00:00:57,288
+and diameter, in brackets, is the input.
+
+18
+00:00:57,288 --> 00:00:59,301
+We call it a parameter.
+
+19
+00:01:00,236 --> 00:01:04,711
+Inside, indented, the function finds the radius.
+
+20
+00:01:04,711 --> 00:01:09,136
+Then return sends the answer back: pi times radius squared.
+
+21
+00:01:10,066 --> 00:01:12,154
+Now we use it.
+
+22
+00:01:12,154 --> 00:01:17,629
+For a 200 millimetre pipe, the diameter is 0.2 metres.
+
+23
+00:01:17,629 --> 00:01:21,954
+The area is 0.0314 square metres.
+
+24
+00:01:23,296 --> 00:01:26,271
+Let's recap the three key words.
+
+25
+00:01:26,271 --> 00:01:29,184
+def starts the function: then the name,
+
+26
+00:01:29,184 --> 00:01:31,971
+the inputs in brackets, and a colon.
+
+27
+00:01:32,886 --> 00:01:35,611
+return sends the answer back.
+
+28
+00:01:35,611 --> 00:01:37,186
+If you forget return,
+
+29
+00:01:37,186 --> 00:01:40,686
+the function gives back a special value called None.
+
+30
+00:01:41,612 --> 00:01:44,112
+And import brings in ready-made tools,
+
+31
+00:01:44,112 --> 00:01:47,137
+so you don't have to build everything yourself.
+
+32
+00:01:48,458 --> 00:01:50,996
+Here's a toolkit with three functions,
+
+33
+00:01:50,996 --> 00:01:55,783
+one each for mechanical, electrical, and money problems.
+
+34
+00:01:55,783 --> 00:01:58,958
+Notice a function can take more than one input.
+
+35
+00:01:59,920 --> 00:02:04,883
+kinetic energy is half times mass times velocity squared.
+
+36
+00:02:04,883 --> 00:02:07,745
+A one tonne car at 20 metres per second,
+
+37
+00:02:07,745 --> 00:02:12,233
+that's 72 kilometres per hour, has 200,000 joules.
+
+38
+00:02:13,158 --> 00:02:17,396
+parallel finds the total of two resistors in parallel.
+
+39
+00:02:17,396 --> 00:02:20,721
+Two 100 ohm resistors give 50 ohms.
+
+40
+00:02:21,644 --> 00:02:25,494
+And emi calculates a monthly loan payment.
+
+41
+00:02:25,494 --> 00:02:28,144
+A 5 lakh loan at 9 percent for 5
+
+42
+00:02:28,144 --> 00:02:32,682
+years costs 10,379 rupees every month.
+
+43
+00:02:34,010 --> 00:02:37,610
+Real talk: big AI programs are just hundreds of
+
+44
+00:02:37,610 --> 00:02:40,947
+small functions like these, stacked together.
+
+45
+00:02:41,872 --> 00:02:43,597
+Your turn.
+
+46
+00:02:43,597 --> 00:02:47,847
+Write a function that converts Celsius to Fahrenheit.
+
+47
+00:02:47,847 --> 00:02:52,747
+Multiply by 9, divide by 5, and add 32.
+
+48
+00:02:52,747 --> 00:02:55,122
+Test it with 100.
+
+49
+00:02:55,122 --> 00:02:57,722
+You should get 212.
+
+50
+00:02:57,722 --> 00:02:59,297
+See you next time!

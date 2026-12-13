@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:03,038
+Hello, students!
+
+2
+00:00:03,038 --> 00:00:05,438
+Welcome to Module 2.
+
+3
+00:00:05,438 --> 00:00:08,450
+In this module, you become a programmer.
+
+4
+00:00:09,374 --> 00:00:12,324
+No coding experience is needed.
+
+5
+00:00:12,324 --> 00:00:16,199
+There is just one rule: learn by typing.
+
+6
+00:00:16,199 --> 00:00:19,111
+Type every example yourself.
+
+7
+00:00:19,111 --> 00:00:21,986
+Your fingers learn faster than your eyes.
+
+8
+00:00:23,300 --> 00:00:25,712
+So, why Python?
+
+9
+00:00:25,712 --> 00:00:30,237
+Because Python is the language of Artificial Intelligence.
+
+10
+00:00:30,237 --> 00:00:34,887
+ChatGPT-style models and self-driving car research both use it.
+
+11
+00:00:35,818 --> 00:00:38,706
+It also runs real products.
+
+12
+00:00:38,706 --> 00:00:43,643
+Instagram's back end uses Python, and so do scripts at NASA.
+
+13
+00:00:44,544 --> 00:00:47,031
+Python reads almost like English,
+
+14
+00:00:47,031 --> 00:00:50,169
+so it is one of the easiest languages to learn.
+
+15
+00:00:51,086 --> 00:00:54,023
+And it's free, with ready-made tools for maths,
+
+16
+00:00:54,023 --> 00:00:56,523
+data and machine learning.
+
+17
+00:00:56,523 --> 00:00:58,536
+That's why we start here.
+
+18
+00:00:59,876 --> 00:01:02,226
+Where will we write code?
+
+19
+00:01:02,226 --> 00:01:04,326
+In Google Colab.
+
+20
+00:01:04,326 --> 00:01:06,751
+It runs Python in your web browser,
+
+21
+00:01:06,751 --> 00:01:08,901
+so there is nothing to install.
+
+22
+00:01:09,826 --> 00:01:14,126
+Step one: go to colab.research.google.com,
+
+23
+00:01:14,126 --> 00:01:16,713
+and sign in with your Google account.
+
+24
+00:01:17,616 --> 00:01:20,741
+Step two: click New notebook.
+
+25
+00:01:20,741 --> 00:01:23,891
+A notebook is made of boxes called cells.
+
+26
+00:01:24,806 --> 00:01:27,431
+Step three: type your code in a cell,
+
+27
+00:01:27,431 --> 00:01:30,269
+and press Shift and Enter together.
+
+28
+00:01:30,269 --> 00:01:33,118
+The output appears right below the cell.
+
+29
+00:01:34,460 --> 00:01:37,935
+Now, let's write your very first line of code.
+
+30
+00:01:38,866 --> 00:01:39,303
+Type print, open bracket, and then Hello,
+
+31
+00:01:39,303 --> 00:01:45,528
+AI world, inside double quotes.
+
+32
+00:01:45,528 --> 00:01:47,004
+Close the bracket.
+
+33
+00:01:47,904 --> 00:01:49,354
+Press Shift and Enter,
+
+34
+00:01:49,354 --> 00:01:52,754
+and Python prints the message exactly as you wrote it:
+
+35
+00:01:52,754 --> 00:01:54,679
+Hello, AI world!
+
+36
+00:01:55,598 --> 00:01:59,935
+On the next line, type print, 25 plus 17.
+
+37
+00:02:00,868 --> 00:02:03,980
+This time Python prints 42.
+
+38
+00:02:03,980 --> 00:02:07,480
+It does the maths first, and then prints the answer.
+
+39
+00:02:08,394 --> 00:02:10,607
+Notice the difference.
+
+40
+00:02:10,607 --> 00:02:13,344
+Text goes inside quotes.
+
+41
+00:02:13,344 --> 00:02:14,794
+Numbers don't.
+
+42
+00:02:16,200 --> 00:02:20,300
+Any line that starts with a hash symbol is a comment.
+
+43
+00:02:20,300 --> 00:02:23,175
+Python ignores it completely.
+
+44
+00:02:23,175 --> 00:02:25,363
+Comments are notes for humans.
+
+45
+00:02:26,294 --> 00:02:30,019
+You can also add a comment at the end of a line.
+
+46
+00:02:30,019 --> 00:02:34,244
+Here, five times one thousand gives 5000.
+
+47
+00:02:34,244 --> 00:02:36,869
+That's five kilonewtons in newtons.
+
+48
+00:02:37,780 --> 00:02:40,993
+Good programmers leave comments, so that others,
+
+49
+00:02:40,993 --> 00:02:43,993
+and their future selves, understand the code.
+
+50
+00:02:45,322 --> 00:02:49,022
+Before we go further, three ground rules.
+
+51
+00:02:49,022 --> 00:02:52,572
+One: type every example yourself.
+
+52
+00:02:52,572 --> 00:02:54,135
+No copy-paste.
+
+53
+00:02:55,056 --> 00:02:57,794
+Two: errors are normal.
+
+54
+00:02:57,794 --> 00:03:02,381
+Every programmer sees red error messages every single day.
+
+55
+00:03:02,381 --> 00:03:04,269
+You will learn to read them.
+
+56
+00:03:05,198 --> 00:03:08,373
+Three: break things on purpose.
+
+57
+00:03:08,373 --> 00:03:13,023
+Change a number, delete a bracket, and see what happens.
+
+58
+00:03:13,023 --> 00:03:14,748
+That's how it sticks.
+
+59
+00:03:16,076 --> 00:03:21,626
+So, students, open Colab now and run your first line of code.
+
+60
+00:03:21,626 --> 00:03:26,739
+Next, we'll learn how Python stores values in variables.
+
+61
+00:03:26,739 --> 00:03:28,001
+See you there!
