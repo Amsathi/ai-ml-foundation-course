@@ -1,284 +1,284 @@
 1
-00:00:00,600 --> 00:00:02,483
+00:00:00,600 --> 00:00:01,867
 Hello, students!
 
 2
-00:00:02,483 --> 00:00:06,205
+00:00:01,867 --> 00:00:05,990
 In this video, we'll learn how Python remembers values,
 
 3
-00:00:06,205 --> 00:00:10,343
+00:00:05,990 --> 00:00:10,574
 what kinds of values it knows, and how it talks to the user.
 
 4
-00:00:11,637 --> 00:00:14,452
+00:00:12,009 --> 00:00:15,745
 A variable is a box with a name on it.
 
 5
-00:00:14,452 --> 00:00:17,909
+00:00:15,745 --> 00:00:19,373
 You put a value into the box using the equals sign.
 
 6
-00:00:18,766 --> 00:00:23,601
+00:00:20,272 --> 00:00:24,684
 Here, the box called length holds 6.0 metres.
 
 7
-00:00:24,610 --> 00:00:28,559
+00:00:25,604 --> 00:00:29,017
 And the box called width holds 0.3 metres.
 
 8
-00:00:29,479 --> 00:00:31,133
+00:00:29,811 --> 00:00:31,538
 Now we multiply them,
 
 9
-00:00:31,133 --> 00:00:34,416
+00:00:31,538 --> 00:00:34,965
 and store the answer in a new box called area.
 
 10
-00:00:35,310 --> 00:00:39,810
+00:00:35,899 --> 00:00:40,253
 Finally we print area, rounded to two decimal places.
 
 11
-00:00:39,810 --> 00:00:43,319
+00:00:40,253 --> 00:00:43,402
 The answer is 1.8 square metres.
 
 12
-00:00:44,375 --> 00:00:45,786
+00:00:44,349 --> 00:00:45,703
 Why round?
 
 13
-00:00:45,786 --> 00:00:51,516
+00:00:45,703 --> 00:00:51,200
 Without it, Python shows 1.7999999999999998,
 
 14
-00:00:51,516 --> 00:00:54,337
+00:00:51,200 --> 00:00:53,905
 because computers store decimals in binary.
 
 15
-00:00:54,337 --> 00:00:56,128
+00:00:53,905 --> 00:00:55,864
 Rounding keeps it clean.
 
 16
-00:00:57,312 --> 00:00:59,786
+00:00:57,158 --> 00:01:00,054
 Variable names follow a few rules.
 
 17
-00:00:59,786 --> 00:01:03,856
+00:01:00,054 --> 00:01:04,320
 Start with a letter, and use an underscore instead of a space,
 
 18
-00:01:03,856 --> 00:01:05,918
+00:01:04,320 --> 00:01:06,480
 like beam underscore length.
 
 19
-00:01:06,905 --> 00:01:11,121
+00:01:07,515 --> 00:01:11,626
 A name can't start with a number, so 2 beam is not allowed.
 
 20
-00:01:12,042 --> 00:01:14,138
+00:01:12,524 --> 00:01:14,680
 It can't contain spaces.
 
 21
-00:01:15,056 --> 00:01:16,700
+00:01:15,625 --> 00:01:17,181
 And it can't use a hyphen,
 
 22
-00:01:16,700 --> 00:01:19,876
+00:01:17,181 --> 00:01:20,189
 because Python reads a hyphen as minus.
 
 23
-00:01:19,876 --> 00:01:23,860
+00:01:20,189 --> 00:01:25,297
 Most important of all: pick names that explain themselves.
 
 24
-00:01:25,039 --> 00:01:27,811
+00:01:26,809 --> 00:01:29,453
 Every value in Python has a type.
 
 25
-00:01:27,811 --> 00:01:30,464
+00:01:29,453 --> 00:01:32,121
 You'll use four types all the time.
 
 26
-00:01:31,487 --> 00:01:37,790
+00:01:33,151 --> 00:01:38,659
 int, short for integer, holds whole numbers, like 25 or minus 3.
 
 27
-00:01:38,768 --> 00:01:43,773
+00:01:39,513 --> 00:01:44,266
 float holds decimals, like 9.81 or 3.14.
 
 28
-00:01:44,632 --> 00:01:50,433
+00:01:45,082 --> 00:01:50,637
 str, short for string, holds text, like Steel, or E E E.
 
 29
-00:01:50,433 --> 00:01:53,444
+00:01:50,637 --> 00:01:53,301
 Text always goes inside quotes.
 
 30
-00:01:54,508 --> 00:01:58,326
+00:01:54,242 --> 00:01:58,058
 And bool holds just two values: True or False.
 
 31
-00:01:58,326 --> 00:02:02,021
+00:01:58,058 --> 00:02:01,769
 We'll use these a lot when our code makes decisions.
 
 32
-00:02:03,423 --> 00:02:06,451
+00:02:03,177 --> 00:02:07,892
 Python is also a powerful calculator.
 
 33
-00:02:06,451 --> 00:02:11,037
+00:02:07,892 --> 00:02:12,847
 Plus, minus and star do add, subtract and multiply.
 
 34
-00:02:11,037 --> 00:02:13,091
+00:02:12,847 --> 00:02:15,174
 4 star 5 is 20.
 
 35
-00:02:14,017 --> 00:02:16,362
+00:02:16,223 --> 00:02:18,679
 A single slash divides.
 
 36
-00:02:16,362 --> 00:02:20,114
+00:02:18,679 --> 00:02:21,652
 7 divided by 2 is 3.5.
 
 37
-00:02:21,242 --> 00:02:24,142
+00:02:22,546 --> 00:02:25,382
 A double slash does whole number division.
 
 38
-00:02:24,142 --> 00:02:28,999
+00:02:25,382 --> 00:02:29,967
 It drops the decimal part, so 7 double slash 2 is 3.
 
 39
-00:02:30,048 --> 00:02:32,798
+00:02:30,956 --> 00:02:33,494
 The percent sign gives the remainder.
 
 40
-00:02:32,798 --> 00:02:37,211
+00:02:33,494 --> 00:02:37,327
 7 divided by 2 leaves a remainder of 1.
 
 41
-00:02:38,412 --> 00:02:40,843
+00:02:38,370 --> 00:02:41,718
 Double star means power.
 
 42
-00:02:40,843 --> 00:02:43,847
+00:02:41,718 --> 00:02:44,832
 2 to the power 10 is 1024.
 
 43
-00:02:44,945 --> 00:02:48,357
+00:02:45,970 --> 00:02:49,254
 And comparison signs give True or False.
 
 44
-00:02:48,357 --> 00:02:50,318
+00:02:49,254 --> 00:02:51,087
 Is 5 greater than 3?
 
 45
-00:02:50,318 --> 00:02:51,589
+00:02:51,087 --> 00:02:52,245
 True.
 
 46
-00:02:51,589 --> 00:02:55,211
+00:02:52,245 --> 00:02:55,548
 Note: double equals checks if two values are equal,
 
 47
-00:02:55,211 --> 00:02:58,449
+00:02:55,548 --> 00:02:58,501
 while a single equals puts a value in a box.
 
 48
-00:02:59,675 --> 00:03:04,047
+00:02:59,618 --> 00:03:03,969
 Now let's make our program talk to the user, using input.
 
 49
-00:03:04,047 --> 00:03:06,688
+00:03:03,969 --> 00:03:06,980
 This program applies Ohm's law.
 
 50
-00:03:07,672 --> 00:03:10,870
+00:03:08,102 --> 00:03:12,475
 The first line asks the user for the voltage.
 
 51
-00:03:10,870 --> 00:03:12,687
+00:03:12,475 --> 00:03:14,468
 Say the user types 12.
 
 52
-00:03:13,464 --> 00:03:16,385
+00:03:15,321 --> 00:03:18,157
 The second line asks for the resistance.
 
 53
-00:03:16,385 --> 00:03:18,750
+00:03:18,157 --> 00:03:20,071
 Say the user types 4.
 
 54
-00:03:19,866 --> 00:03:22,895
+00:03:20,974 --> 00:03:24,134
 The last line divides voltage by resistance,
 
 55
-00:03:22,895 --> 00:03:26,316
+00:03:24,134 --> 00:03:27,704
 and prints the current: 3.0 amps.
 
 56
-00:03:27,251 --> 00:03:28,850
+00:03:28,680 --> 00:03:30,300
 Here's a plot twist.
 
 57
-00:03:28,850 --> 00:03:33,009
+00:03:30,300 --> 00:03:34,864
 input always gives you text, even if the user types a number.
 
 58
-00:03:33,009 --> 00:03:34,875
+00:03:34,864 --> 00:03:36,867
 That's why we wrap it in float,
 
 59
-00:03:34,875 --> 00:03:37,318
+00:03:36,867 --> 00:03:39,490
 to turn the text into a decimal number.
 
 60
-00:03:38,518 --> 00:03:39,851
+00:03:40,779 --> 00:03:42,041
 Quick check!
 
 61
-00:03:39,851 --> 00:03:42,506
+00:03:42,041 --> 00:03:44,555
 What's the answer to 17 percent 5?
 
 62
-00:03:42,506 --> 00:03:44,623
+00:03:44,555 --> 00:03:46,483
 Pause the video and think.
 
 63
-00:03:45,658 --> 00:03:48,536
+00:03:47,425 --> 00:03:49,081
 The answer is 2.
 
 64
-00:03:48,536 --> 00:03:51,319
+00:03:49,081 --> 00:03:51,576
 5 goes into 17 three times,
 
 65
-00:03:51,319 --> 00:03:54,583
+00:03:51,576 --> 00:03:54,504
 which makes 15, and the remainder is 2.
 
 66
-00:03:55,966 --> 00:03:57,300
+00:03:55,744 --> 00:03:56,996
 Your turn.
 
 67
-00:03:57,300 --> 00:04:00,104
+00:03:56,996 --> 00:03:59,626
 Convert your height from centimetres to feet.
 
 68
-00:04:00,104 --> 00:04:03,089
+00:03:59,626 --> 00:04:02,888
 One foot is 30.48 centimetres.
 
 69
-00:04:03,089 --> 00:04:06,736
+00:04:02,888 --> 00:04:08,304
 Use a variable, divide, and print the answer.
 
 70
-00:04:06,736 --> 00:04:08,718
+00:04:08,304 --> 00:04:12,635
 You have five minutes.
 
 71
-00:04:08,718 --> 00:04:09,524
+00:04:12,635 --> 00:04:16,005
 Go!
 
