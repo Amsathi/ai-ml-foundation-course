@@ -1,216 +1,216 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,837
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:04,459
+00:00:01,993 --> 00:00:04,150
 Welcome back!
 
 3
-00:00:04,721 --> 00:00:07,714
+00:00:04,464 --> 00:00:08,057
 In this video, we are going to revise Part
 
 4
-00:00:07,714 --> 00:00:11,277
+00:00:08,057 --> 00:00:12,335
 A of our Module 3 Quiz: Multiple Choice Questions.
 
 5
-00:00:11,539 --> 00:00:15,677
+00:00:12,649 --> 00:00:17,322
 Let's go through all ten questions and understand the correct answers.
 
 6
-00:00:16,191 --> 00:00:19,607
+00:00:17,903 --> 00:00:20,740
 Question 1: Hourly power demand over a week
 
 7
-00:00:19,607 --> 00:00:22,467
+00:00:20,740 --> 00:00:23,115
 is an example of which type of data?
 
 8
-00:00:22,742 --> 00:00:27,126
+00:00:23,344 --> 00:00:28,788
 The correct answer is B – Time Series Data.
 
 9
-00:00:27,458 --> 00:00:30,664
+00:00:29,200 --> 00:00:31,955
 Why? Because power demand is recorded at
 
 10
-00:00:30,664 --> 00:00:34,110
+00:00:31,955 --> 00:00:34,916
 regular time intervals, such as every hour.
 
 11
-00:00:34,645 --> 00:00:39,309
+00:00:35,376 --> 00:00:40,020
 Question 2: Which function is used to load a CSV file?
 
 12
-00:00:39,574 --> 00:00:44,041
+00:00:40,284 --> 00:00:44,317
 The correct answer is A – pd.read_csv().
 
 13
-00:00:44,333 --> 00:00:49,867
+00:00:44,580 --> 00:00:50,095
 We use this pandas function to import data from a CSV file into Python.
 
 14
-00:00:50,414 --> 00:00:55,120
+00:00:50,640 --> 00:00:55,216
 Question 3: What does df.isnull().sum() show?
 
 15
-00:00:55,407 --> 00:01:00,073
+00:00:55,496 --> 00:01:01,491
 The correct answer is B – Missing values per column.
 
 16
-00:01:00,401 --> 00:01:03,808
+00:01:01,912 --> 00:01:05,726
 This function helps us identify how many empty
 
 17
-00:01:03,808 --> 00:01:07,141
+00:01:05,726 --> 00:01:09,457
 or missing values are present in each column.
 
 18
-00:01:07,741 --> 00:01:13,696
+00:01:10,128 --> 00:01:15,798
 Question 4: What is the median of 3, 12, 5, 8 and 50?
 
 19
-00:01:13,971 --> 00:01:17,448
+00:01:16,060 --> 00:01:18,732
 The correct answer is D – 8.
 
 20
-00:01:17,791 --> 00:01:22,360
+00:01:18,996 --> 00:01:22,656
 Arrange the numbers in ascending order: 3, 5,
 
 21
-00:01:22,360 --> 00:01:26,016
+00:01:22,656 --> 00:01:25,584
 8, 12 and 50. The middle value is 8.
 
 22
-00:01:26,582 --> 00:01:31,734
+00:01:26,037 --> 00:01:30,986
 Question 5: Why do we use the median when data contains outliers?
 
 23
-00:01:32,002 --> 00:01:36,618
+00:01:31,244 --> 00:01:35,618
 The correct answer is B – Extreme values hardly affect it.
 
 24
-00:01:36,889 --> 00:01:40,289
+00:01:35,875 --> 00:01:39,361
 For example, one unusually high electricity
 
 25
-00:01:40,289 --> 00:01:44,165
+00:01:39,361 --> 00:01:43,334
 reading will not significantly change the median.
 
 26
-00:01:44,783 --> 00:01:47,301
+00:01:43,968 --> 00:01:46,270
 Question 6: Which chart is best for
 
 27
-00:01:47,301 --> 00:01:50,970
+00:01:46,270 --> 00:01:49,624
 showing the distribution of one numerical variable?
 
 28
-00:01:51,249 --> 00:01:55,567
+00:01:49,879 --> 00:01:53,644
 The correct answer is B – Histogram.
 
 29
-00:01:55,943 --> 00:02:01,294
+00:01:53,972 --> 00:01:58,690
 A histogram helps us understand how numerical values are distributed.
 
 30
-00:02:01,897 --> 00:02:05,379
+00:01:59,221 --> 00:02:02,192
 Question 7: What does a correlation of
 
 31
-00:02:05,379 --> 00:02:09,596
+00:02:02,192 --> 00:02:05,789
 minus 0.85 between speed and travel time mean?
 
 32
-00:02:09,877 --> 00:02:14,234
+00:02:06,028 --> 00:02:10,051
 The correct answer is D – Strong negative link.
 
 33
-00:02:14,550 --> 00:02:20,339
+00:02:10,343 --> 00:02:16,109
 It means that as speed increases, travel time tends to decrease. Remember,
 
 34
-00:02:20,339 --> 00:02:24,094
+00:02:16,109 --> 00:02:19,850
 correlation does not necessarily mean causation.
 
 35
-00:02:24,685 --> 00:02:27,668
+00:02:20,439 --> 00:02:23,196
 Question 8: Which expression keeps only
 
 36
-00:02:27,668 --> 00:02:31,188
+00:02:23,196 --> 00:02:26,450
 rows where energy consumption is above 15,000?
 
 37
-00:02:31,449 --> 00:02:33,960
+00:02:26,691 --> 00:02:28,897
 The correct answer is A.
 
 38
-00:02:34,245 --> 00:02:41,166
+00:02:29,147 --> 00:02:36,068
 We use df[df["energy_kwh"] > 15000] to filter and display only the rows that
 
 39
-00:02:41,166 --> 00:02:43,260
+00:02:36,068 --> 00:02:38,162
 satisfy this condition.
 
 40
-00:02:43,803 --> 00:02:51,000
+00:02:38,705 --> 00:02:44,995
 Question 9: A room sensor reads 999 degrees Celsius. What should we do first?
 
 41
-00:02:51,250 --> 00:02:56,854
+00:02:45,213 --> 00:02:50,955
 The correct answer is C – Check whether it is a glitch or a real event.
 
 42
-00:02:57,161 --> 00:03:02,986
+00:02:51,269 --> 00:02:56,701
 Never delete unusual data immediately. First, investigate whether it is a
 
 43
-00:03:02,986 --> 00:03:05,539
+00:02:56,701 --> 00:02:59,082
 sensor error or a genuine event.
 
 44
-00:03:06,101 --> 00:03:13,009
+00:02:59,605 --> 00:03:06,999
 Question 10: Creating kwh_per_m2 using two existing columns is called what?
 
 45
-00:03:13,291 --> 00:03:17,331
+00:03:07,301 --> 00:03:10,668
 The correct answer is A – Feature Engineering.
 
 46
-00:03:17,645 --> 00:03:20,338
+00:03:10,929 --> 00:03:13,577
 It means creating a new useful feature
 
 47
-00:03:20,338 --> 00:03:23,387
+00:03:13,577 --> 00:03:16,575
 from existing data to improve our analysis.
 
 48
-00:03:23,939 --> 00:03:26,170
+00:03:17,117 --> 00:03:19,212
 Excellent work, students!
 
 49
-00:03:26,394 --> 00:03:31,948
+00:03:19,423 --> 00:03:24,965
 You have now revised ten important concepts related to data types, pandas,
 
 50
-00:03:31,948 --> 00:03:36,677
+00:03:24,965 --> 00:03:29,685
 statistics, visualisation, correlation and feature engineering.
 
 51
-00:03:36,955 --> 00:03:39,318
+00:03:29,963 --> 00:03:32,325
 Remember, understanding data is an
 
 52
-00:03:39,318 --> 00:03:42,374
+00:03:32,325 --> 00:03:35,382
 essential skill for Artificial Intelligence.
 
 53
-00:03:42,631 --> 00:03:48,287
+00:03:35,639 --> 00:03:40,200
 Keep practising, and get ready to explore Machine Learning in Module 4!
 
 54
-00:03:48,585 --> 00:03:50,356
+00:03:40,440 --> 00:03:42,438
 See you in the next module!
 

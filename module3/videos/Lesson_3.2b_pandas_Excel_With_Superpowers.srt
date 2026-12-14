@@ -1,204 +1,204 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,837
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:05,525
+00:00:01,993 --> 00:00:04,677
 Have you ever worked with Microsoft Excel?
 
 3
-00:00:05,758 --> 00:00:11,192
+00:00:04,896 --> 00:00:10,194
 You can store information in rows and columns, calculate values, filter
 
 4
-00:00:11,192 --> 00:00:13,182
+00:00:10,194 --> 00:00:12,135
 records, and analyse data.
 
 5
-00:00:13,461 --> 00:00:17,885
+00:00:12,407 --> 00:00:16,972
 But what if you want to perform all these operations using Python?
 
 6
-00:00:18,155 --> 00:00:20,255
+00:00:17,251 --> 00:00:19,961
 This is where pandas comes in!
 
 7
-00:00:20,461 --> 00:00:25,571
+00:00:20,227 --> 00:00:25,966
 pandas is one of the most popular Python libraries for working with structured
 
 8
-00:00:25,571 --> 00:00:27,144
+00:00:25,966 --> 00:00:27,732
 data, especially tables.
 
 9
-00:00:27,395 --> 00:00:31,292
+00:00:28,015 --> 00:00:31,932
 A table created using pandas is called a DataFrame.
 
 10
-00:00:31,535 --> 00:00:33,663
+00:00:32,176 --> 00:00:34,245
 Think of a DataFrame as an Excel
 
 11
-00:00:33,663 --> 00:00:37,054
+00:00:34,245 --> 00:00:37,543
 spreadsheet that you can control using Python code.
 
 12
-00:00:37,617 --> 00:00:41,132
+00:00:38,091 --> 00:00:42,434
 Let's take a real-world engineering example.
 
 13
-00:00:41,415 --> 00:00:46,502
+00:00:42,784 --> 00:00:48,131
 Imagine our college campus has eight different buildings, including offices,
 
 14
-00:00:46,502 --> 00:00:48,243
+00:00:48,131 --> 00:00:49,961
 hostels, and laboratories.
 
 15
-00:00:48,499 --> 00:00:53,687
+00:00:50,231 --> 00:00:55,215
 We want to analyse how much electricity each building consumes every month.
 
 16
-00:00:53,941 --> 00:00:59,777
+00:00:55,459 --> 00:01:01,461
 For this purpose, we collect information such as building name, building type,
 
 17
-00:00:59,777 --> 00:01:04,118
+00:01:01,461 --> 00:01:05,925
 floor area, number of people, and electricity consumption.
 
 18
-00:01:04,417 --> 00:01:08,343
+00:01:06,232 --> 00:01:10,478
 Let's see how we can create this dataset using pandas.
 
 19
-00:01:08,877 --> 00:01:11,928
+00:01:11,055 --> 00:01:14,363
 First, we import the pandas library:
 
 20
-00:01:12,163 --> 00:01:14,781
+00:01:14,619 --> 00:01:16,794
 import pandas as pd
 
 21
-00:01:15,040 --> 00:01:18,967
+00:01:17,009 --> 00:01:20,272
 Here, we use pd as a short name for pandas.
 
 22
-00:01:19,226 --> 00:01:23,036
+00:01:20,487 --> 00:01:24,498
 Next, we create our dataset using:
 
 23
-00:01:23,345 --> 00:01:27,296
+00:01:24,823 --> 00:01:28,279
 df = pd.DataFrame({...})
 
 24
-00:01:27,614 --> 00:01:34,100
+00:01:28,557 --> 00:01:34,231
 The function pd.DataFrame() converts our information into a structured table.
 
 25
-00:01:34,418 --> 00:01:37,121
+00:01:34,509 --> 00:01:37,427
 Now, let's understand the columns.
 
 26
-00:01:37,363 --> 00:01:42,839
+00:01:37,689 --> 00:01:42,212
 The first column, building, contains building names from A to H.
 
 27
-00:01:43,125 --> 00:01:45,992
+00:01:42,448 --> 00:01:45,091
 The second column, type, tells us whether
 
 28
-00:01:45,992 --> 00:01:49,418
+00:01:45,091 --> 00:01:48,249
 the building is an office, hostel, or laboratory.
 
 29
-00:01:49,675 --> 00:01:52,768
+00:01:48,487 --> 00:01:51,569
 The third column, floor_area, represents the
 
 30
-00:01:52,768 --> 00:01:55,509
+00:01:51,569 --> 00:01:54,300
 area of each building in square metres.
 
 31
-00:01:55,757 --> 00:02:01,656
+00:01:54,547 --> 00:01:59,469
 The fourth column, occupancy, tells us how many people use each building.
 
 32
-00:02:01,945 --> 00:02:05,392
+00:01:59,711 --> 00:02:02,855
 Finally, the energy_kwh column represents the
 
 33
-00:02:05,392 --> 00:02:09,147
+00:02:02,855 --> 00:02:06,280
 monthly electricity consumption of each building.
 
 34
-00:02:09,711 --> 00:02:11,846
+00:02:06,795 --> 00:02:08,910
 Notice something interesting!
 
 35
-00:02:12,081 --> 00:02:16,560
+00:02:09,143 --> 00:02:12,963
 For Building H, the floor area is given as None.
 
 36
-00:02:16,861 --> 00:02:22,239
+00:02:13,219 --> 00:02:18,483
 This means the value is missing. We have intentionally included this missing
 
 37
-00:02:22,239 --> 00:02:24,645
+00:02:18,483 --> 00:02:20,838
 value to understand how real-world
 
 38
-00:02:24,645 --> 00:02:27,758
+00:02:20,838 --> 00:02:23,885
 datasets can contain incomplete information.
 
 39
-00:02:28,361 --> 00:02:30,852
+00:02:24,475 --> 00:02:26,983
 Now, what if we already have this
 
 40
-00:02:30,852 --> 00:02:34,324
+00:02:26,983 --> 00:02:30,479
 information stored in an Excel-style CSV file?
 
 41
-00:02:34,591 --> 00:02:37,061
+00:02:30,748 --> 00:02:34,872
 We don't need to create the table manually.
 
 42
-00:02:37,259 --> 00:02:39,089
+00:02:35,204 --> 00:02:37,325
 We can simply use:
 
 43
-00:02:39,309 --> 00:02:45,242
+00:02:37,580 --> 00:02:42,677
 df = pd.read_csv("buildings.csv")
 
 44
-00:02:45,534 --> 00:02:47,487
+00:02:42,928 --> 00:02:44,605
 That's it!
 
 45
-00:02:47,779 --> 00:02:52,844
+00:02:44,856 --> 00:02:50,039
 With just one line of code, pandas reads the CSV file and converts its
 
 46
-00:02:52,844 --> 00:02:54,725
+00:02:50,039 --> 00:02:51,964
 contents into a DataFrame.
 
 47
-00:02:55,265 --> 00:02:57,845
+00:02:52,516 --> 00:02:55,370
 So, students, remember:
 
 48
-00:02:58,082 --> 00:03:03,473
+00:02:55,632 --> 00:03:01,581
 pandas helps us organise, read, manage, and analyse data using Python.
 
 49
-00:03:03,715 --> 00:03:08,361
+00:03:01,848 --> 00:03:06,110
 It is like Excel, but with the additional power of Python programming.
 
 50
-00:03:08,623 --> 00:03:13,350
+00:03:06,351 --> 00:03:13,021
 In our next step, we will learn how to explore and clean this dataset.
 
 51
-00:03:13,595 --> 00:03:14,840
+00:03:13,367 --> 00:03:14,664
 Thank you!
 

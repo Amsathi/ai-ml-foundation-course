@@ -1,164 +1,164 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,837
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:06,418
+00:00:01,993 --> 00:00:05,929
 Have you ever used Spotify to listen to your favourite songs?
 
 3
-00:00:06,654 --> 00:00:11,402
+00:00:06,176 --> 00:00:10,583
 At the end of every year, Spotify shows you something interesting called
 
 4
-00:00:11,402 --> 00:00:16,479
+00:00:10,583 --> 00:00:15,297
 Spotify Wrapped. It tells you your most-listened-to songs, favourite artists,
 
 5
-00:00:16,479 --> 00:00:19,777
+00:00:15,297 --> 00:00:18,359
 and how many minutes you spent listening to music.
 
 6
-00:00:20,053 --> 00:00:23,229
+00:00:18,615 --> 00:00:21,891
 But have you ever wondered how Spotify knows all this?
 
 7
-00:00:23,446 --> 00:00:27,040
+00:00:22,115 --> 00:00:25,034
 The answer is simple: DATA ANALYSIS!
 
 8
-00:00:27,309 --> 00:00:32,215
+00:00:25,252 --> 00:00:29,942
 Spotify collects information about your listening activities and converts that
 
 9
-00:00:32,215 --> 00:00:34,479
+00:00:29,942 --> 00:00:32,107
 information into meaningful results.
 
 10
-00:00:35,054 --> 00:00:40,214
+00:00:32,656 --> 00:00:37,755
 Data is not just used in music applications. It is everywhere!
 
 11
-00:00:40,453 --> 00:00:45,595
+00:00:37,991 --> 00:00:43,064
 For example, cricket teams analyse ball-by-ball data to understand players'
 
 12
-00:00:45,595 --> 00:00:48,200
+00:00:43,064 --> 00:00:45,635
 performance and plan their strategies.
 
 13
-00:00:48,475 --> 00:00:54,035
+00:00:45,907 --> 00:00:51,126
 Similarly, factories collect information from machines to identify problems
 
 14
-00:00:54,035 --> 00:00:56,556
+00:00:51,126 --> 00:00:53,493
 and prevent unexpected breakdowns.
 
 15
-00:00:56,839 --> 00:01:02,428
+00:00:53,759 --> 00:00:58,717
 Power companies analyse electricity meter readings to understand consumption
 
 16
-00:01:02,428 --> 00:01:04,488
+00:00:58,717 --> 00:01:00,544
 and plan electricity supply.
 
 17
-00:01:04,777 --> 00:01:10,563
+00:01:00,800 --> 00:01:06,741
 So, whether it is music, sports, manufacturing, or electricity, data helps us
 
 18
-00:01:10,563 --> 00:01:12,216
+00:01:06,741 --> 00:01:08,438
 make better decisions.
 
 19
-00:01:12,757 --> 00:01:16,956
+00:01:08,993 --> 00:01:13,019
 Now, let us understand what data actually means.
 
 20
-00:01:17,238 --> 00:01:20,461
+00:01:13,289 --> 00:01:16,491
 Data is a collection of recorded facts.
 
 21
-00:01:20,717 --> 00:01:23,706
+00:01:16,745 --> 00:01:19,689
 These facts can be in different forms,
 
 22
-00:01:23,706 --> 00:01:27,403
+00:01:19,689 --> 00:01:23,329
 such as numbers, text, images, or measurements.
 
 23
-00:01:27,673 --> 00:01:32,304
+00:01:23,595 --> 00:01:28,815
 Let's look at five important types of data used in engineering.
 
 24
-00:01:32,901 --> 00:01:38,650
+00:01:29,488 --> 00:01:35,162
 First, Tabular Data. This is information arranged in rows and columns, just
 
 25
-00:01:38,650 --> 00:01:44,477
+00:01:35,162 --> 00:01:40,913
 like an Excel sheet. For example, concrete testing results containing cement
 
 26
-00:01:44,477 --> 00:01:47,850
+00:01:40,913 --> 00:01:44,242
 quantity, water quantity, age, and strength.
 
 27
-00:01:48,113 --> 00:01:53,802
+00:01:44,501 --> 00:01:49,928
 Second, Time Series Data. These are values recorded over time. For example,
 
 28
-00:01:53,802 --> 00:01:58,506
+00:01:49,928 --> 00:01:54,415
 measuring the temperature of an industrial motor every second.
 
 29
-00:01:58,759 --> 00:02:04,534
+00:01:54,656 --> 00:02:00,504
 Third, Image Data. This consists of pictures made up of pixels. For example,
 
 30
-00:02:04,534 --> 00:02:08,637
+00:02:00,504 --> 00:02:04,659
 images of welding defects, cracks, and circuit boards.
 
 31
-00:02:08,873 --> 00:02:14,039
+00:02:04,897 --> 00:02:09,913
 Fourth, Text Data. This includes words and sentences, such as machine
 
 32
-00:02:14,039 --> 00:02:17,334
+00:02:09,913 --> 00:02:13,112
 maintenance reports and customer complaints.
 
 33
-00:02:17,598 --> 00:02:23,190
+00:02:13,368 --> 00:02:18,726
 Finally, Sensor or Signal Data. This consists of readings collected from
 
 34
-00:02:23,190 --> 00:02:25,287
+00:02:18,726 --> 00:02:20,735
 sensors, such as vibration,
 
 35
-00:02:25,287 --> 00:02:29,248
+00:02:20,735 --> 00:02:24,530
 electrical current, and accelerometer measurements.
 
 36
-00:02:29,823 --> 00:02:33,064
+00:02:25,081 --> 00:02:28,558
 Students, remember one important thing:
 
 37
-00:02:33,323 --> 00:02:37,784
+00:02:28,836 --> 00:02:33,408
 Data is everywhere, and it contains valuable information.
 
 38
-00:02:38,061 --> 00:02:43,383
+00:02:33,692 --> 00:02:38,203
 When we collect, analyse, and understand this data, we can use Artificial
 
 39
-00:02:43,383 --> 00:02:47,976
+00:02:38,203 --> 00:02:42,097
 Intelligence and Machine Learning to solve real-world problems.
 
 40
-00:02:48,281 --> 00:02:53,826
+00:02:42,355 --> 00:02:48,063
 So, always remember: Data is the foundation of Artificial Intelligence!
 
 41
-00:02:54,085 --> 00:02:55,329
+00:02:48,329 --> 00:02:49,627
 Thank you!
 

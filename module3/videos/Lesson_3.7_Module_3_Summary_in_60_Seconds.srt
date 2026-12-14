@@ -1,84 +1,84 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,837
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:08,495
+00:00:01,993 --> 00:00:07,185
 Before we move to Module 4, let us quickly revise what we have learned in
 
 3
-00:00:08,495 --> 00:00:10,812
+00:00:07,185 --> 00:00:09,248
 Module 3: Data Skills for AI.
 
 4
-00:00:11,411 --> 00:00:17,815
+00:00:09,781 --> 00:00:15,717
 First, data comes in different forms, such as tables, time series, images,
 
 5
-00:00:17,815 --> 00:00:19,891
+00:00:15,717 --> 00:00:17,642
 text and sensor signals.
 
 6
-00:00:20,181 --> 00:00:25,907
+00:00:17,911 --> 00:00:23,548
 Second, we use pandas to load and explore data. Always begin with head(),
 
 7
-00:00:25,907 --> 00:00:28,182
+00:00:23,548 --> 00:00:25,788
 shape, info() and describe().
 
 8
-00:00:28,438 --> 00:00:33,711
+00:00:26,040 --> 00:00:31,230
 Third, remember to clean your data before analysing it. Check for missing
 
 9
-00:00:33,711 --> 00:00:37,611
+00:00:31,230 --> 00:00:35,068
 values, duplicates, incorrect data types and outliers.
 
 10
-00:00:37,869 --> 00:00:43,548
+00:00:35,321 --> 00:00:40,565
 Next, statistical methods such as mean, median, correlation and groupby help
 
 11
-00:00:43,548 --> 00:00:46,761
+00:00:40,565 --> 00:00:43,532
 us understand the story behind the numbers.
 
 12
-00:00:47,043 --> 00:00:51,298
+00:00:43,792 --> 00:00:48,284
 We also learned feature engineering. For example, calculating energy
 
 13
-00:00:51,298 --> 00:00:55,241
+00:00:48,284 --> 00:00:52,446
 consumption per square metre helps us compare buildings fairly.
 
 14
-00:00:55,471 --> 00:01:00,174
+00:00:52,689 --> 00:00:58,340
 Finally, good charts help us communicate our findings clearly.
 
 15
-00:01:00,742 --> 00:01:02,972
+00:00:59,023 --> 00:01:01,117
 Excellent work, students!
 
 16
-00:01:03,197 --> 00:01:08,922
+00:01:01,328 --> 00:01:07,236
 You have now learned how to collect, clean, explore and understand data.
 
 17
-00:01:09,214 --> 00:01:11,769
+00:01:07,537 --> 00:01:10,083
 But what happens when we want a computer
 
 18
-00:01:11,769 --> 00:01:15,218
+00:01:10,083 --> 00:01:13,521
 to learn patterns from this data and make predictions?
 
 19
-00:01:15,487 --> 00:01:20,274
+00:01:13,789 --> 00:01:18,718
 That is exactly what we will explore in Module 4: Machine Learning.
 
 20
-00:01:20,523 --> 00:01:24,161
+00:01:18,975 --> 00:01:22,572
 Get ready to train your first machine learning models!
 
 21
-00:01:24,407 --> 00:01:26,414
+00:01:22,816 --> 00:01:24,590
 See you in Module 4!
 
