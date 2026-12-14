@@ -1,148 +1,148 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,837
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:07,572
+00:00:01,993 --> 00:00:06,902
 We have collected data, cleaned it, and analysed the numbers. But how can we
 
 3
-00:00:07,572 --> 00:00:09,704
+00:00:06,902 --> 00:00:09,034
 communicate our findings clearly?
 
 4
-00:00:09,939 --> 00:00:14,788
+00:00:09,269 --> 00:00:14,041
 The answer is data visualisation. Charts help us understand information
 
 5
-00:00:14,788 --> 00:00:20,115
+00:00:14,041 --> 00:00:19,283
 quickly and identify patterns that may not be obvious from a table of numbers.
 
 6
-00:00:20,671 --> 00:00:24,239
+00:00:19,831 --> 00:00:22,889
 Let us understand some commonly used charts.
 
 7
-00:00:24,513 --> 00:00:26,908
+00:00:23,124 --> 00:00:25,364
 If you want to show how electricity
 
 8
-00:00:26,908 --> 00:00:30,192
+00:00:25,364 --> 00:00:28,435
 consumption changes over time, use a line chart.
 
 9
-00:00:30,445 --> 00:00:35,557
+00:00:28,672 --> 00:00:33,831
 If you want to compare the average energy consumption of different building
 
 10
-00:00:35,557 --> 00:00:37,124
+00:00:33,831 --> 00:00:35,413
 types, use a bar chart.
 
 11
-00:00:37,401 --> 00:00:42,547
+00:00:35,692 --> 00:00:40,169
 If you want to understand how values are distributed, use a histogram.
 
 12
-00:00:42,821 --> 00:00:45,717
+00:00:40,408 --> 00:00:42,863
 If you want to identify the relationship
 
 13
-00:00:45,717 --> 00:00:49,266
+00:00:42,863 --> 00:00:45,871
 between two numerical values, use a scatter plot.
 
 14
-00:00:49,542 --> 00:00:54,575
+00:00:46,105 --> 00:00:50,999
 For example, we can compare the floor area of a building with its monthly
 
 15
-00:00:54,575 --> 00:00:56,229
+00:00:50,999 --> 00:00:52,608
 electricity consumption.
 
 16
-00:00:56,498 --> 00:01:01,862
+00:00:52,869 --> 00:00:58,228
 A box plot helps us understand the spread of values and identify possible
 
 17
-00:01:01,862 --> 00:01:04,287
+00:00:58,228 --> 00:01:00,649
 outliers across different groups.
 
 18
-00:01:04,563 --> 00:01:08,290
+00:01:00,925 --> 00:01:04,223
 A heatmap helps us visualise multiple correlations
 
 19
-00:01:08,290 --> 00:01:11,346
+00:01:04,223 --> 00:01:06,926
 at the same time using different colours.
 
 20
-00:01:11,967 --> 00:01:15,543
+00:01:07,476 --> 00:01:11,372
 Now, let us create a scatter plot using Python.
 
 21
-00:01:15,787 --> 00:01:20,838
+00:01:11,637 --> 00:01:16,059
 We will compare building floor area with monthly electricity consumption.
 
 22
-00:01:21,101 --> 00:01:26,087
+00:01:16,289 --> 00:01:20,733
 First, we use plt.scatter() to plot the data.
 
 23
-00:01:26,393 --> 00:01:30,704
+00:01:21,005 --> 00:01:26,976
 Next, we add labels to both axes, including their units.
 
 24
-00:01:30,938 --> 00:01:36,835
+00:01:27,300 --> 00:01:34,392
 We also provide a meaningful title and use plt.show() to display the chart.
 
 25
-00:01:37,105 --> 00:01:41,956
+00:01:34,716 --> 00:01:39,028
 When we observe the chart, we can investigate whether larger buildings
 
 26
-00:01:41,956 --> 00:01:44,382
+00:01:39,028 --> 00:01:41,184
 generally consume more electricity.
 
 27
-00:01:44,978 --> 00:01:49,069
+00:01:41,715 --> 00:01:45,938
 Remember three important rules when creating professional charts.
 
 28
-00:01:49,310 --> 00:01:52,789
+00:01:46,187 --> 00:01:50,005
 First, the title should communicate the main finding.
 
 29
-00:01:53,023 --> 00:01:57,318
+00:01:50,263 --> 00:01:55,938
 Second, both axes must have clear labels and units.
 
 30
-00:01:57,590 --> 00:02:01,314
+00:01:56,297 --> 00:01:59,785
 Third, avoid unnecessary decorations. Keep your
 
 31
-00:02:01,314 --> 00:02:04,245
+00:01:59,785 --> 00:02:02,530
 charts simple and easy to understand.
 
 32
-00:02:04,503 --> 00:02:09,988
+00:02:02,772 --> 00:02:07,676
 And remember, avoid misleading visuals such as 3D pie charts.
 
 33
-00:02:10,606 --> 00:02:12,677
+00:02:08,228 --> 00:02:10,414
 Now, it is your turn!
 
 34
-00:02:12,911 --> 00:02:14,833
+00:02:10,661 --> 00:02:12,553
 Create a bar chart showing the
 
 35
-00:02:14,833 --> 00:02:18,290
+00:02:12,553 --> 00:02:15,958
 average electricity consumption of each building type.
 
 36
-00:02:18,545 --> 00:02:23,274
+00:02:16,209 --> 00:02:20,797
 Practise creating charts and learn how to communicate data clearly.
 
 37
-00:02:23,538 --> 00:02:24,772
+00:02:21,053 --> 00:02:22,341
 Thank you!
 

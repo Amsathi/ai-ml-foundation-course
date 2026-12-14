@@ -1,196 +1,196 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,837
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:07,178
+00:00:01,993 --> 00:00:06,241
 Imagine you are developing an Artificial Intelligence system to predict
 
 3
-00:00:07,178 --> 00:00:09,976
+00:00:06,241 --> 00:00:08,873
 electricity consumption in a college campus.
 
 4
-00:00:10,238 --> 00:00:14,798
+00:00:09,120 --> 00:00:12,964
 You collect data from different buildings. But what if some values are
 
 5
-00:00:14,798 --> 00:00:19,488
+00:00:12,964 --> 00:00:16,919
 missing, some records are repeated, and some measurements are incorrect?
 
 6
-00:00:19,754 --> 00:00:23,784
+00:00:17,143 --> 00:00:20,210
 Can we directly use this data to build an AI model?
 
 7
-00:00:24,043 --> 00:00:25,499
+00:00:20,408 --> 00:00:22,071
 Absolutely not!
 
 8
-00:00:25,687 --> 00:00:30,287
+00:00:22,287 --> 00:00:26,947
 This is why data cleaning is one of the most important steps in any AI or
 
 9
-00:00:30,287 --> 00:00:31,862
+00:00:26,947 --> 00:00:28,544
 Machine Learning project.
 
 10
-00:00:32,110 --> 00:00:36,608
+00:00:28,795 --> 00:00:33,731
 Remember: Poor-quality data produces poor-quality results.
 
 11
-00:00:37,146 --> 00:00:40,285
+00:00:34,321 --> 00:00:37,441
 First, let's look at missing values.
 
 12
-00:00:40,539 --> 00:00:45,834
+00:00:37,693 --> 00:00:42,258
 In our campus dataset, Building H does not have a floor-area value.
 
 13
-00:00:46,109 --> 00:00:49,404
+00:00:42,495 --> 00:00:45,431
 We can identify missing values using:
 
 14
-00:00:49,673 --> 00:00:52,299
+00:00:45,671 --> 00:00:48,071
 df.isnull().sum()
 
 15
-00:00:52,552 --> 00:00:56,631
+00:00:48,303 --> 00:00:52,033
 This tells us how many values are missing in each column.
 
 16
-00:00:56,885 --> 00:00:59,187
+00:00:52,264 --> 00:00:53,844
 How do we fix this?
 
 17
-00:00:59,467 --> 00:01:01,666
+00:00:54,036 --> 00:00:56,379
 We have three options.
 
 18
-00:01:01,922 --> 00:01:07,924
+00:00:56,652 --> 00:01:02,784
 First, we can remove rows containing missing values using dropna().
 
 19
-00:01:08,238 --> 00:01:12,751
+00:01:03,105 --> 00:01:09,558
 Second, we can fill missing numerical values using the median.
 
 20
-00:01:13,018 --> 00:01:19,295
+00:01:09,940 --> 00:01:16,013
 For example, we fill Building H's missing floor area with 900 square metres.
 
 21
-00:01:19,569 --> 00:01:24,045
+00:01:16,277 --> 00:01:20,583
 Third, for text columns, we can use a label such as "Unknown".
 
 22
-00:01:24,583 --> 00:01:27,669
+00:01:21,100 --> 00:01:25,541
 Next, we have duplicate records.
 
 23
-00:01:27,930 --> 00:01:32,870
+00:01:25,916 --> 00:01:31,882
 Imagine the same building's electricity consumption is recorded twice. This
 
 24
-00:01:32,870 --> 00:01:34,780
+00:01:31,882 --> 00:01:34,189
 can produce incorrect totals.
 
 25
-00:01:35,014 --> 00:01:37,772
+00:01:34,472 --> 00:01:37,546
 We can remove duplicate records using:
 
 26
-00:01:38,002 --> 00:01:40,775
+00:01:37,803 --> 00:01:40,167
 df.drop_duplicates()
 
 27
-00:01:41,038 --> 00:01:44,396
+00:01:40,391 --> 00:01:43,254
 The third problem is incorrect data types.
 
 28
-00:01:44,659 --> 00:01:50,118
+00:01:43,479 --> 00:01:47,947
 For example, imagine an electricity consumption column contains the word
 
 29
-00:01:50,118 --> 00:01:52,242
+00:01:47,947 --> 00:01:49,685
 "error" instead of a number.
 
 30
-00:01:52,533 --> 00:01:58,446
+00:01:49,923 --> 00:01:55,961
 We can use pd.to_numeric() with errors="coerce" to convert invalid entries
 
 31
-00:01:58,446 --> 00:02:00,044
+00:01:55,961 --> 00:01:57,593
 into missing values.
 
 32
-00:02:00,598 --> 00:02:03,768
+00:01:58,159 --> 00:02:01,401
 Finally, let's understand outliers.
 
 33
-00:02:04,034 --> 00:02:09,301
+00:02:01,673 --> 00:02:06,657
 An outlier is a value that is unusually different from the other values.
 
 34
-00:02:09,582 --> 00:02:16,024
+00:02:06,923 --> 00:02:13,405
 For example, imagine a room thermometer suddenly shows 999 degrees Celsius.
 
 35
-00:02:16,282 --> 00:02:19,599
+00:02:13,665 --> 00:02:16,844
 Is this a genuine reading or a sensor error?
 
 36
-00:02:19,846 --> 00:02:21,908
+00:02:17,080 --> 00:02:19,047
 We need to investigate!
 
 37
-00:02:22,151 --> 00:02:26,777
+00:02:19,279 --> 00:02:24,006
 One common method to identify outliers is the IQR method.
 
 38
-00:02:27,038 --> 00:02:30,733
+00:02:24,272 --> 00:02:27,572
 IQR stands for Interquartile Range.
 
 39
-00:02:31,029 --> 00:02:35,612
+00:02:27,836 --> 00:02:32,196
 We calculate the difference between the third quartile and the first quartile.
 
 40
-00:02:35,851 --> 00:02:38,465
+00:02:32,424 --> 00:02:34,975
 Values outside the lower and upper
 
 41
-00:02:38,465 --> 00:02:41,846
+00:02:34,975 --> 00:02:38,276
 limits are identified as potential outliers.
 
 42
-00:02:42,125 --> 00:02:48,649
+00:02:38,548 --> 00:02:44,311
 In our campus electricity dataset, this method does not identify any outliers.
 
 43
-00:02:49,251 --> 00:02:54,661
+00:02:44,843 --> 00:02:50,009
 So, students, remember these four important data-cleaning problems:
 
 44
-00:02:54,949 --> 00:03:00,575
+00:02:50,284 --> 00:02:55,423
 Missing values, duplicates, incorrect data types, and outliers.
 
 45
-00:03:00,859 --> 00:03:03,658
+00:02:55,683 --> 00:02:58,321
 One important rule: Never remove an
 
 46
-00:03:03,658 --> 00:03:07,657
+00:02:58,321 --> 00:03:02,091
 unusual value without understanding why it exists.
 
 47
-00:03:07,943 --> 00:03:11,659
+00:03:02,361 --> 00:03:05,678
 Always document the changes you make to your dataset.
 
 48
-00:03:11,913 --> 00:03:17,538
+00:03:05,904 --> 00:03:14,818
 Clean data is the foundation of reliable AI and Machine Learning models.
 
 49
-00:03:17,823 --> 00:03:19,057
+00:03:15,271 --> 00:03:16,559
 Thank you!
 
