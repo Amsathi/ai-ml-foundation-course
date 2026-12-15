@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 2 Quiz: Python Basics</title>
+<meta name="claude:search" content="An interactive Module 2 assessment for a beginner Python course: ten multiple-choice questions, five fill-in-the-blanks and a five-item match-the-following on Python basics. Each answer gets instant right or wrong feedback with an explanation, a sticky score bar tracks progress, and a final panel shows the total, part scores and best score. Revision videos follow each part.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -90,76 +91,35 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
 @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.opts.col{flex-direction:column}.opts.col button{width:100%;display:flex;gap:12px;align-items:center;font-weight:500}
+.ltr{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--plane);border:1.5px solid var(--line);font-weight:700;font-size:15px}
+button.ok .ltr{background:var(--ok);border-color:var(--ok);color:var(--bg)}button.bad .ltr{background:var(--no);border-color:var(--no);color:var(--bg)}
+.pscore{font-size:15px;color:var(--soft);margin:-4px 0 8px}.pscore b{color:var(--ink)}
+.mk{margin:0 0 2px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--soft)}
+.mrow .why{grid-column:1/-1;font-size:15px;color:var(--soft);margin:0}
+#final{display:grid;gap:10px;scroll-margin-top:90px}#final[hidden]{display:none}#final .big{font-size:26px;font-weight:700}#final .parts{font-size:17px;opacity:.85}#final #best{font-size:16px;font-weight:700}#final #best:empty{display:none}#final .tail{font-size:16px;font-weight:400;opacity:.85}
+#final button{justify-self:start;border-color:var(--bg);background:transparent;color:var(--bg)}
+html{scroll-padding-top:140px}
 .navl{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
 .navl a{color:var(--ink);font-weight:700}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
-
-button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
-.run{border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--plane)}
-.run>.lab{display:inline-block;background:#3ddc97;color:#08261a;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 10px;margin-bottom:8px}
-.run.passed{border-color:var(--ok)}
-.run .task{margin:4px 0 10px;font-weight:500}
-.run textarea{width:100%;min-height:var(--h,150px);resize:vertical;font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;background:var(--code);color:#e6edf3;border:0;border-radius:12px;padding:12px 16px;tab-size:4;white-space:pre;overflow-x:auto}
-.run textarea:focus-visible{outline:3px solid var(--yel)}
-.run .row{margin-top:10px}
-.run .go{background:var(--ink);color:var(--bg)}
-.rst{font-size:15px;color:var(--soft)}.rst .pass{color:var(--ok)}
-.rout{font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);min-height:20px}
-.rout:empty{display:none}
-.rout.ok{border-left:5px solid var(--ok)}.rout.bad{border-left:5px solid var(--no)}
-.perr{display:block;color:var(--no);font-weight:700;margin-top:6px}.phint{display:block;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:15px;margin-top:4px;color:var(--soft)}
-.built{background:var(--code);color:#e6edf3;border-radius:12px;padding:12px 16px;min-height:60px;font:15px/1.6 "JetBrains Mono",monospace;margin:8px 0 12px}
-.built .ln{display:block;white-space:pre}.built .ph{color:#8b949e;font-family:"Hanken Grotesk",sans-serif}
-.pool{display:flex;flex-direction:column;gap:8px}
-.pool button{font:15px/1.4 "JetBrains Mono",monospace;font-weight:500;white-space:pre;text-align:left;min-height:40px;padding:6px 14px;overflow-x:auto}
-.colab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:6px 0}
-#best{font-size:16px;margin-top:6px}
 </style>
 </head>
 <body>
 <main class="wrap">
   <p class="kicker">Module 2: Python Programming from Basics</p>
   <h1>Module 2 Quiz: Python Basics</h1>
-  <p class="meta">3 short revision videos · 20 questions · instant answers · unlimited attempts</p>
-  <p class="hook">Test yourself on variables, decisions, loops, functions, lists, dictionaries and errors. Try each part first, then watch its video for the explanations.</p>
-  <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Part A: 10 multiple-choice questions</li><li>Part B: 5 fill-in-the-blanks</li><li>Part C: match 5 Python keywords and structures</li></ul></div>
-<div class="callout"><b>Auto-graded.</b> Unlimited attempts; your best score counts. Press <b>Start over</b> at the top any time to try again.</div><p id="best"></p>
-<div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div>
-<h2>Part A: Multiple choice (10 marks)</h2>
-<div class="act" data-q="mcq" data-a="1"><span class="lab">Question 1</span><div class="q">1. What does <code>print(10 % 3)</code> show?</div><div class="opts"><button type="button">3</button><button type="button">1</button><button type="button">3.33</button><button type="button">30</button></div><div class="ex" hidden> Remainder of 10 ÷ 3 is 1.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="2"><span class="lab">Question 2</span><div class="q">2. What type is <code>"25"</code>?</div><div class="opts"><button type="button">int</button><button type="button">float</button><button type="button">str</button><button type="button">bool</button></div><div class="ex" hidden> Anything in quotes is text.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="3"><span class="lab">Question 3</span><div class="q">3. Which is a valid variable name?</div><div class="opts"><button type="button">beam length</button><button type="button">2beam</button><button type="button">beam-length</button><button type="button">beam_length</button></div><div class="ex" hidden> No spaces, hyphens or leading digits.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="1"><span class="lab">Question 4</span><div class="q">4. With <code>temp = 78</code>, the motor code in 2.2 prints:</div><div class="opts"><button type="button">DANGER</button><button type="button">WARNING</button><button type="button">Normal</button><button type="button">Nothing</button></div><div class="ex" hidden> 78 &gt; 70 but not &gt; 90.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="2"><span class="lab">Question 5</span><div class="q">5. Which numbers does <code>range(1, 4)</code> give?</div><div class="opts"><button type="button">1, 2, 3, 4</button><button type="button">0, 1, 2, 3</button><button type="button">1, 2, 3</button><button type="button">1, 4</button></div><div class="ex" hidden> It stops before 4.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="1"><span class="lab">Question 6</span><div class="q">6. <code>input()</code> always returns:</div><div class="opts"><button type="button">A number</button><button type="button">Text</button><button type="button">True or False</button><button type="button">A list</button></div><div class="ex" hidden> Wrap it in float() or int() for numbers.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="2"><span class="lab">Question 7</span><div class="q">7. If <code>x = [4, 8, 15]</code>, what is <code>x[-1]</code>?</div><div class="opts"><button type="button">4</button><button type="button">8</button><button type="button">15</button><button type="button">Error</button></div><div class="ex" hidden> −1 is the last item.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="2"><span class="lab">Question 8</span><div class="q">8. Which keyword sends a value back from a function?</div><div class="opts"><button type="button">print</button><button type="button">def</button><button type="button">return</button><button type="button">import</button></div><div class="ex" hidden> <code>return</code> sends the answer back.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="1"><span class="lab">Question 9</span><div class="q">9. Best structure to look up a material's density by its name?</div><div class="opts"><button type="button">List</button><button type="button">Dictionary</button><button type="button">String</button><button type="button">Integer</button></div><div class="ex" hidden> Look up by name → dictionary.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="mcq" data-a="2"><span class="lab">Question 10</span><div class="q">10. Running <code>"5" + 3</code> gives:</div><div class="opts"><button type="button">8</button><button type="button">53</button><button type="button">TypeError</button><button type="button">SyntaxError</button></div><div class="ex" hidden> You can't add text and a number.</div><div class="fbk" role="status"></div></div>
-<p>Done with Part A? Watch the explanations:</p><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Part A explained: Multiple Choice</p>
+  <p class="meta">Module 2 assessment · 20 marks · instant answers with explanations · 3 revision videos</p>
+  <p class="hook">Test yourself on running code in Colab, operators, decisions, loops, functions, lists, dictionaries and errors. Answer each question to see right away whether you got it, with a short explanation. Your score updates as you go, and your best score is saved on this device.</p>
+  <div class="obj"><h2>In this quiz</h2><ul><li><a href="#part-a">Part A</a>: 10 multiple-choice questions</li><li><a href="#part-b">Part B</a>: 5 fill-in-the-blanks</li><li><a href="#part-c">Part C</a>: match 5 Python terms to their meanings</li></ul></div>
+<div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><h2 id="part-a">Part A: Multiple choice</h2><p class="pscore" data-part="A">Part A score: <b>0</b> / 10</p><p>Ten questions on operators, data types, decisions, loops, functions, lists, dictionaries and errors. Tap one answer. You get one try per question.</p><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 1</span><div class="q">1. What does <code>print(10 % 3)</code> show?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>3</button><button type="button" data-l="B"><span class="ltr">B</span>1</button><button type="button" data-l="C"><span class="ltr">C</span>3.33</button><button type="button" data-l="D"><span class="ltr">D</span>30</button></div><div class="ex" hidden>Remainder of 10 ÷ 3 is 1.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="2"><span class="lab">Question 2</span><div class="q">2. What type is <code>"25"</code>?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>int</button><button type="button" data-l="B"><span class="ltr">B</span>float</button><button type="button" data-l="C"><span class="ltr">C</span>str</button><button type="button" data-l="D"><span class="ltr">D</span>bool</button></div><div class="ex" hidden>Anything in quotes is text.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="3"><span class="lab">Question 3</span><div class="q">3. Which is a valid variable name?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>beam length</button><button type="button" data-l="B"><span class="ltr">B</span>2beam</button><button type="button" data-l="C"><span class="ltr">C</span>beam-length</button><button type="button" data-l="D"><span class="ltr">D</span>beam_length</button></div><div class="ex" hidden>No spaces, hyphens or leading digits.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 4</span><div class="q">4. With <code>temp = 78</code>, the motor code in 2.2 prints:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>DANGER</button><button type="button" data-l="B"><span class="ltr">B</span>WARNING</button><button type="button" data-l="C"><span class="ltr">C</span>Normal</button><button type="button" data-l="D"><span class="ltr">D</span>Nothing</button></div><div class="ex" hidden>78 &gt; 70 but not &gt; 90.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="2"><span class="lab">Question 5</span><div class="q">5. Which numbers does <code>range(1, 4)</code> give?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>1, 2, 3, 4</button><button type="button" data-l="B"><span class="ltr">B</span>0, 1, 2, 3</button><button type="button" data-l="C"><span class="ltr">C</span>1, 2, 3</button><button type="button" data-l="D"><span class="ltr">D</span>1, 4</button></div><div class="ex" hidden>It stops before 4.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 6</span><div class="q">6. <code>input()</code> always returns:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>A number</button><button type="button" data-l="B"><span class="ltr">B</span>Text</button><button type="button" data-l="C"><span class="ltr">C</span>True or False</button><button type="button" data-l="D"><span class="ltr">D</span>A list</button></div><div class="ex" hidden>Wrap it in float() or int() for numbers.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="2"><span class="lab">Question 7</span><div class="q">7. If <code>x = [4, 8, 15]</code>, what is <code>x[-1]</code>?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>4</button><button type="button" data-l="B"><span class="ltr">B</span>8</button><button type="button" data-l="C"><span class="ltr">C</span>15</button><button type="button" data-l="D"><span class="ltr">D</span>Error</button></div><div class="ex" hidden>−1 is the last item.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="2"><span class="lab">Question 8</span><div class="q">8. Which keyword sends a value back from a function?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>print</button><button type="button" data-l="B"><span class="ltr">B</span>def</button><button type="button" data-l="C"><span class="ltr">C</span>return</button><button type="button" data-l="D"><span class="ltr">D</span>import</button></div><div class="ex" hidden><code>return</code> sends the answer back.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 9</span><div class="q">9. Best structure to look up a material's density by its name?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>List</button><button type="button" data-l="B"><span class="ltr">B</span>Dictionary</button><button type="button" data-l="C"><span class="ltr">C</span>String</button><button type="button" data-l="D"><span class="ltr">D</span>Integer</button></div><div class="ex" hidden>Look up by name → dictionary.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="2"><span class="lab">Question 10</span><div class="q">10. Running <code>"5" + 3</code> gives:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>8</button><button type="button" data-l="B"><span class="ltr">B</span>53</button><button type="button" data-l="C"><span class="ltr">C</span>TypeError</button><button type="button" data-l="D"><span class="ltr">D</span>SyntaxError</button></div><div class="ex" hidden>You can't add text and a number.</div><div class="fbk" role="status"></div></div><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Revise Part A with the video</p>
 <video controls preload="metadata" playsinline poster="videos/Quiz_2A_Multiple_Choice.jpg"><source src="videos/Quiz_2A_Multiple_Choice.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Quiz_2A_Multiple_Choice.mp4">Download it</a>.</video>
-<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_2A_Multiple_Choice.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
-<h2>Part B: Fill in the blanks (5 marks)</h2><p>Type your answer and press Enter or Check. Spelling counts, but capitals, spaces and brackets don't.</p>
-<div class="act" data-q="fib" data-a="[&quot;Enter&quot;, &quot;return&quot;]"><span class="lab">Blank 1</span><div class="q">1. In Colab, you run a cell by pressing Shift + ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden> Shift + Enter runs the cell.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="fib" data-a="[&quot;8&quot;, &quot;eight&quot;]"><span class="lab">Blank 2</span><div class="q">2. <code>2 ** 3</code> equals ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden> 2 × 2 × 2 = 8.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="fib" data-a="[&quot;append&quot;]"><span class="lab">Blank 3</span><div class="q">3. To add an item to the end of a list, use <code>.______()</code>.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden> <code>playlist.append("Levitating")</code></div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="fib" data-a="[&quot;0&quot;, &quot;zero&quot;]"><span class="lab">Blank 4</span><div class="q">4. Positions in a Python list start from ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden> The first item is at position 0.</div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="fib" data-a="[&quot;except&quot;]"><span class="lab">Blank 5</span><div class="q">5. To handle an error without crashing, use try / ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden> try this; except if it breaks.</div><div class="fbk" role="status"></div></div>
-<figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>Part B explained: Fill in the Blanks</p>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_2A_Multiple_Choice.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h2 id="part-b">Part B: Fill in the blanks</h2><p class="pscore" data-part="B">Part B score: <b>0</b> / 5</p><p>Type your answer and press Enter or Check. Spelling counts, but capitals, spaces, dots and brackets don't, so <code>append</code> and <code>.append()</code> both work. Stuck? After a wrong try you can reveal the answer.</p><div class="act" data-q="fib" data-part="B" data-a='[&quot;Enter&quot;, &quot;Return&quot;, &quot;Shift+Enter&quot;, &quot;Shift Enter&quot;, &quot;Enter key&quot;]' data-show="Enter"><span class="lab">Blank 1</span><div class="q">1. In Google Colab, you run a cell by pressing Shift + ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 1" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>Pressing Shift and Enter executes the selected code cell and moves you to the next cell.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;8&quot;, &quot;eight&quot;]' data-show="8"><span class="lab">Blank 2</span><div class="q">2. What is the result of <code>2 ** 3</code>? ______</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 2" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>In Python, the double-star operator <code>**</code> means exponentiation, or power. So 2 raised to the power of 3 is 2 × 2 × 2, which equals 8.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;append&quot;, &quot;append()&quot;, &quot;.append&quot;, &quot;.append()&quot;, &quot;list.append&quot;, &quot;list.append()&quot;]' data-show="append (&lt;code&gt;.append()&lt;/code&gt;)"><span class="lab">Blank 3</span><div class="q">3. To add an item to the end of a list, we use the ______ method.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 3" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>The <code>append</code> method adds a new item at the end of an existing Python list, for example <code>playlist.append("Levitating")</code>.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;0&quot;, &quot;zero&quot;, &quot;position 0&quot;, &quot;index 0&quot;]' data-show="0 (zero)"><span class="lab">Blank 4</span><div class="q">4. Positions in a Python list start from ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 4" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>Python uses zero-based indexing. The first item is at position 0, the second at position 1, and the third at position 2.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;except&quot;, &quot;except:&quot;, &quot;try except&quot;, &quot;try/except&quot;, &quot;try-except&quot;]' data-show="except"><span class="lab">Blank 5</span><div class="q">5. To handle an error without crashing the program, which keyword is used with <code>try</code>? ______</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 5" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>The <code>try</code> block contains code that may cause an error, while the <code>except</code> block handles that error and lets the program continue.</div><div class="fbk" role="status"></div></div><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>Revise Part B with the video</p>
 <video controls preload="metadata" playsinline poster="videos/Quiz_2B_Fill_in_the_Blanks.jpg"><source src="videos/Quiz_2B_Fill_in_the_Blanks.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Quiz_2B_Fill_in_the_Blanks.mp4">Download it</a>.</video>
-<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_2B_Fill_in_the_Blanks.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
-<h2>Part C: Match the following (5 marks)</h2>
-<div class="mkey"><div><b>a.</b> &nbsp;Defines a reusable function</div><div><b>b.</b> &nbsp;Repeats code for each item</div><div><b>c.</b> &nbsp;Makes a decision</div><div><b>d.</b> &nbsp;A list</div><div><b>e.</b> &nbsp;A dictionary</div></div>
-<div class="act" data-q="match"><span class="lab">Match 1</span><div class="mrow"><b>1. <code>for</code></b><select data-a="b" aria-label="Match for item 1"><option value="">Choose…</option><option value="a">a. Defines a reusable function</option><option value="b">b. Repeats code for each item</option><option value="c">c. Makes a decision</option><option value="d">d. A list</option><option value="e">e. A dictionary</option></select></div><div class="row" style="margin-top:10px"><button type="button" class="chk">Check</button></div><div class="ex" hidden></div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="match"><span class="lab">Match 2</span><div class="mrow"><b>2. <code>if</code></b><select data-a="c" aria-label="Match for item 2"><option value="">Choose…</option><option value="a">a. Defines a reusable function</option><option value="b">b. Repeats code for each item</option><option value="c">c. Makes a decision</option><option value="d">d. A list</option><option value="e">e. A dictionary</option></select></div><div class="row" style="margin-top:10px"><button type="button" class="chk">Check</button></div><div class="ex" hidden></div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="match"><span class="lab">Match 3</span><div class="mrow"><b>3. <code>def</code></b><select data-a="a" aria-label="Match for item 3"><option value="">Choose…</option><option value="a">a. Defines a reusable function</option><option value="b">b. Repeats code for each item</option><option value="c">c. Makes a decision</option><option value="d">d. A list</option><option value="e">e. A dictionary</option></select></div><div class="row" style="margin-top:10px"><button type="button" class="chk">Check</button></div><div class="ex" hidden></div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="match"><span class="lab">Match 4</span><div class="mrow"><b>4. <code>{"steel": 7850}</code></b><select data-a="e" aria-label="Match for item 4"><option value="">Choose…</option><option value="a">a. Defines a reusable function</option><option value="b">b. Repeats code for each item</option><option value="c">c. Makes a decision</option><option value="d">d. A list</option><option value="e">e. A dictionary</option></select></div><div class="row" style="margin-top:10px"><button type="button" class="chk">Check</button></div><div class="ex" hidden></div><div class="fbk" role="status"></div></div>
-<div class="act" data-q="match"><span class="lab">Match 5</span><div class="mrow"><b>5. <code>[1, 2, 3]</code></b><select data-a="d" aria-label="Match for item 5"><option value="">Choose…</option><option value="a">a. Defines a reusable function</option><option value="b">b. Repeats code for each item</option><option value="c">c. Makes a decision</option><option value="d">d. A list</option><option value="e">e. A dictionary</option></select></div><div class="row" style="margin-top:10px"><button type="button" class="chk">Check</button></div><div class="ex" hidden></div><div class="fbk" role="status"></div></div>
-<figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 3</span>Part C explained: Match the Following</p>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_2B_Fill_in_the_Blanks.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h2 id="part-c">Part C: Match the following</h2><p class="pscore" data-part="C">Part C score: <b>0</b> / 5</p><p>Match each Python term in Column A with its meaning in Column B. Each row scores one mark. Fix any red rows and check again.</p><div class="act" data-q="match" data-part="C"><span class="lab">Match the following</span><div class="q">Column A: Python term · Column B: what it means</div><div class="mkey"><p class="mk">Column B</p><div><b>a</b> &nbsp;Defines a reusable function</div><div><b>b</b> &nbsp;Repeats code for each item</div><div><b>c</b> &nbsp;Makes a decision</div><div><b>d</b> &nbsp;A list</div><div><b>e</b> &nbsp;A dictionary</div></div><div class="mrow"><b>1. <code>for</code></b><select data-a="b" data-ex="A for loop repeats a block of code for every item in a sequence, such as a list." aria-label="Match for for"><option value="">Choose…</option><option value="a">a: Defines a reusable function</option><option value="b">b: Repeats code for each item</option><option value="c">c: Makes a decision</option><option value="d">d: A list</option><option value="e">e: A dictionary</option></select></div><div class="mrow"><b>2. <code>if</code></b><select data-a="c" data-ex="The if statement checks a condition. If the condition is true, the program runs the matching block of code." aria-label="Match for if"><option value="">Choose…</option><option value="a">a: Defines a reusable function</option><option value="b">b: Repeats code for each item</option><option value="c">c: Makes a decision</option><option value="d">d: A list</option><option value="e">e: A dictionary</option></select></div><div class="mrow"><b>3. <code>def</code></b><select data-a="a" data-ex="In Python, we use the def keyword to create a function. We can then call that function whenever we need it." aria-label="Match for def"><option value="">Choose…</option><option value="a">a: Defines a reusable function</option><option value="b">b: Repeats code for each item</option><option value="c">c: Makes a decision</option><option value="d">d: A list</option><option value="e">e: A dictionary</option></select></div><div class="mrow"><b>4. <code>{"steel": 7850}</code></b><select data-a="e" data-ex="A dictionary stores information as key-value pairs. Here, steel is the key and 7850 is its value, its density." aria-label="Match for {&quot;steel&quot;: 7850}"><option value="">Choose…</option><option value="a">a: Defines a reusable function</option><option value="b">b: Repeats code for each item</option><option value="c">c: Makes a decision</option><option value="d">d: A list</option><option value="e">e: A dictionary</option></select></div><div class="mrow"><b>5. <code>[1, 2, 3]</code></b><select data-a="d" data-ex="A list stores multiple items in square brackets. Here, the list holds three numbers: 1, 2 and 3." aria-label="Match for [1, 2, 3]"><option value="">Choose…</option><option value="a">a: Defines a reusable function</option><option value="b">b: Repeats code for each item</option><option value="c">c: Makes a decision</option><option value="d">d: A list</option><option value="e">e: A dictionary</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> for repeats, if decides, def defines a function, curly brackets with key-value pairs make a dictionary, and square brackets make a list.</div><div class="fbk" role="status"></div></div><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 3</span>Revise Part C with the video</p>
 <video controls preload="metadata" playsinline poster="videos/Quiz_2C_Match_the_Following.jpg"><source src="videos/Quiz_2C_Match_the_Following.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Quiz_2C_Match_the_Following.mp4">Download it</a>.</video>
-<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_2C_Match_the_Following.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
-<div id="final" hidden class="remember" style="font-size:22px">Your final score: <b></b>. Unlimited attempts: press Start over to beat it. Next stop: Module 3, Data Fundamentals and Analytics.</div>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_2C_Match_the_Following.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><div id="final" hidden class="remember"><span class="big">Your final score: <b></b></span><span class="fmsg"></span><span class="parts"></span><span id="best"></span><span class="tail">You have revised running code in Colab, operators, data types, decisions, loops, functions, lists, dictionaries and error handling. These basics are the building blocks of every Python program. Next stop: Module 3, Data Fundamentals and Analytics.</span><button type="button" id="again">Try the quiz again</button></div>
 <nav class="navl"><a href="lesson-2.7.html">← 2.7 Mini-Project and Summary</a></nav>
 </main>
 <button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
@@ -169,132 +129,48 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
 <script>
 (()=>{
 const acts=[...document.querySelectorAll('[data-q]')];
-const total=acts.length, done=new Map();
+const marks=el=>el.dataset.q==='match'?el.querySelectorAll('select').length:1;
+const total=acts.reduce((n,el)=>n+marks(el),0), done=new Map();
 const sc=document.getElementById('score'), bar=document.getElementById('pbar');
-function upd(){ if(!sc) return; const r=[...done.values()].filter(Boolean).length; sc.innerHTML='Score: <b>'+r+'</b> / '+total; if(bar) bar.style.width=(done.size/total*100)+'%';
-  const fin=document.getElementById('final'); if(fin&&done.size===total){fin.hidden=false;fin.querySelector('b').textContent=r+' / '+total;} }
+function partTotals(){const t={};acts.forEach(el=>{const p=el.dataset.part;t[p]=t[p]||{got:0,max:0};t[p].max+=marks(el);if(done.has(el))t[p].got+=done.get(el);});return t;}
+function upd(){ const r=[...done.values()].reduce((a,b)=>a+b,0); const answered=[...done.keys()].reduce((n,el)=>n+marks(el),0);
+  sc.innerHTML='Score: <b>'+r+'</b> / '+total; bar.style.width=(answered/total*100)+'%';
+  const pt=partTotals(); document.querySelectorAll('.pscore').forEach(p=>{const t=pt[p.dataset.part];p.querySelector('b').textContent=t.got;});
+  const fin=document.getElementById('final'); if(done.size===acts.length&&fin.hidden){fin.hidden=false;fin.querySelector('.big b').textContent=r+' / '+total;
+    const pc=r/total; fin.querySelector('.fmsg').textContent=pc===1?'Perfect score! You have mastered Module 2.':pc>=.75?'Excellent work! You are ready for Module 3.':pc>=.5?'Good effort! Watch the revision videos and try again.':'Keep going! Re-read the lessons, watch the videos, then try again.';
+    fin.querySelector('.parts').textContent=Object.entries(pt).map(([p,t])=>'Part '+p+': '+t.got+'/'+t.max).join(' · ');
+    saveBest(r);setTimeout(()=>fin.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}),400);} }
+const BK='mentric-m2-quiz-best';function saveBest(r){let prev=0;try{prev=+(localStorage.getItem(BK)||0);if(r>prev)localStorage.setItem(BK,r);}catch(e){}document.getElementById('best').textContent=r>prev?(prev?'New best score! Your previous best was '+prev+' / '+total+'.':'This is your best score so far.'):'Your best score so far: '+prev+' / '+total+'.';}
 function fb(el,ok,html){const f=el.querySelector('.fbk'); f.className='fbk show '+(ok?'r':'w'); f.innerHTML=html;}
-const norm=s=>s.toLowerCase().replace(/[\s_\-()'"`.]/g,'').replace(/^plus/,'+');
+const norm=s=>s.toLowerCase().replace(/[\s_\-()'"`.,]/g,'');
 acts.forEach(el=>{
   const t=el.dataset.q, ex=el.querySelector('.ex')?.innerHTML||'';
   if(t==='mcq'){
     const bs=[...el.querySelectorAll('.opts button')], ans=+el.dataset.a;
     bs.forEach((b,i)=>b.addEventListener('click',()=>{
-      if(done.has(el)) return; const ok=i===ans; done.set(el,ok);
+      if(done.has(el)) return; const ok=i===ans; done.set(el,ok?1:0);
       bs.forEach(x=>x.disabled=true); b.classList.add(ok?'ok':'bad'); bs[ans].classList.add('ok');
-      fb(el,ok,(ok?'<b>Correct!</b>':'<b>Not quite. The answer is '+bs[ans].innerHTML+'.</b>')+ex); upd();
+      const right=bs[ans].dataset.l+': '+bs[ans].lastChild.textContent;
+      fb(el,ok,(ok?'<b>Correct! '+right+'</b>':'<b>Not quite. The correct answer is '+right+'.</b>')+ex); upd();
     }));
   } else if(t==='fib'){
-    const inp=el.querySelector('input'), btn=el.querySelector('button.chk'), acc=JSON.parse(el.dataset.a);
-    const go=()=>{ if(!inp.value.trim()) return; const ok=acc.some(a=>norm(a)===norm(inp.value)); if(!done.has(el)) done.set(el,ok);
-      inp.className=ok?'ok':'bad'; if(ok){inp.disabled=true;btn.disabled=true;}
-      fb(el,ok,(ok?'<b>Correct!</b>':'<b>Not yet. Try again, or reveal the answer.</b>')+(ok?ex:'')); 
-      if(!ok&&!el.querySelector('.rev')){const r=document.createElement('button');r.className='rev';r.type='button';r.textContent='Show answer';r.onclick=()=>{inp.value=acc[0];inp.className='ok';inp.disabled=true;btn.disabled=true;r.remove();fb(el,true,'<b>Answer: '+acc[0]+'</b>'+ex);};btn.after(r);} upd(); };
+    const inp=el.querySelector('input'), btn=el.querySelector('button.chk'), acc=JSON.parse(el.dataset.a), show=el.dataset.show;
+    const go=()=>{ if(!inp.value.trim()||inp.disabled) return; const ok=acc.some(a=>norm(a)===norm(inp.value)); if(!done.has(el)) done.set(el,ok?1:0);
+      inp.className=ok?'ok':'bad'; if(ok){inp.disabled=true;btn.disabled=true;el.querySelector('.rev')?.remove();}
+      fb(el,ok,ok?'<b>Correct! The answer is '+show+'.</b>'+ex:'<b>Not yet. Try again, or reveal the answer.</b>');
+      if(!ok&&!el.querySelector('.rev')){const r=document.createElement('button');r.className='rev';r.type='button';r.textContent='Show answer';r.onclick=()=>{inp.value=acc[0];inp.className='ok';inp.disabled=true;btn.disabled=true;r.remove();fb(el,true,'<b>Answer: '+show+'</b>'+ex);};btn.after(r);} upd(); };
     btn.addEventListener('click',go); inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
   } else if(t==='match'){
     const ss=[...el.querySelectorAll('select')], btn=el.querySelector('button.chk');
     btn.addEventListener('click',()=>{ if(ss.some(s=>!s.value)){fb(el,false,'<b>Pick an answer for every row first.</b>');return;}
-      let n=0; ss.forEach(s=>{const ok=s.value===s.dataset.a; s.className=ok?'ok':'bad'; if(ok)n++;});
-      const ok=n===ss.length; if(!done.has(el)) done.set(el,ok);
-      if(ok){ss.forEach(s=>s.disabled=true);btn.disabled=true;}
-      fb(el,ok,(ok?'<b>All '+n+' correct!</b>':'<b>'+n+' of '+ss.length+' correct.</b> Red rows are wrong. Change them and check again.')+(ok?ex:'')); upd(); });
+      let n=0; ss.forEach(s=>{const ok=s.value===s.dataset.a; s.className=ok?'ok':'bad'; if(ok){n++; if(!s.parentNode.querySelector('.why')){const w=document.createElement('p');w.className='why';w.textContent=s.dataset.ex;s.parentNode.append(w);} s.disabled=true;}});
+      if(!done.has(el)) done.set(el,n);
+      const ok=n===ss.length; if(ok)btn.disabled=true;
+      fb(el,ok,(ok?'<b>All '+n+' correct!</b>'+ex:'<b>'+n+' of '+ss.length+' correct.</b> Red rows are wrong. Change them and check again. Your score counts your first check.')); upd(); });
   }
 });
-/* ---- Module 2 extras: put-in-order puzzles, live Python runner, best score ---- */
-acts.forEach(el=>{
-  if(el.dataset.q!=='order') return;
-  const ans=JSON.parse(el.dataset.a), pool=el.querySelector('.pool'), built=el.querySelector('.built'), ex=el.querySelector('.ex')?.innerHTML||'';
-  const chk=el.querySelector('button.chk'), undo=el.querySelector('button.undo');
-  let order=[];
-  const draw=()=>{ built.innerHTML=order.length?order.map(i=>'<span class="ln">'+pool.children[i].innerHTML+'</span>').join(''):'<span class="ph">Tap the lines below in the right order…</span>';
-    [...pool.children].forEach((b,i)=>b.disabled=order.includes(i)||done.get(el)===true); };
-  [...pool.children].forEach((b,i)=>b.addEventListener('click',()=>{order.push(i);draw();}));
-  undo.addEventListener('click',()=>{order.pop();draw();});
-  chk.addEventListener('click',()=>{
-    if(order.length<ans.length){fb(el,false,'<b>Use every line first.</b>');return;}
-    const got=order.map(i=>pool.children[i].dataset.k), ok=got.every((k,j)=>k===String(ans[j]));
-    if(!done.has(el)) done.set(el,ok);
-    if(ok){chk.disabled=true;undo.disabled=true;fb(el,true,'<b>Correct order!</b>'+ex);}
-    else{fb(el,false,'<b>Not quite.</b> Press Undo to take lines back, and try again.');}
-    draw(); upd();
-  });
-  draw();
-});
-
-/* Live Python, running in the browser (Pyodide, loaded only when you press Run) */
-let pyP=null;
-const PYBASE=new URL('pyodide/',location.href).href;
-function getPy(){
-  if(!pyP) pyP=new Promise((res,rej)=>{const s=document.createElement('script');s.src=PYBASE+'pyodide.js';
-    s.onload=()=>loadPyodide({indexURL:PYBASE}).then(async py=>{await py.runPythonAsync(`
-import sys
-def __m2_run(src):
-    ns = {"__name__": "__main__"}
-    n = [0]
-    def tr(frame, event, arg):
-        n[0] += 1
-        if n[0] > 3000000:
-            raise RuntimeError("Stopped: your code ran for too long. Is there a loop that never ends?")
-        return tr
-    code = compile(src, "<your code>", "exec")
-    sys.settrace(tr)
-    try:
-        exec(code, ns)
-    finally:
-        sys.settrace(None)
-`);res(py);},rej);
-    s.onerror=()=>rej(new Error('Could not download Python'));document.head.appendChild(s);});
-  return pyP;
-}
-const HINT={SyntaxError:'Python can\'t read the line. Look for a missing : bracket or quote.',IndentationError:'The spaces at the start of a line are wrong. Indent 4 spaces under if, for, while and def.',
- NameError:'Python doesn\'t know that name. Check the spelling (and capitals).',TypeError:'Wrong type, e.g. text + number. Convert with int(), float() or str().',
- ValueError:'Right type, wrong value, e.g. float("abc"). Check the input, or use try / except.',KeyError:'That dictionary key doesn\'t exist. Check its spelling and case.',
- IndexError:'That list position doesn\'t exist. Positions start at 0.',ZeroDivisionError:'You divided by zero.',RuntimeError:'Press Run again after fixing the loop.'};
-document.querySelectorAll('.run').forEach(box=>{
-  const ta=box.querySelector('textarea'), out=box.querySelector('.rout'), st=box.querySelector('.rst'), orig=ta.value;
-  const checks=box.dataset.check?JSON.parse(box.dataset.check):null;
-  ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=ta.selectionStart;ta.setRangeText('    ',a,ta.selectionEnd,'end');}
-    if(e.key==='Enter'&&e.shiftKey){e.preventDefault();box.querySelector('.go').click();}});
-  box.querySelector('.rs').addEventListener('click',()=>{ta.value=orig;out.textContent='';out.className='rout';st.textContent='';});
-  box.querySelector('.go').addEventListener('click',async()=>{
-    const go=box.querySelector('.go'); go.disabled=true; out.className='rout'; out.textContent='';
-    st.textContent=pyP?'Running…':'Loading Python in your browser (first time only, about 13 MB)…';
-    let py; try{py=await getPy();}catch(e){st.textContent='Python could not load here. Use Google Colab instead.';go.disabled=false;return;}
-    st.textContent='Running…';
-    let buf=''; const dec=new TextDecoder();
-    py.setStdout({write:b=>{buf+=dec.decode(b,{stream:true});return b.length;}});
-    py.setStderr({write:b=>{buf+=dec.decode(b,{stream:true});return b.length;}});
-    py.setStdin({stdin:()=>{const p=buf.split('\n').pop();const r=window.prompt(p||'Type your input:');const v=r===null?'':r;buf+=v+'\n';return v;},isatty:false});
-    let err=null;
-    await new Promise(r=>setTimeout(r,20));
-    try{ py.globals.get('__m2_run')(ta.value); }catch(e){ err=String(e.message||e); }
-    let html=esc(buf);
-    if(err){
-      const lines=err.trim().split('\n'), last=lines[lines.length-1];
-      const lm=[...err.matchAll(/File "<your code>", line (\d+)/g)].pop();
-      const kind=(last.match(/^(\w+Error|\w+Exception)/)||[])[1];
-      html+='<span class="perr">'+(lm?'Line '+lm[1]+': ':'')+esc(last)+'</span>'+(HINT[kind]?'<span class="phint">💡 '+HINT[kind]+'</span>':'');
-      out.className='rout bad';
-    } else out.className='rout ok';
-    out.innerHTML=html||'<span class="phint">(Your code ran, but printed nothing.)</span>';
-    st.textContent='';
-    if(checks){
-      const pass=!err&&checks.every(rx=>new RegExp(rx,'m').test(buf));
-      st.innerHTML=pass?'<b class="pass">✓ Challenge complete!</b>':(err?'':'Not quite there yet. Read the task again and keep trying.');
-      if(pass) box.classList.add('passed');
-    }
-    go.disabled=false;
-  });
-});
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
-/* best score (quiz page): unlimited attempts, best one counts */
-const best=document.getElementById('best');
-const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-if(best){const K='mentric-m2-quiz-best';const show=()=>{const v=LS.get(K);best.textContent=v?('Your best score so far: '+v+' / '+total):'';};
-  show(); const o=upd; upd=function(){o(); if(done.size===total){const r=[...done.values()].filter(Boolean).length;const prev=+(LS.get(K)||0);if(r>prev)LS.set(K,r);show();}};}
-
 document.getElementById('reset')?.addEventListener('click',()=>location.reload());
+document.getElementById('again')?.addEventListener('click',()=>{location.hash='';location.reload();});
 document.querySelectorAll('.flip button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');const s=b.querySelector('small'),t=b.dataset;s.textContent=b.classList.contains('on')?t.back:t.hint;b.setAttribute('aria-pressed',b.classList.contains('on'));}));
 upd();
 /* light background music, made live in the browser (no audio file, no copyright) */
@@ -319,4 +195,5 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
-</body></html>
+</body>
+</html>
