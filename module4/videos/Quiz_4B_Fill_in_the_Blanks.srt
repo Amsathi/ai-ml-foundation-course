@@ -1,0 +1,136 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:04,338
+Welcome to Part B of the Module 4 quiz.
+
+3
+00:00:04,718 --> 00:00:10,045
+In this session, we will revise five important machine learning concepts.
+
+4
+00:00:10,045 --> 00:00:11,381
+Let's understand each answer.
+
+5
+00:00:12,481 --> 00:00:16,321
+Question 1: The inputs a model uses are called ______.
+
+6
+00:00:17,221 --> 00:00:19,109
+Correct answer: Features.
+
+7
+00:00:19,659 --> 00:00:22,711
+Features are the input variables used by a
+
+8
+00:00:22,711 --> 00:00:24,760
+machine learning model to make predictions.
+
+9
+00:00:25,140 --> 00:00:29,322
+For example, to predict machine failure, temperature,
+
+10
+00:00:29,322 --> 00:00:31,300
+vibration and operating speed are features.
+
+11
+00:00:32,400 --> 00:00:37,694
+Question 2: A model that does badly on both training and test data is ______.
+
+12
+00:00:38,594 --> 00:00:40,518
+Correct answer: Underfitting.
+
+13
+00:00:41,068 --> 00:00:44,338
+Underfitting happens when a model fails to learn the
+
+14
+00:00:44,338 --> 00:00:46,135
+important patterns from the training data.
+
+15
+00:00:46,515 --> 00:00:50,781
+As a result, it performs poorly on both training and testing data.
+
+16
+00:00:51,881 --> 00:00:56,671
+Question 3: Recall = TP divided by TP plus ______.
+
+17
+00:00:57,571 --> 00:01:01,017
+Correct answer: FN, or False Negatives.
+
+18
+00:01:01,567 --> 00:01:06,832
+Recall measures how many actual positive cases the model correctly identifies.
+
+19
+00:01:07,212 --> 00:01:10,171
+False negatives are actual positive cases that
+
+20
+00:01:10,171 --> 00:01:12,796
+the model incorrectly predicts as negative.
+
+21
+00:01:13,896 --> 00:01:17,546
+Question 4: In K-means, K is the number of ______.
+
+22
+00:01:18,446 --> 00:01:20,925
+Correct answer: Clusters or groups.
+
+23
+00:01:21,475 --> 00:01:24,599
+K-means is an unsupervised learning algorithm that
+
+24
+00:01:24,599 --> 00:01:27,718
+divides data into a specified number of groups.
+
+25
+00:01:28,098 --> 00:01:33,472
+For example, if K equals three, the algorithm attempts to create three clusters.
+
+26
+00:01:34,572 --> 00:01:39,430
+Question 5: Choosing K by finding the bend in a curve is the ______ method.
+
+27
+00:01:40,330 --> 00:01:42,520
+Correct answer: Elbow method.
+
+28
+00:01:43,070 --> 00:01:46,882
+The elbow method helps us select a suitable number of clusters.
+
+29
+00:01:47,262 --> 00:01:50,187
+We test different K values and plot the results.
+
+30
+00:01:50,187 --> 00:01:55,025
+The bend in the curve helps us identify a possible suitable K.
+
+31
+00:01:56,125 --> 00:01:57,739
+Excellent, students!
+
+32
+00:01:58,119 --> 00:02:03,564
+Today, we revised features, underfitting, recall, K-means and the elbow method.
+
+33
+00:02:03,944 --> 00:02:08,188
+Keep practising these concepts because they are important in machine learning.
+
+34
+00:02:08,568 --> 00:02:09,261
+Thank you!
+

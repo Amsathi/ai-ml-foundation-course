@@ -1,0 +1,180 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:05,420
+So far, we have learned regression and classification,
+
+3
+00:00:05,420 --> 00:00:07,444
+where we predict numbers and categories.
+
+4
+00:00:07,824 --> 00:00:09,859
+Now, let's explore clustering.
+
+5
+00:00:10,959 --> 00:00:15,566
+Imagine an electricity board has smart-meter readings from 10,000 homes.
+
+6
+00:00:15,566 --> 00:00:19,970
+But it doesn't know what type of electricity users they are.
+
+7
+00:00:20,350 --> 00:00:23,144
+Can machine learning automatically identify
+
+8
+00:00:23,144 --> 00:00:25,631
+groups with similar electricity usage?
+
+9
+00:00:26,381 --> 00:00:29,271
+Yes! This is called clustering.
+
+10
+00:00:30,371 --> 00:00:33,274
+One popular clustering algorithm is K-means.
+
+11
+00:00:33,654 --> 00:00:35,506
+Let's understand how it works.
+
+12
+00:00:35,886 --> 00:00:41,563
+First, select the number of groups, called K. For example, K equals three.
+
+13
+00:00:41,943 --> 00:00:45,235
+Second, the algorithm places three centre points.
+
+14
+00:00:45,615 --> 00:00:48,987
+Third, every home is assigned to its nearest centre.
+
+15
+00:00:49,367 --> 00:00:53,363
+Fourth, the centre points move to the middle of their assigned groups.
+
+16
+00:00:53,743 --> 00:00:58,666
+Finally, these steps repeat until the groups stop changing significantly.
+
+17
+00:00:59,766 --> 00:01:03,243
+The result may reveal different electricity usage patterns,
+
+18
+00:01:03,243 --> 00:01:04,950
+such as daytime users,
+
+19
+00:01:04,950 --> 00:01:08,530
+evening peak users and homes with high all-day consumption.
+
+20
+00:01:08,910 --> 00:01:11,281
+This helps electricity boards understand
+
+21
+00:01:11,281 --> 00:01:14,357
+customer behaviour and plan suitable services.
+
+22
+00:01:15,457 --> 00:01:18,318
+But how do we decide the correct number of groups?
+
+23
+00:01:19,068 --> 00:01:20,697
+We can use the elbow method.
+
+24
+00:01:21,077 --> 00:01:24,435
+We try different values of K and measure how
+
+25
+00:01:24,435 --> 00:01:26,671
+tightly the data points fit within their groups.
+
+26
+00:01:27,051 --> 00:01:28,944
+Then, we plot the results.
+
+27
+00:01:29,324 --> 00:01:32,515
+We look for a bend in the graph, similar to an elbow.
+
+28
+00:01:32,895 --> 00:01:37,917
+For example, if the improvement becomes much smaller after K equals three,
+
+29
+00:01:37,917 --> 00:01:40,548
+three may be a suitable number of clusters.
+
+30
+00:01:41,648 --> 00:01:44,458
+Next, let's understand anomaly detection.
+
+31
+00:01:44,838 --> 00:01:49,353
+An anomaly is something unusual that is very different from normal behaviour.
+
+32
+00:01:49,733 --> 00:01:54,642
+For example, in a factory, a motor may show an unusual vibration pattern.
+
+33
+00:01:55,022 --> 00:01:59,062
+In banking, an unusual transaction may indicate possible fraud.
+
+34
+00:01:59,442 --> 00:02:04,740
+In cybersecurity, unexpected network traffic may indicate a security threat.
+
+35
+00:02:05,120 --> 00:02:09,199
+Machine learning algorithms, such as Isolation Forest,
+
+36
+00:02:09,199 --> 00:02:13,226
+can help identify unusual patterns across multiple features.
+
+37
+00:02:13,606 --> 00:02:17,327
+Remember, an anomaly is not automatically a problem.
+
+38
+00:02:17,327 --> 00:02:21,238
+It is a signal that may need further investigation.
+
+39
+00:02:22,338 --> 00:02:25,223
+Before we finish, let's solve a quick question.
+
+40
+00:02:25,603 --> 00:02:31,402
+Suppose TP is 30, FN is 10, FP is 20 and TN is 140.
+
+41
+00:02:31,782 --> 00:02:38,373
+The accuracy is 85%, precision is 60%, and recall is 75%.
+
+42
+00:02:39,473 --> 00:02:40,204
+Excellent!
+
+43
+00:02:40,584 --> 00:02:45,178
+Remember, clustering discovers groups without predefined labels,
+
+44
+00:02:45,178 --> 00:02:48,968
+while anomaly detection identifies unusual observations.
+
+45
+00:02:49,348 --> 00:02:50,888
+Thank you, students!
+

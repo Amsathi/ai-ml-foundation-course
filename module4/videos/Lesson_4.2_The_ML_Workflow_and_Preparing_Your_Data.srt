@@ -1,0 +1,216 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:06,088
+Building a machine learning model is not just about writing Python code.
+
+3
+00:00:06,088 --> 00:00:08,273
+Before training a model,
+
+4
+00:00:08,273 --> 00:00:11,794
+we must understand the problem and prepare the data properly.
+
+5
+00:00:12,174 --> 00:00:16,627
+Let's explore the seven steps involved in a typical machine learning workflow.
+
+6
+00:00:17,727 --> 00:00:20,967
+The machine learning workflow has seven important steps:
+
+7
+00:00:21,347 --> 00:00:24,859
+1. Define the problem – decide what you want to predict.
+
+8
+00:00:25,239 --> 00:00:27,105
+2. Collect the required data.
+
+9
+00:00:27,485 --> 00:00:31,726
+3. Prepare the data by cleaning it, selecting inputs and splitting it.
+
+10
+00:00:32,106 --> 00:00:34,275
+4. Train the machine learning model.
+
+11
+00:00:34,655 --> 00:00:37,972
+5. Evaluate its performance using unseen data.
+
+12
+00:00:38,352 --> 00:00:43,440
+6. Improve the model by changing features, algorithms or adding more data.
+
+13
+00:00:43,820 --> 00:00:47,858
+7. Finally, deploy the model and monitor its performance.
+
+14
+00:00:48,238 --> 00:00:52,945
+Remember, beginners often focus only on training.
+
+15
+00:00:52,945 --> 00:00:55,457
+But experienced professionals spend significant
+
+16
+00:00:55,457 --> 00:00:57,912
+time understanding and preparing the data.
+
+17
+00:00:59,012 --> 00:01:02,940
+Now, let's understand two important terms: features and target.
+
+18
+00:01:03,320 --> 00:01:08,683
+Features, represented by capital X, are the input variables used by the model.
+
+19
+00:01:09,063 --> 00:01:13,837
+For example, to predict machine failure, we can use temperature,
+
+20
+00:01:13,837 --> 00:01:15,152
+vibration and operating speed.
+
+21
+00:01:15,532 --> 00:01:20,351
+The target, represented by small y, is the output we want to predict.
+
+22
+00:01:20,731 --> 00:01:24,711
+In this example, the target is whether the machine will fail or not.
+
+23
+00:01:25,091 --> 00:01:28,694
+So, features are the inputs, and the target is the output.
+
+24
+00:01:29,794 --> 00:01:32,087
+Next, we have the train/test split.
+
+25
+00:01:32,467 --> 00:01:36,473
+Imagine a teacher gives you practice questions before an examination.
+
+26
+00:01:36,473 --> 00:01:40,521
+If you see the exact exam questions in advance,
+
+27
+00:01:40,521 --> 00:01:43,298
+your score may not reflect your actual understanding.
+
+28
+00:01:43,678 --> 00:01:45,999
+Machine learning works in a similar way.
+
+29
+00:01:46,379 --> 00:01:49,376
+We use 80% of the data to train the model
+
+30
+00:01:49,376 --> 00:01:51,842
+and keep the remaining 20% for testing.
+
+31
+00:01:52,222 --> 00:01:54,810
+The model learns from the training data and is
+
+32
+00:01:54,810 --> 00:01:57,878
+evaluated using data it has never seen before.
+
+33
+00:01:58,258 --> 00:02:01,778
+In Python, we use train_test_split() from Scikit-learn.
+
+34
+00:02:02,158 --> 00:02:05,841
+The parameter random_state=42 helps us reproduce
+
+35
+00:02:05,841 --> 00:02:08,293
+the same split when we run the code again.
+
+36
+00:02:09,393 --> 00:02:12,827
+Before training, we may also need scaling and encoding.
+
+37
+00:02:13,207 --> 00:02:18,349
+Scaling brings numerical features, such as floor area and number of floors,
+
+38
+00:02:18,349 --> 00:02:22,719
+to comparable scales. One common method is StandardScaler.
+
+39
+00:02:23,099 --> 00:02:28,030
+Encoding converts text categories, such as Office, Hostel and Lab,
+
+40
+00:02:28,030 --> 00:02:31,151
+into numerical columns using pd.get_dummies().
+
+41
+00:02:31,531 --> 00:02:33,848
+Finally, beware of data leakage!
+
+42
+00:02:34,228 --> 00:02:38,048
+Suppose we use repair cost to predict whether a machine will fail.
+
+43
+00:02:38,048 --> 00:02:42,477
+But repair cost is known only after the machine has failed.
+
+44
+00:02:42,857 --> 00:02:48,699
+That means the model is using information from the future. This is data leakage,
+
+45
+00:02:48,699 --> 00:02:50,638
+and it can produce misleading results.
+
+46
+00:02:51,018 --> 00:02:52,437
+Always ask:
+
+47
+00:02:52,437 --> 00:02:56,808
+Would this information be available at the exact moment I make the prediction?
+
+48
+00:02:57,908 --> 00:02:58,640
+Excellent!
+
+49
+00:02:59,020 --> 00:02:59,701
+Remember:
+
+50
+00:02:59,701 --> 00:03:05,064
+a successful machine learning model starts with a clearly defined problem,
+
+51
+00:03:05,064 --> 00:03:07,028
+good-quality data and proper preparation.
+
+52
+00:03:07,408 --> 00:03:11,385
+Don't just train a model. Prepare the data,
+
+53
+00:03:11,385 --> 00:03:13,464
+test it honestly and make it reliable!
+
+54
+00:03:13,844 --> 00:03:15,383
+Thank you, students!
+

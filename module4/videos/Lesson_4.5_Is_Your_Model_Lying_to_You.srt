@@ -1,0 +1,212 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:02,441 --> 00:00:07,508
+Imagine a factory has 1,000 machines, but only 10 machines actually fail.
+
+3
+00:00:07,888 --> 00:00:08,983
+Now,
+
+4
+00:00:08,983 --> 00:00:10,737
+suppose a machine learning model predicts
+
+5
+00:00:10,737 --> 00:00:13,113
+that every machine is working normally.
+
+6
+00:00:13,493 --> 00:00:18,536
+Surprisingly, it gets 990 predictions correct out of 1,000.
+
+7
+00:00:18,916 --> 00:00:21,886
+That means its accuracy is 99%!
+
+8
+00:00:22,266 --> 00:00:24,073
+Sounds excellent, right?
+
+9
+00:00:24,823 --> 00:00:29,454
+But wait! It failed to identify even one faulty machine.
+
+10
+00:00:29,834 --> 00:00:32,012
+This teaches us an important lesson:
+
+11
+00:00:32,012 --> 00:00:35,523
+high accuracy does not always mean a good model.
+
+12
+00:00:36,623 --> 00:00:40,990
+To understand classification performance, we use a confusion matrix.
+
+13
+00:00:41,370 --> 00:00:45,460
+Let's consider 100 machines, of which 10 actually failed.
+
+14
+00:00:45,840 --> 00:00:47,465
+There are four important terms.
+
+15
+00:00:47,845 --> 00:00:52,992
+True Positive, or TP: The model correctly identifies a failed machine.
+
+16
+00:00:53,372 --> 00:00:59,166
+False Negative, or FN: The machine actually failed, but the model says it is OK.
+
+17
+00:00:59,546 --> 00:01:03,994
+False Positive, or FP: The machine is actually OK,
+
+18
+00:01:03,994 --> 00:01:06,082
+but the model raises a failure warning.
+
+19
+00:01:06,462 --> 00:01:11,639
+True Negative, or TN: The model correctly identifies a healthy machine.
+
+20
+00:01:12,019 --> 00:01:12,712
+Remember,
+
+21
+00:01:12,712 --> 00:01:15,737
+false negatives are especially dangerous when
+
+22
+00:01:15,737 --> 00:01:18,509
+missing a failure has serious consequences.
+
+23
+00:01:19,609 --> 00:01:22,701
+Now, let's understand four evaluation measures.
+
+24
+00:01:23,081 --> 00:01:26,831
+Accuracy tells us how many predictions are correct overall.
+
+25
+00:01:27,211 --> 00:01:31,314
+Precision tells us how often a failure prediction is actually correct.
+
+26
+00:01:31,694 --> 00:01:36,686
+Recall tells us how many real failures the model successfully identifies.
+
+27
+00:01:37,066 --> 00:01:41,371
+F1-score combines precision and recall into one balanced measure.
+
+28
+00:01:41,751 --> 00:01:45,873
+In our example, recall is 80%.
+
+29
+00:01:45,873 --> 00:01:50,529
+That means the model identifies 8 out of the 10 machines that actually failed.
+
+30
+00:01:51,629 --> 00:01:53,537
+Which measure is more important?
+
+31
+00:01:54,287 --> 00:01:56,198
+For a power plant,
+
+32
+00:01:56,198 --> 00:01:58,758
+recall may be more important because missing a
+
+33
+00:01:58,758 --> 00:02:00,823
+serious failure can be extremely costly.
+
+34
+00:02:01,203 --> 00:02:03,033
+For a spam filter,
+
+35
+00:02:03,033 --> 00:02:05,689
+precision may be important because we don't want
+
+36
+00:02:05,689 --> 00:02:07,958
+genuine emails incorrectly marked as spam.
+
+37
+00:02:09,058 --> 00:02:12,733
+Finally, let's understand two common machine learning problems.
+
+38
+00:02:13,113 --> 00:02:17,176
+Underfitting happens when the model fails to learn the important patterns.
+
+39
+00:02:17,176 --> 00:02:20,728
+Its training and testing performance are both low.
+
+40
+00:02:21,108 --> 00:02:23,635
+Overfitting happens when the model memorises the
+
+41
+00:02:23,635 --> 00:02:26,600
+training data instead of learning general patterns.
+
+42
+00:02:26,980 --> 00:02:29,154
+For example,
+
+43
+00:02:29,154 --> 00:02:32,495
+99% training accuracy but only 65% testing
+
+44
+00:02:32,495 --> 00:02:35,163
+accuracy is a warning sign of overfitting.
+
+45
+00:02:35,543 --> 00:02:38,803
+We can improve it by using a simpler model,
+
+46
+00:02:38,803 --> 00:02:41,561
+collecting more data or limiting the decision tree depth.
+
+47
+00:02:41,941 --> 00:02:45,986
+A good model performs well on both training and unseen testing data.
+
+48
+00:02:47,086 --> 00:02:48,699
+Excellent, students!
+
+49
+00:02:49,079 --> 00:02:53,730
+Remember: don't judge a machine learning model by accuracy alone.
+
+50
+00:02:54,110 --> 00:02:56,464
+Check precision, recall,
+
+51
+00:02:56,464 --> 00:02:59,918
+F1-score and the difference between training and testing performance.
+
+52
+00:03:00,298 --> 00:03:03,652
+A reliable model must perform well on real-world data.
+
+53
+00:03:04,032 --> 00:03:04,725
+Thank you!
+

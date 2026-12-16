@@ -1,0 +1,152 @@
+1
+00:00:00,300 --> 00:00:04,798
+Hello students! Welcome to Module 4: Machine Learning.
+
+2
+00:00:05,898 --> 00:00:09,153
+Let me ask you a simple question.
+
+3
+00:00:09,153 --> 00:00:11,800
+How do you estimate the price of a second-hand bike?
+
+4
+00:00:12,550 --> 00:00:17,060
+You consider its brand, age, kilometres travelled, condition,
+
+5
+00:00:17,060 --> 00:00:18,506
+and previous selling prices.
+
+6
+00:00:18,886 --> 00:00:23,613
+By observing many bikes, you learn how these factors influence the price.
+
+7
+00:00:23,993 --> 00:00:28,960
+Computers can learn in a similar way. This is called Machine Learning!
+
+8
+00:00:30,060 --> 00:00:33,790
+Machine Learning is a branch of Artificial Intelligence that enables
+
+9
+00:00:33,790 --> 00:00:38,586
+computers to learn patterns from data and make predictions on new data
+
+10
+00:00:38,586 --> 00:00:41,278
+without being explicitly programmed with every rule.
+
+11
+00:00:41,658 --> 00:00:45,769
+For example, after learning from the prices of hundreds of bikes,
+
+12
+00:00:45,769 --> 00:00:47,800
+a machine learning model can estimate the
+
+13
+00:00:47,800 --> 00:00:50,310
+price of a bike it has never seen before.
+
+14
+00:00:51,410 --> 00:00:54,582
+Let's understand three important types of Machine Learning.
+
+15
+00:00:54,962 --> 00:00:56,435
+First, Regression.
+
+16
+00:00:56,815 --> 00:01:01,304
+Regression answers questions like, "How much?" or "How many?"
+
+17
+00:01:01,684 --> 00:01:07,840
+It predicts a numerical value. For example, estimating a house price,
+
+18
+00:01:07,840 --> 00:01:09,847
+delivery time, or concrete strength.
+
+19
+00:01:10,227 --> 00:01:12,003
+Second, Classification.
+
+20
+00:01:12,383 --> 00:01:17,400
+Classification answers questions like, "Which category?" or "Yes or no?"
+
+21
+00:01:17,780 --> 00:01:18,691
+For example,
+
+22
+00:01:18,691 --> 00:01:23,299
+identifying whether an email is spam or predicting whether a machine may fail.
+
+23
+00:01:23,679 --> 00:01:24,885
+Third, Clustering.
+
+24
+00:01:25,265 --> 00:01:29,982
+Clustering identifies groups of similar data without predefined categories.
+
+25
+00:01:30,362 --> 00:01:31,609
+For example,
+
+26
+00:01:31,609 --> 00:01:34,482
+an electricity company can group customers based
+
+27
+00:01:34,482 --> 00:01:36,749
+on their electricity consumption patterns.
+
+28
+00:01:37,849 --> 00:01:40,389
+Now, remember this important difference.
+
+29
+00:01:40,769 --> 00:01:44,859
+Regression and classification are examples of supervised learning
+
+30
+00:01:44,859 --> 00:01:48,451
+because the training data contains known answers or labels.
+
+31
+00:01:48,831 --> 00:01:53,360
+Clustering is an example of unsupervised learning because the computer
+
+32
+00:01:53,360 --> 00:01:56,432
+discovers patterns and groups without predefined answers.
+
+33
+00:01:57,532 --> 00:01:58,943
+Let's quickly revise!
+
+34
+00:01:59,323 --> 00:02:01,710
+Predicting a flat's price – Regression.
+
+35
+00:02:02,090 --> 00:02:05,430
+Predicting whether a loan will be repaid – Classification.
+
+36
+00:02:05,810 --> 00:02:08,780
+Finding groups of similar customers – Clustering.
+
+37
+00:02:09,879 --> 00:02:15,059
+Excellent, students! Remember these three types.
+
+38
+00:02:15,059 --> 00:02:19,602
+They are the foundation of Machine Learning. Keep learning and practising!
+
