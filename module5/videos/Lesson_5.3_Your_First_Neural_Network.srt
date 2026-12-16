@@ -1,0 +1,108 @@
+1
+00:00:00,300 --> 00:00:01,342
+Hello students!
+
+2
+00:00:01,722 --> 00:00:06,495
+Now it's time to build your first neural network, in just a few lines of code!
+
+3
+00:00:07,595 --> 00:00:12,468
+The classic first project is recognising handwritten digits, from 0 to 9.
+
+4
+00:00:12,848 --> 00:00:16,330
+We use the MNIST dataset of 70,000 small images.
+
+5
+00:00:16,710 --> 00:00:20,750
+This code is adapted from the official TensorFlow beginner tutorial,
+
+6
+00:00:20,750 --> 00:00:22,594
+and it runs in Google Colab.
+
+7
+00:00:23,694 --> 00:00:25,679
+Step one: load the data.
+
+8
+00:00:26,059 --> 00:00:31,993
+Then, scale the pixel values from 0 to 255 down to the range 0 to 1.
+
+9
+00:00:33,093 --> 00:00:35,145
+Step two: build the network.
+
+10
+00:00:35,525 --> 00:00:40,878
+Flatten turns each 28 × 28 image into 784 inputs.
+
+11
+00:00:41,258 --> 00:00:45,705
+Dense 128, with ReLU activation, is our hidden layer.
+
+12
+00:00:46,085 --> 00:00:52,182
+Dropout 0.2 randomly switches off 20% of the neurons during training.
+
+13
+00:00:52,182 --> 00:00:53,746
+This helps prevent overfitting.
+
+14
+00:00:54,126 --> 00:00:57,778
+Finally, Dense 10 with softmax gives 10 outputs,
+
+15
+00:00:57,778 --> 00:01:01,061
+one probability for each digit from 0 to 9.
+
+16
+00:01:02,161 --> 00:01:06,096
+Step three: choose how the network learns, using compile.
+
+17
+00:01:06,476 --> 00:01:10,878
+The Adam optimizer adjusts the weights, the loss measures the mistakes,
+
+18
+00:01:10,878 --> 00:01:12,639
+and we track accuracy.
+
+19
+00:01:13,019 --> 00:01:17,014
+Step four: train the model with fit, for 5 epochs.
+
+20
+00:01:17,394 --> 00:01:21,478
+Then, test it with evaluate, on images it has never seen.
+
+21
+00:01:22,578 --> 00:01:28,985
+After 5 epochs, expect roughly 97 to 98% accuracy on the test images,
+
+22
+00:01:28,985 --> 00:01:30,398
+in a couple of minutes.
+
+23
+00:01:30,778 --> 00:01:39,314
+Now, level up! Change epochs to 1, and then to 10. Change 128 neurons to 16.
+
+24
+00:01:39,694 --> 00:01:42,206
+Write down what happens to the accuracy.
+
+25
+00:01:43,306 --> 00:01:44,919
+Excellent, students!
+
+26
+00:01:45,299 --> 00:01:49,598
+You have built your first neural network. Keep experimenting!
+
+27
+00:01:49,978 --> 00:01:50,671
+Thank you!
+

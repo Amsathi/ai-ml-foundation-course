@@ -1,0 +1,108 @@
+1
+00:00:00,300 --> 00:00:01,342
+Hello students!
+
+2
+00:00:01,722 --> 00:00:04,468
+Welcome to Part C of the Module 5 quiz.
+
+3
+00:00:04,848 --> 00:00:06,055
+In this section,
+
+4
+00:00:06,055 --> 00:00:09,584
+we will match five deep learning terms with their correct descriptions.
+
+5
+00:00:09,964 --> 00:00:11,503
+Let's understand each pair.
+
+6
+00:00:12,603 --> 00:00:15,865
+1. Input layer – c. Receives the raw data.
+
+7
+00:00:16,245 --> 00:00:20,213
+The input layer takes in the raw data. For example,
+
+8
+00:00:20,213 --> 00:00:24,978
+the 784 pixel values of a 28 × 28 image.
+
+9
+00:00:25,358 --> 00:00:29,641
+2. Hidden layer – d. Finds patterns between input and output.
+
+10
+00:00:30,021 --> 00:00:35,359
+Hidden layers find patterns step by step: edges, then shapes, then objects.
+
+11
+00:00:35,740 --> 00:00:39,061
+3. Output layer – a. Gives the final answer.
+
+12
+00:00:39,441 --> 00:00:43,268
+For example, 10 probabilities for the digits 0 to 9.
+
+13
+00:00:43,648 --> 00:00:47,473
+4. Filter – b. Small grid that slides over an image.
+
+14
+00:00:47,853 --> 00:00:53,025
+In a CNN, a small filter, such as 3 × 3 pixels,
+
+15
+00:00:53,025 --> 00:00:55,675
+slides across the image like a magnifying glass.
+
+16
+00:00:56,055 --> 00:01:00,717
+5. Batch – e. Group of examples processed before each update.
+
+17
+00:01:01,097 --> 00:01:04,453
+The network looks at one batch, then updates its weights,
+
+18
+00:01:04,453 --> 00:01:06,539
+and then moves to the next batch.
+
+19
+00:01:07,639 --> 00:01:09,253
+Excellent, students!
+
+20
+00:01:09,633 --> 00:01:11,079
+Let's quickly revise:
+
+21
+00:01:11,459 --> 00:01:13,759
+The input layer receives the raw data.
+
+22
+00:01:14,139 --> 00:01:15,936
+Hidden layers find patterns.
+
+23
+00:01:16,316 --> 00:01:18,809
+The output layer gives the final answer.
+
+24
+00:01:19,189 --> 00:01:21,128
+A filter slides over the image.
+
+25
+00:01:21,508 --> 00:01:25,490
+And a batch is a group of examples processed before each update.
+
+26
+00:01:25,870 --> 00:01:28,058
+Keep practising and continue learning!
+
+27
+00:01:28,438 --> 00:01:29,978
+Thank you, students!
+

@@ -1,0 +1,184 @@
+1
+00:00:00,300 --> 00:00:01,342
+Hello students!
+
+2
+00:00:01,722 --> 00:00:05,094
+In this lesson, we will learn a powerful shortcut,
+
+3
+00:00:05,094 --> 00:00:08,856
+build a crack detector without code, and meet the transformer,
+
+4
+00:00:08,856 --> 00:00:10,629
+the brain behind ChatGPT.
+
+5
+00:00:11,729 --> 00:00:15,599
+Training a CNN from scratch needs millions of images.
+
+6
+00:00:15,979 --> 00:00:18,196
+Transfer learning takes a network that is
+
+7
+00:00:18,196 --> 00:00:21,200
+already trained on millions of everyday photos.
+
+8
+00:00:21,580 --> 00:00:26,234
+Then, it re-trains just its last layers on your small dataset,
+
+9
+00:00:26,234 --> 00:00:27,906
+maybe only 200 photos.
+
+10
+00:00:28,286 --> 00:00:31,341
+That's how factories build inspection systems fast.
+
+11
+00:00:31,341 --> 00:00:35,266
+And it's what Teachable Machine does behind the scenes.
+
+12
+00:00:36,366 --> 00:00:39,817
+Now, let's build a crack detector, with zero code.
+
+13
+00:00:40,197 --> 00:00:45,567
+First, find free images of cracked and uncracked concrete.
+
+14
+00:00:45,567 --> 00:00:48,006
+Search Kaggle for concrete crack images,
+
+15
+00:00:48,006 --> 00:00:50,835
+or photograph walls and floors around campus.
+
+16
+00:00:51,215 --> 00:00:54,975
+Second, open Teachable Machine and choose Image Project.
+
+17
+00:00:55,355 --> 00:01:00,600
+Third, make two classes, Crack and No crack, with at least 30 images each.
+
+18
+00:01:00,980 --> 00:01:04,885
+Fourth, train the model, then test it with 10 new images.
+
+19
+00:01:05,265 --> 00:01:13,236
+Finally, note which ones it gets wrong. Shadows? Dirt? Hairline cracks?
+
+20
+00:01:13,986 --> 00:01:15,469
+Real talk:
+
+21
+00:01:15,469 --> 00:01:18,144
+civil engineers use exactly this idea with
+
+22
+00:01:18,144 --> 00:01:20,711
+drones to inspect bridges and tunnels.
+
+23
+00:01:21,811 --> 00:01:26,945
+For text and speech, the star design is the transformer, from 2017.
+
+24
+00:01:27,325 --> 00:01:28,953
+Its trick is called attention.
+
+25
+00:01:28,953 --> 00:01:33,278
+Attention lets the model look at all the words at once,
+
+26
+00:01:33,278 --> 00:01:35,647
+and decide which ones matter for each other.
+
+27
+00:01:36,027 --> 00:01:39,504
+In the sentence, "The bridge was closed because it was damaged",
+
+28
+00:01:39,504 --> 00:01:42,024
+attention links "it" to "bridge".
+
+29
+00:01:42,404 --> 00:01:45,394
+You'll meet transformers properly in Module 6.
+
+30
+00:01:46,494 --> 00:01:47,211
+Quick check!
+
+31
+00:01:47,211 --> 00:01:51,911
+Why is a CNN better for images than a plain
+
+32
+00:01:51,911 --> 00:01:54,151
+network that treats every pixel separately?
+
+33
+00:01:54,901 --> 00:01:59,436
+First, its filters look at small groups of neighbouring pixels together,
+
+34
+00:01:59,436 --> 00:02:01,824
+so it can spot edges and shapes.
+
+35
+00:02:02,204 --> 00:02:06,209
+Second, the same filter is used everywhere in the image,
+
+36
+00:02:06,209 --> 00:02:08,791
+so it finds a pattern wherever it appears.
+
+37
+00:02:09,891 --> 00:02:16,017
+In your SMC AIT-400 lab, you will use deep learning on real factory hardware.
+
+38
+00:02:16,397 --> 00:02:20,739
+The trainer's camera identifies objects with a built-in deep-learning model,
+
+39
+00:02:20,739 --> 00:02:22,924
+and you read its confidence scores.
+
+40
+00:02:23,304 --> 00:02:27,802
+In quality validation, it classifies pieces as valid or faulty.
+
+41
+00:02:28,182 --> 00:02:31,648
+You capture new images and retrain or adjust the model.
+
+42
+00:02:32,028 --> 00:02:36,423
+And you'll see for yourself how lighting and image variety change accuracy.
+
+43
+00:02:37,523 --> 00:02:39,136
+Excellent, students!
+
+44
+00:02:39,516 --> 00:02:44,897
+Remember: transfer learning lets you build vision models from a small dataset,
+
+45
+00:02:44,897 --> 00:02:48,442
+and transformers with attention power ChatGPT-style tools.
+
+46
+00:02:48,822 --> 00:02:49,515
+Thank you!
+
