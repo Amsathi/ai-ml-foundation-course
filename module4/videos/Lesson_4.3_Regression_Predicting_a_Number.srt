@@ -1,0 +1,212 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:03,250
+In the previous lesson,
+
+3
+00:00:03,250 --> 00:00:08,092
+we learned about different types of machine learning problems. Now,
+
+4
+00:00:08,092 --> 00:00:12,048
+let's explore regression, which is used to predict numerical values.
+
+5
+00:00:13,148 --> 00:00:16,180
+Imagine we want to estimate the monthly
+
+6
+00:00:16,180 --> 00:00:18,106
+electricity consumption of a campus building.
+
+7
+00:00:18,486 --> 00:00:20,855
+We collect information about building floor
+
+8
+00:00:20,855 --> 00:00:23,551
+areas and their monthly energy consumption.
+
+9
+00:00:23,931 --> 00:00:25,811
+When we plot this data,
+
+10
+00:00:25,811 --> 00:00:29,631
+we may observe that larger buildings generally consume more energy.
+
+11
+00:00:30,011 --> 00:00:32,310
+Linear regression finds the best-fitting
+
+12
+00:00:32,310 --> 00:00:34,487
+straight line through these data points.
+
+13
+00:00:34,867 --> 00:00:36,424
+Using our example,
+
+14
+00:00:36,424 --> 00:00:41,364
+the model estimates that a building with 1,000 square metres of floor area will
+
+15
+00:00:41,364 --> 00:00:46,378
+consume approximately 14,780 kilowatt-hours of energy per month.
+
+16
+00:00:47,478 --> 00:00:51,193
+Now, let's see how to build a regression model using Python.
+
+17
+00:00:51,573 --> 00:00:54,057
+Scikit-learn follows three simple steps:
+
+18
+00:00:54,437 --> 00:00:57,615
+First, create the model using LinearRegression().
+
+19
+00:00:57,994 --> 00:01:01,545
+Second, train the model using fit().
+
+20
+00:01:01,545 --> 00:01:04,779
+This is where the model learns patterns from the training data.
+
+21
+00:01:05,159 --> 00:01:09,386
+Third, use predict() to estimate values for new, unseen data.
+
+22
+00:01:09,766 --> 00:01:13,273
+Remember these three words: Create, Fit and Predict!
+
+23
+00:01:14,373 --> 00:01:17,281
+After prediction, we must evaluate the model.
+
+24
+00:01:17,661 --> 00:01:20,348
+We commonly use three performance measures.
+
+25
+00:01:20,728 --> 00:01:24,761
+First, MAE, or Mean Absolute Error,
+
+26
+00:01:24,761 --> 00:01:27,175
+tells us the average size of prediction errors.
+
+27
+00:01:27,555 --> 00:01:31,839
+Second, RMSE, or Root Mean Squared Error,
+
+28
+00:01:31,839 --> 00:01:34,071
+gives greater importance to large errors.
+
+29
+00:01:34,451 --> 00:01:37,795
+For both measures, smaller values are generally better.
+
+30
+00:01:38,175 --> 00:01:40,571
+Third, R-squared, or R²,
+
+31
+00:01:40,571 --> 00:01:44,757
+indicates how much variation in the target is explained by the model.
+
+32
+00:01:45,137 --> 00:01:48,611
+A value closer to one generally indicates a better fit.
+
+33
+00:01:48,991 --> 00:01:55,084
+In our campus example, R-squared is approximately 0.48.
+
+34
+00:01:55,084 --> 00:01:58,077
+This means floor area alone explains only
+
+35
+00:01:58,077 --> 00:02:00,056
+part of the energy consumption pattern.
+
+36
+00:02:00,436 --> 00:02:05,671
+Other factors, such as laboratory equipment and operating hours, also matter.
+
+37
+00:02:06,771 --> 00:02:11,228
+Let's look at another engineering application: predicting concrete strength.
+
+38
+00:02:11,608 --> 00:02:16,605
+Normally, engineers wait 28 days to measure the concrete's design strength.
+
+39
+00:02:16,985 --> 00:02:18,351
+But waiting takes time.
+
+40
+00:02:18,731 --> 00:02:20,092
+Using machine learning,
+
+41
+00:02:20,092 --> 00:02:24,659
+engineers can estimate 28-day strength from information about the concrete mix,
+
+42
+00:02:24,659 --> 00:02:28,803
+such as cement, water, fly ash and curing age.
+
+43
+00:02:29,183 --> 00:02:33,899
+This helps engineers identify which concrete mixes may need further testing.
+
+44
+00:02:34,279 --> 00:02:34,906
+However,
+
+45
+00:02:34,906 --> 00:02:39,570
+concrete strength does not always follow a simple straight-line relationship.
+
+46
+00:02:39,570 --> 00:02:41,070
+Therefore,
+
+47
+00:02:41,070 --> 00:02:43,546
+tree-based models may perform better than
+
+48
+00:02:43,546 --> 00:02:45,979
+basic linear regression for this problem.
+
+49
+00:02:47,079 --> 00:02:48,693
+Excellent, students!
+
+50
+00:02:49,073 --> 00:02:54,124
+Regression helps us predict numerical values in energy management,
+
+51
+00:02:54,124 --> 00:02:56,624
+construction and many other engineering applications.
+
+52
+00:02:57,004 --> 00:03:00,582
+Remember: Create, Fit, Predict and Evaluate!
+
+53
+00:03:00,962 --> 00:03:01,655
+Thank you!
+

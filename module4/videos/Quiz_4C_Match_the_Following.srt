@@ -1,0 +1,160 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:04,444
+Welcome to Part C of the Module 4 quiz.
+
+3
+00:00:04,824 --> 00:00:06,066
+In this section,
+
+4
+00:00:06,066 --> 00:00:09,167
+we will match five machine learning algorithms and
+
+5
+00:00:09,167 --> 00:00:10,792
+techniques with their correct descriptions.
+
+6
+00:00:11,172 --> 00:00:12,711
+Let's understand each pair.
+
+7
+00:00:13,811 --> 00:00:18,010
+1. Linear Regression – c. Predicts a number with a best-fit line.
+
+8
+00:00:18,390 --> 00:00:21,781
+Linear regression is used to predict numerical values.
+
+9
+00:00:22,161 --> 00:00:23,363
+For example,
+
+10
+00:00:23,363 --> 00:00:25,358
+it can estimate monthly electricity
+
+11
+00:00:25,358 --> 00:00:28,180
+consumption based on a building's floor area.
+
+12
+00:00:28,560 --> 00:00:32,994
+2. Logistic Regression – e. Outputs a probability for yes or no.
+
+13
+00:00:33,374 --> 00:00:36,338
+Logistic regression is used for classification.
+
+14
+00:00:36,718 --> 00:00:37,670
+For example,
+
+15
+00:00:37,670 --> 00:00:40,987
+it can estimate the probability of a machine failure and
+
+16
+00:00:40,987 --> 00:00:45,252
+classify the result as Fail or OK using a selected threshold.
+
+17
+00:00:45,632 --> 00:00:50,593
+3. Decision Tree – b. A flowchart of yes/no questions.
+
+18
+00:00:50,973 --> 00:00:53,508
+A decision tree makes predictions by following
+
+19
+00:00:53,508 --> 00:00:55,911
+a series of questions and conditions.
+
+20
+00:00:56,291 --> 00:00:57,445
+For example,
+
+21
+00:00:57,445 --> 00:01:01,617
+it checks motor temperature and vibration to predict whether the motor may fail.
+
+22
+00:01:01,997 --> 00:01:05,806
+4. K-means – a. Groups unlabelled data into K groups.
+
+23
+00:01:06,186 --> 00:01:09,161
+K-means is an unsupervised learning algorithm.
+
+24
+00:01:09,541 --> 00:01:14,020
+It automatically groups similar data points without predefined labels.
+
+25
+00:01:14,400 --> 00:01:15,615
+For example,
+
+26
+00:01:15,615 --> 00:01:19,503
+it can group electricity consumers according to their usage patterns.
+
+27
+00:01:19,883 --> 00:01:24,305
+5. Anomaly Detection – d. Learns normal and flags the unusual.
+
+28
+00:01:24,685 --> 00:01:27,634
+Anomaly detection identifies observations that
+
+29
+00:01:27,634 --> 00:01:29,887
+are very different from normal patterns.
+
+30
+00:01:30,268 --> 00:01:34,569
+For example, it can detect unusual motor vibration,
+
+31
+00:01:34,569 --> 00:01:37,978
+suspicious bank transactions or unexpected network activity.
+
+32
+00:01:39,078 --> 00:01:40,692
+Excellent, students!
+
+33
+00:01:41,072 --> 00:01:42,518
+Let's quickly revise:
+
+34
+00:01:42,898 --> 00:01:45,029
+Linear regression predicts numbers.
+
+35
+00:01:45,409 --> 00:01:47,903
+Logistic regression predicts categories.
+
+36
+00:01:48,283 --> 00:01:51,030
+Decision trees use questions and conditions.
+
+37
+00:01:51,410 --> 00:01:53,075
+K-means discovers groups.
+
+38
+00:01:53,455 --> 00:01:56,728
+Anomaly detection identifies unusual patterns.
+
+39
+00:01:57,108 --> 00:01:59,296
+Keep practising and continue learning!
+
+40
+00:01:59,676 --> 00:02:01,215
+Thank you, students!
+
