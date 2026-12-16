@@ -1,0 +1,148 @@
+1
+00:00:00,300 --> 00:00:01,342
+Hello students!
+
+2
+00:00:01,722 --> 00:00:06,796
+In the previous lesson, we met the artificial neuron. Now,
+
+3
+00:00:06,796 --> 00:00:09,837
+let's see how a neural network learns from its own mistakes.
+
+4
+00:00:10,937 --> 00:00:14,390
+At first, the weights are random, so the guesses are random.
+
+5
+00:00:14,770 --> 00:00:19,520
+Learning means slowly fixing the weights. Let's see the five steps.
+
+6
+00:00:19,900 --> 00:00:26,199
+1. Forward pass. Show an example and get a guess. For example,
+
+7
+00:00:26,199 --> 00:00:28,492
+the network sees a 7 and guesses 1.
+
+8
+00:00:28,872 --> 00:00:32,544
+2. Loss. Measure how wrong the guess was.
+
+9
+00:00:32,924 --> 00:00:34,376
+3. Backpropagation.
+
+10
+00:00:34,376 --> 00:00:38,885
+Work backwards to find how much each weight caused the mistake.
+
+11
+00:00:39,265 --> 00:00:41,991
+4. Gradient descent.
+
+12
+00:00:41,991 --> 00:00:45,405
+Nudge every weight a little in the direction that reduces the loss.
+
+13
+00:00:45,785 --> 00:00:48,216
+5. Repeat this thousands of times.
+
+14
+00:00:49,316 --> 00:00:52,330
+Here is a simple way to understand gradient descent.
+
+15
+00:00:52,710 --> 00:00:56,210
+Imagine you're on a foggy mountain and need to reach the valley,
+
+16
+00:00:56,210 --> 00:00:58,052
+the point of lowest loss.
+
+17
+00:00:58,432 --> 00:01:02,263
+You can't see the valley, but you can feel the slope under your feet.
+
+18
+00:01:02,643 --> 00:01:09,907
+Take a small step downhill. Feel again. Step again. That's gradient descent!
+
+19
+00:01:10,287 --> 00:01:11,794
+The slope is the gradient.
+
+20
+00:01:12,174 --> 00:01:14,085
+The step size is the learning rate.
+
+21
+00:01:14,465 --> 00:01:20,258
+If the step is too big, you overshoot. If it is too small, it takes forever.
+
+22
+00:01:21,358 --> 00:01:23,758
+Now, remember three important words.
+
+23
+00:01:24,138 --> 00:01:27,304
+An epoch is one full pass through the whole training data.
+
+24
+00:01:27,684 --> 00:01:32,242
+A batch is a small group of examples processed before each weight update.
+
+25
+00:01:32,622 --> 00:01:35,499
+The learning rate is how big each weight update is.
+
+26
+00:01:36,599 --> 00:01:44,040
+Now, try this yourself. Open playground.tensorflow.org. No code is needed.
+
+27
+00:01:44,420 --> 00:01:46,707
+First, pick the circle dataset.
+
+28
+00:01:47,087 --> 00:01:51,802
+Second, hit Play with no hidden layers. It fails,
+
+29
+00:01:51,802 --> 00:01:54,415
+because a straight line can't wrap around a circle.
+
+30
+00:01:54,795 --> 00:01:59,841
+Third, add one hidden layer with 4 neurons. Play again,
+
+31
+00:01:59,841 --> 00:02:01,992
+and watch the boundary curve round the circle.
+
+32
+00:02:02,372 --> 00:02:09,722
+Finally, set the learning rate to 3, and then to 0.001. What happens?
+
+33
+00:02:10,472 --> 00:02:12,709
+You just watched a neural network learn!
+
+34
+00:02:13,809 --> 00:02:15,423
+Excellent, students!
+
+35
+00:02:15,803 --> 00:02:19,923
+Remember: networks learn by measuring their mistakes, the loss,
+
+36
+00:02:19,923 --> 00:02:23,391
+and nudging the weights downhill, over many epochs.
+
+37
+00:02:23,771 --> 00:02:24,464
+Thank you!
+

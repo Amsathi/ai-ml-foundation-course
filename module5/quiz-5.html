@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 Quiz: Introduction to Deep Learning</title>
+<meta name="claude:search" content="An interactive Module 5 assessment for a beginner deep learning course: ten multiple-choice questions, five fill-in-the-blanks and a five-item match-the-following on neurons, training, CNNs, transfer learning and transformers. Each answer gets instant right or wrong feedback with an explanation, a sticky score bar tracks progress, and a final panel shows the total, part scores and best score. Revision videos follow each part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#f1f1ee);--soft:light-dark(#5b5b57,#b3b3ad);--plane:light-dark(#ededea,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--ok:light-dark(#0f7a3d,#5fd08f);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b);--code:#0d1117}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 90px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h1{font-weight:700;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+p{max-width:68ch}
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:50ch;text-wrap:balance}
+.obj{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0 8px}
+.obj h2{margin:0 0 8px;font-size:20px}.obj ul{margin:0;padding-left:1.2em}.obj li{margin:4px 0}
+.vid{margin:24px 0 8px}
+.vid video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid figcaption{font-size:15px;color:var(--soft);margin:8px 0 0}
+.vid .vt{font-weight:700;font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.vid .vt span{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px;font-size:14px}
+.callout{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.remember{margin:22px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:19px;font-weight:500}
+.remember b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--ink);color:var(--bg);font-weight:700}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+tbody tr:nth-child(even){background:var(--plane)}
+td.miss{color:var(--no);font-weight:700}
+.tscroll{overflow-x:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
+p code,li code,td code,.q code,.fbk code,label code,span code{background:var(--plane);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+pre.py{background:var(--code);color:#e6edf3;border-radius:12px;padding:14px 18px;overflow-x:auto;font-size:15px;line-height:1.6;margin:12px 0}
+pre.py .kw{color:#ff7b72}pre.py .st{color:#a5d6ff}pre.py .nu{color:#79c0ff}pre.py .fn{color:#d2a8ff}pre.py .cm{color:#8b949e}
+pre.out{background:light-dark(#eef7f1,#10241a);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;overflow-x:auto;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile .e{font-size:30px;line-height:1}.tile b{display:block;font-size:17px;margin-top:6px}.tile span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+/* activities */
+.act{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.act>.lab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 10px;margin-bottom:8px}
+.q{font-weight:700;font-size:18px;line-height:1.35;margin:6px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--yel);color:#151515;border-color:#151515}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:1}
+button.bad{background:var(--nobg);border-color:var(--no);color:var(--ink);opacity:1}
+.opts.code button{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:15px}
+.fbk{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px}
+.fbk.show{display:block;animation:pop .25s ease-out}
+.fbk.r{background:var(--okbg);border-left:5px solid var(--ok)}.fbk.w{background:var(--nobg);border-left:5px solid var(--no)}
+.fbk b:first-child{display:block}.fbk.r b:first-child{color:var(--ok)}.fbk.w b:first-child{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+input[type=text]{min-width:180px;flex:1;max-width:320px}
+input.ok,select.ok{border-color:var(--ok);background:var(--okbg)}input.bad,select.bad{border-color:var(--no);background:var(--nobg)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mrow b{font-size:17px}
+.mkey{display:grid;gap:6px;margin:10px 0;background:var(--plane);border-radius:12px;padding:12px 14px;font-size:15px}
+.board{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;position:sticky;top:8px;z-index:3;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.board .sc{font-size:26px;font-weight:700}.board .sc b{color:var(--yel)}
+.board button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:36px;padding:4px 14px;font-size:14px}
+.pbar{flex:1 1 160px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.flip button{min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--plane);border:1.5px solid var(--line);border-radius:14px;font-weight:400}
+.flip button b{font-size:18px}.flip button small{font-size:13px;color:var(--soft)}
+.flip button.on{background:var(--ink);color:var(--bg)}.flip button.on small{color:var(--yel)}
+.slider{display:grid;gap:8px;margin:12px 0}
+input[type=range]{width:100%;accent-color:#151515}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{background:var(--plane);border-radius:12px;padding:10px 12px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:14px;color:var(--soft)}
+svg.fig{width:100%;height:auto;display:block;background:var(--plane);border-radius:14px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.music:hover:not(:disabled){background:var(--yel);color:#151515}
+.music svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music.on .bars{display:flex}.music .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.opts.col{flex-direction:column}.opts.col button{width:100%;display:flex;gap:12px;align-items:center;font-weight:500}
+.ltr{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--plane);border:1.5px solid var(--line);font-weight:700;font-size:15px}
+button.ok .ltr{background:var(--ok);border-color:var(--ok);color:var(--bg)}button.bad .ltr{background:var(--no);border-color:var(--no);color:var(--bg)}
+.pscore{font-size:15px;color:var(--soft);margin:-4px 0 8px}.pscore b{color:var(--ink)}
+.mk{margin:0 0 2px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--soft)}
+.mrow .why{grid-column:1/-1;font-size:15px;color:var(--soft);margin:0}
+#final{display:grid;gap:10px;scroll-margin-top:90px}#final[hidden]{display:none}#final .big{font-size:26px;font-weight:700}#final .parts{font-size:17px;opacity:.85}#final #best{font-size:16px;font-weight:700}#final #best:empty{display:none}#final .tail{font-size:16px;font-weight:400;opacity:.85}
+#final button{justify-self:start;border-color:var(--bg);background:transparent;color:var(--bg)}
+html{scroll-padding-top:140px}
+.navl{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.navl a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Module 5: Introduction to Deep Learning</p>
+  <h1>Module 5 Quiz: Introduction to Deep Learning</h1>
+  <p class="meta">Module 5 assessment · 20 marks · instant answers with explanations · 3 revision videos</p>
+  <p class="hook">Test yourself on neurons, activation functions, how networks learn, CNNs, transfer learning and transformers. Answer each question to see right away whether you got it, with a short explanation. Your score updates as you go, and your best score is saved on this device.</p>
+  <div class="obj"><h2>In this quiz</h2><ul><li><a href="#part-a">Part A</a>: 10 multiple-choice questions</li><li><a href="#part-b">Part B</a>: 5 fill-in-the-blanks</li><li><a href="#part-c">Part C</a>: match 5 deep learning terms to their descriptions</li></ul></div>
+<div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><h2 id="part-a">Part A: Multiple choice</h2><p class="pscore" data-part="A">Part A score: <b>0</b> / 10</p><p>Ten questions on neurons, activations, how networks learn, CNNs, transfer learning and transformers. Tap one answer. You get one try per question.</p><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 1</span><div class="q">1. A weight in a neuron represents:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Dataset size</button><button type="button" data-l="B"><span class="ltr">B</span>How important an input is</button><button type="button" data-l="C"><span class="ltr">C</span>Number of layers</button><button type="button" data-l="D"><span class="ltr">D</span>Image colour</button></div><div class="ex" hidden>A weight tells the neuron how much an input matters. A bigger weight means that input has more influence on the output.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="0"><span class="lab">Question 2</span><div class="q">2. ReLU:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Turns negatives into 0, keeps positives</button><button type="button" data-l="B"><span class="ltr">B</span>Squeezes into 0–1</button><button type="button" data-l="C"><span class="ltr">C</span>Adds all inputs</button><button type="button" data-l="D"><span class="ltr">D</span>Deletes the bias</button></div><div class="ex" hidden>ReLU changes every negative value to zero and keeps positive values as they are. Squeezing into 0 to 1 is what sigmoid does.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="3"><span class="lab">Question 3</span><div class="q">3. A weighted sum of −0.8 through ReLU gives:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>−0.8</button><button type="button" data-l="B"><span class="ltr">B</span>0.8</button><button type="button" data-l="C"><span class="ltr">C</span>1</button><button type="button" data-l="D"><span class="ltr">D</span>0</button></div><div class="ex" hidden>Minus 0.8 is a negative number, and ReLU turns every negative value into zero.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="2"><span class="lab">Question 4</span><div class="q">4. A network is “deep” because it:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Uses big numbers</button><button type="button" data-l="B"><span class="ltr">B</span>Runs underground</button><button type="button" data-l="C"><span class="ltr">C</span>Has many hidden layers</button><button type="button" data-l="D"><span class="ltr">D</span>Trains for long</button></div><div class="ex" hidden>Deep means the network has many hidden layers stacked between the input layer and the output layer.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="0"><span class="lab">Question 5</span><div class="q">5. Gradient descent:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Adjusts weights step by step to reduce the loss</button><button type="button" data-l="B"><span class="ltr">B</span>Collects data</button><button type="button" data-l="C"><span class="ltr">C</span>Draws charts</button><button type="button" data-l="D"><span class="ltr">D</span>Labels images</button></div><div class="ex" hidden>Like walking down a foggy mountain, gradient descent nudges every weight a little in the direction that reduces the loss.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 6</span><div class="q">6. One full pass through the training data is:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>A batch</button><button type="button" data-l="B"><span class="ltr">B</span>An epoch</button><button type="button" data-l="C"><span class="ltr">C</span>A filter</button><button type="button" data-l="D"><span class="ltr">D</span>A layer</button></div><div class="ex" hidden>An epoch is one full pass through all the training data. A batch is only a small group of examples.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="3"><span class="lab">Question 7</span><div class="q">7. Best network type for images:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Linear regression</button><button type="button" data-l="B"><span class="ltr">B</span>k-means</button><button type="button" data-l="C"><span class="ltr">C</span>Decision tree</button><button type="button" data-l="D"><span class="ltr">D</span>CNN</button></div><div class="ex" hidden>A CNN slides small filters across the image to find edges, shapes and objects, wherever they appear.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="0"><span class="lab">Question 8</span><div class="q">8. Re-training only the last layers of a big pre-trained network is:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Transfer learning</button><button type="button" data-l="B"><span class="ltr">B</span>Overfitting</button><button type="button" data-l="C"><span class="ltr">C</span>Data leakage</button><button type="button" data-l="D"><span class="ltr">D</span>Clustering</button></div><div class="ex" hidden>Transfer learning borrows a network trained on millions of photos and re-trains just its last layers on your small dataset.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="1"><span class="lab">Question 9</span><div class="q">9. Which activation is used to pick one of many classes?</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>ReLU</button><button type="button" data-l="B"><span class="ltr">B</span>Softmax</button><button type="button" data-l="C"><span class="ltr">C</span>Linear</button><button type="button" data-l="D"><span class="ltr">D</span>None</button></div><div class="ex" hidden>Softmax turns several outputs into probabilities that add up to 1, so the model can pick one of many classes.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-part="A" data-a="3"><span class="lab">Question 10</span><div class="q">10. The design behind ChatGPT, built on “attention”, is the:</div><div class="opts col"><button type="button" data-l="A"><span class="ltr">A</span>Decision tree</button><button type="button" data-l="B"><span class="ltr">B</span>CNN</button><button type="button" data-l="C"><span class="ltr">C</span>KNN</button><button type="button" data-l="D"><span class="ltr">D</span>Transformer</button></div><div class="ex" hidden>The transformer uses attention to look at all the words at once and decide which ones matter for each other.</div><div class="fbk" role="status"></div></div><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Revise Part A with the video</p>
+<video controls preload="metadata" playsinline poster="videos/Quiz_5A_Multiple_Choice.jpg"><source src="videos/Quiz_5A_Multiple_Choice.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Quiz_5A_Multiple_Choice.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_5A_Multiple_Choice.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h2 id="part-b">Part B: Fill in the blanks</h2><p class="pscore" data-part="B">Part B score: <b>0</b> / 5</p><p>Type your answer and press Enter or Check. Capitals and spaces don't matter, so <code>Sigmoid</code> and <code>sigmoid</code> both work. Stuck? After a wrong try you can reveal the answer.</p><div class="act" data-q="fib" data-part="B" data-a='[&quot;loss&quot;]' data-show="Loss"><span class="lab">Blank 1</span><div class="q">1. The number that measures how wrong a prediction is: the ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 1" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>The loss measures how wrong the network&#x27;s guess was. Training tries to make the loss as small as possible.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;rate&quot;, &quot;learning rate&quot;]' data-show="Rate"><span class="lab">Blank 2</span><div class="q">2. The size of each step in gradient descent: the learning ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 2" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>The learning rate sets how big each weight update is. Too big, and you overshoot. Too small, and it takes forever.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;sigmoid&quot;]' data-show="Sigmoid"><span class="lab">Blank 3</span><div class="q">3. The ______ activation squeezes values into 0 to 1.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 3" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>Sigmoid turns any value into a number between 0 and 1. That&#x27;s why it is used for yes or no outputs.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;backpropagation&quot;, &quot;backprop&quot;, &quot;back propagation&quot;, &quot;back-propagation&quot;]' data-show="Backpropagation"><span class="lab">Blank 4</span><div class="q">4. Working backwards to find each weight&#x27;s share of the error: ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 4" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>Backpropagation works backwards through the network to find how much each weight caused the mistake. Then, gradient descent uses this to nudge the weights.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-part="B" data-a='[&quot;784&quot;]' data-show="784"><span class="lab">Blank 5</span><div class="q">5. A 28 × 28 image has ______ pixel values.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Answer for blank 5" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="chk">Check</button></div><div class="ex" hidden>28 times 28 equals 784. So, the input layer receives 784 pixel values.</div><div class="fbk" role="status"></div></div><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>Revise Part B with the video</p>
+<video controls preload="metadata" playsinline poster="videos/Quiz_5B_Fill_in_the_Blanks.jpg"><source src="videos/Quiz_5B_Fill_in_the_Blanks.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Quiz_5B_Fill_in_the_Blanks.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_5B_Fill_in_the_Blanks.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h2 id="part-c">Part C: Match the following</h2><p class="pscore" data-part="C">Part C score: <b>0</b> / 5</p><p>Match each term in Column A with its description in Column B. Each row scores one mark. Fix any red rows and check again.</p><div class="act" data-q="match" data-part="C"><span class="lab">Match the following</span><div class="q">Column A: term · Column B: what it is</div><div class="mkey"><p class="mk">Column B</p><div><b>a</b> &nbsp;Gives the final answer</div><div><b>b</b> &nbsp;Small grid that slides over an image</div><div><b>c</b> &nbsp;Receives the raw data</div><div><b>d</b> &nbsp;Finds patterns between input and output</div><div><b>e</b> &nbsp;Group of examples processed before each update</div></div><div class="mrow"><b>1. Input layer</b><select data-a="c" data-ex="The input layer takes in the raw data, such as the 784 pixel values of a 28 × 28 image." aria-label="Match for Input layer"><option value="">Choose…</option><option value="a">a: Gives the final answer</option><option value="b">b: Small grid that slides over an image</option><option value="c">c: Receives the raw data</option><option value="d">d: Finds patterns between input and output</option><option value="e">e: Group of examples processed before each update</option></select></div><div class="mrow"><b>2. Hidden layer</b><select data-a="d" data-ex="Hidden layers find patterns step by step: edges, then shapes, then objects." aria-label="Match for Hidden layer"><option value="">Choose…</option><option value="a">a: Gives the final answer</option><option value="b">b: Small grid that slides over an image</option><option value="c">c: Receives the raw data</option><option value="d">d: Finds patterns between input and output</option><option value="e">e: Group of examples processed before each update</option></select></div><div class="mrow"><b>3. Output layer</b><select data-a="a" data-ex="The output layer gives the final answer, such as 10 probabilities for the digits 0 to 9." aria-label="Match for Output layer"><option value="">Choose…</option><option value="a">a: Gives the final answer</option><option value="b">b: Small grid that slides over an image</option><option value="c">c: Receives the raw data</option><option value="d">d: Finds patterns between input and output</option><option value="e">e: Group of examples processed before each update</option></select></div><div class="mrow"><b>4. Filter</b><select data-a="b" data-ex="In a CNN, a small filter such as 3 × 3 pixels slides across the image like a magnifying glass." aria-label="Match for Filter"><option value="">Choose…</option><option value="a">a: Gives the final answer</option><option value="b">b: Small grid that slides over an image</option><option value="c">c: Receives the raw data</option><option value="d">d: Finds patterns between input and output</option><option value="e">e: Group of examples processed before each update</option></select></div><div class="mrow"><b>5. Batch</b><select data-a="e" data-ex="The network processes one batch, updates its weights, then moves to the next batch." aria-label="Match for Batch"><option value="">Choose…</option><option value="a">a: Gives the final answer</option><option value="b">b: Small grid that slides over an image</option><option value="c">c: Receives the raw data</option><option value="d">d: Finds patterns between input and output</option><option value="e">e: Group of examples processed before each update</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="fbk" role="status"></div></div><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 3</span>Revise Part C with the video</p>
+<video controls preload="metadata" playsinline poster="videos/Quiz_5C_Match_the_Following.jpg"><source src="videos/Quiz_5C_Match_the_Following.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Quiz_5C_Match_the_Following.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Quiz_5C_Match_the_Following.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><div id="final" hidden class="remember"><span class="big">Your final score: <b></b></span><span class="fmsg"></span><span class="parts"></span><span id="best"></span><span class="tail">You have revised neurons, activations, loss and gradient descent, CNNs, transfer learning and transformers. A neuron is inputs × weights + bias → activation; networks learn by reducing the loss; CNNs are the go-to for images.</span><button type="button" id="again">Try the quiz again</button></div>
+<nav class="navl"><a href="lesson-5.5.html">← 5.5 Shortcuts, Crack Detectors and Transformers</a></nav>
+</main>
+<button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span id="mlab">Music: off</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<script>
+(()=>{
+const acts=[...document.querySelectorAll('[data-q]')];
+const marks=el=>el.dataset.q==='match'?el.querySelectorAll('select').length:1;
+const total=acts.reduce((n,el)=>n+marks(el),0), done=new Map();
+const sc=document.getElementById('score'), bar=document.getElementById('pbar');
+function partTotals(){const t={};acts.forEach(el=>{const p=el.dataset.part;t[p]=t[p]||{got:0,max:0};t[p].max+=marks(el);if(done.has(el))t[p].got+=done.get(el);});return t;}
+function upd(){ const r=[...done.values()].reduce((a,b)=>a+b,0); const answered=[...done.keys()].reduce((n,el)=>n+marks(el),0);
+  sc.innerHTML='Score: <b>'+r+'</b> / '+total; bar.style.width=(answered/total*100)+'%';
+  const pt=partTotals(); document.querySelectorAll('.pscore').forEach(p=>{const t=pt[p.dataset.part];p.querySelector('b').textContent=t.got;});
+  const fin=document.getElementById('final'); if(done.size===acts.length&&fin.hidden){fin.hidden=false;fin.querySelector('.big b').textContent=r+' / '+total;
+    const pc=r/total; fin.querySelector('.fmsg').textContent=pc===1?'Perfect score! You have mastered Module 5.':pc>=.75?'Excellent work! You are ready for the next module.':pc>=.5?'Good effort! Watch the revision videos and try again.':'Keep going! Re-read the lessons, watch the videos, then try again.';
+    fin.querySelector('.parts').textContent=Object.entries(pt).map(([p,t])=>'Part '+p+': '+t.got+'/'+t.max).join(' · ');
+    saveBest(r);setTimeout(()=>fin.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}),400);} }
+const BK='mentric-m5-quiz-best';function saveBest(r){let prev=0;try{prev=+(localStorage.getItem(BK)||0);if(r>prev)localStorage.setItem(BK,r);}catch(e){}document.getElementById('best').textContent=r>prev?(prev?'New best score! Your previous best was '+prev+' / '+total+'.':'This is your best score so far.'):'Your best score so far: '+prev+' / '+total+'.';}
+function fb(el,ok,html){const f=el.querySelector('.fbk'); f.className='fbk show '+(ok?'r':'w'); f.innerHTML=html;}
+const norm=s=>s.toLowerCase().replace(/[\s_\-()'"`.,]/g,'');
+acts.forEach(el=>{
+  const t=el.dataset.q, ex=el.querySelector('.ex')?.innerHTML||'';
+  if(t==='mcq'){
+    const bs=[...el.querySelectorAll('.opts button')], ans=+el.dataset.a;
+    bs.forEach((b,i)=>b.addEventListener('click',()=>{
+      if(done.has(el)) return; const ok=i===ans; done.set(el,ok?1:0);
+      bs.forEach(x=>x.disabled=true); b.classList.add(ok?'ok':'bad'); bs[ans].classList.add('ok');
+      const right=bs[ans].dataset.l+': '+bs[ans].lastChild.textContent;
+      fb(el,ok,(ok?'<b>Correct! '+right+'</b>':'<b>Not quite. The correct answer is '+right+'.</b>')+ex); upd();
+    }));
+  } else if(t==='fib'){
+    const inp=el.querySelector('input'), btn=el.querySelector('button.chk'), acc=JSON.parse(el.dataset.a), show=el.dataset.show;
+    const go=()=>{ if(!inp.value.trim()||inp.disabled) return; const ok=acc.some(a=>norm(a)===norm(inp.value)); if(!done.has(el)) done.set(el,ok?1:0);
+      inp.className=ok?'ok':'bad'; if(ok){inp.disabled=true;btn.disabled=true;el.querySelector('.rev')?.remove();}
+      fb(el,ok,ok?'<b>Correct! The answer is '+show+'.</b>'+ex:'<b>Not yet. Try again, or reveal the answer.</b>');
+      if(!ok&&!el.querySelector('.rev')){const r=document.createElement('button');r.className='rev';r.type='button';r.textContent='Show answer';r.onclick=()=>{inp.value=acc[0];inp.className='ok';inp.disabled=true;btn.disabled=true;r.remove();fb(el,true,'<b>Answer: '+show+'</b>'+ex);};btn.after(r);} upd(); };
+    btn.addEventListener('click',go); inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+  } else if(t==='match'){
+    const ss=[...el.querySelectorAll('select')], btn=el.querySelector('button.chk');
+    btn.addEventListener('click',()=>{ if(ss.some(s=>!s.value)){fb(el,false,'<b>Pick an answer for every row first.</b>');return;}
+      let n=0; ss.forEach(s=>{const ok=s.value===s.dataset.a; s.className=ok?'ok':'bad'; if(ok){n++; if(!s.parentNode.querySelector('.why')){const w=document.createElement('p');w.className='why';w.textContent=s.dataset.ex;s.parentNode.append(w);} s.disabled=true;}});
+      if(!done.has(el)) done.set(el,n);
+      const ok=n===ss.length; if(ok)btn.disabled=true;
+      fb(el,ok,(ok?'<b>All '+n+' correct!</b>'+ex:'<b>'+n+' of '+ss.length+' correct.</b> Red rows are wrong. Change them and check again. Your score counts your first check.')); upd(); });
+  }
+});
+document.getElementById('reset')?.addEventListener('click',()=>location.reload());
+document.getElementById('again')?.addEventListener('click',()=>{location.hash='';location.reload();});
+document.querySelectorAll('.flip button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');const s=b.querySelector('small'),t=b.dataset;s.textContent=b.classList.contains('on')?t.back:t.hint;b.setAttribute('aria-pressed',b.classList.contains('on'));}));
+upd();
+/* light background music, made live in the browser (no audio file, no copyright) */
+const btn=document.getElementById('music'),lab=document.getElementById('mlab'),vids=[...document.querySelectorAll('video')];
+let ctx=null,master=null,timer=null,want=false,step=0,next=0;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];
+const hz=m=>440*2**((m-69)/12);
+function note(m,t,d,v,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.4,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05);}
+function schedule(){while(next<ctx.currentTime+1.2){const c=chords[Math.floor(step/8)%4],beat=.42;
+  if(step%8===0){c.forEach(m=>note(m-12,next,beat*8,.05,'sine'));note(c[0]-24,next,beat*8,.07,'triangle');}
+  const arp=[0,1,2,3,2,1,2,3][step%8]; if(step%2===0||Math.random()<.4)note(c[arp]+12,next,beat*2.2,.035,'sine'); next+=beat;step++;}}
+function start(){try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.6;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;master.connect(lp);lp.connect(ctx.destination);}
+  ctx.resume();next=ctx.currentTime+.1;if(!timer)timer=setInterval(schedule,300);schedule();}catch(e){lab.textContent='Music not available';}}
+function stop(){if(timer){clearInterval(timer);timer=null;}if(ctx)ctx.suspend();}
+const playing=()=>vids.some(v=>!v.paused&&!v.ended);
+function show(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?(playing()?'Music: paused for video':'Music: on'):'Music: off';}
+btn.addEventListener('click',()=>{want=!want;if(want&&!playing())start();else stop();show();});
+vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.pause()});stop();show()});
+  ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
+})();
+</script>
+</body>
+</html>
