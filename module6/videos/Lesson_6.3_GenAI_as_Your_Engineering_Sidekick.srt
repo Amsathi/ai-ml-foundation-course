@@ -1,0 +1,124 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:06,081
+In this lesson, let's see how GenAI can be your engineering sidekick.
+
+3
+00:00:07,181 --> 00:00:10,956
+Want to understand a concept? Try:
+
+4
+00:00:10,956 --> 00:00:13,720
+Explain Bernoulli's equation with a water-tank example,
+
+5
+00:00:13,720 --> 00:00:15,366
+for a first-year student.
+
+6
+00:00:15,746 --> 00:00:19,172
+Want to understand code? Try:
+
+7
+00:00:19,172 --> 00:00:23,088
+Explain this Python code line by line in simple English, and paste it.
+
+8
+00:00:23,468 --> 00:00:29,135
+Want to fix an error? Try: I get KeyError Temp in this pandas code.
+
+9
+00:00:29,135 --> 00:00:32,696
+What does it mean and how do I fix it?
+
+10
+00:00:33,446 --> 00:00:39,469
+Want to practise? Try: Give me 5 Ohm's law questions with answers,
+
+11
+00:00:39,469 --> 00:00:40,660
+getting harder each time.
+
+12
+00:00:41,760 --> 00:00:45,079
+Want to plan a report? Try:
+
+13
+00:00:45,079 --> 00:00:48,998
+Suggest a structure for a lab report on a tensile test of mild steel.
+
+14
+00:00:49,378 --> 00:00:52,361
+Want to brainstorm? Try:
+
+15
+00:00:52,361 --> 00:00:57,300
+Give me 5 low-cost IoT project ideas to track water use in a hostel.
+
+16
+00:00:57,680 --> 00:01:00,425
+Preparing for placements? Try:
+
+17
+00:01:00,425 --> 00:01:05,485
+Ask me 5 interview questions on machine learning basics, one at a time,
+
+18
+00:01:05,485 --> 00:01:07,488
+and give feedback on my answers.
+
+19
+00:01:08,588 --> 00:01:11,930
+Now, a real case: debugging with GenAI.
+
+20
+00:01:12,310 --> 00:01:16,896
+Priya, a second-year electrical student, is averaging sensor readings.
+
+21
+00:01:17,276 --> 00:01:22,757
+She gets a TypeError: unsupported operand types for plus: int and str.
+
+22
+00:01:23,137 --> 00:01:26,596
+She pastes the code and the error, and asks:
+
+23
+00:01:26,596 --> 00:01:28,900
+Explain this in simple words and show the fix.
+
+24
+00:01:30,000 --> 00:01:35,518
+The AI explains that one reading was stored as text, 32.5 in quotes.
+
+25
+00:01:35,898 --> 00:01:38,637
+It suggests converting each reading with float.
+
+26
+00:01:39,017 --> 00:01:42,972
+Then, Priya runs the fixed code herself to confirm it works.
+
+27
+00:01:43,352 --> 00:01:47,369
+That last step is what makes her an engineer, not a copy-paster!
+
+28
+00:01:48,469 --> 00:01:50,083
+Excellent, students!
+
+29
+00:01:50,463 --> 00:01:55,454
+Remember: use GenAI to learn, debug, draft and brainstorm.
+
+30
+00:01:55,834 --> 00:01:58,514
+But always run and check the result yourself.
+
+31
+00:01:58,894 --> 00:01:59,587
+Thank you!
+

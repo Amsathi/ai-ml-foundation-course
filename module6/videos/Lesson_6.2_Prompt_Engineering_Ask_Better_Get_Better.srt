@@ -1,0 +1,152 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:07,045
+In this lesson, let's learn prompt engineering. Ask better, get better!
+
+3
+00:00:08,145 --> 00:00:10,567
+A prompt is what you type into the AI.
+
+4
+00:00:10,947 --> 00:00:14,522
+Same tool. Weak prompt, meh answer.
+
+5
+00:00:14,902 --> 00:00:16,818
+Strong prompt, great answer!
+
+6
+00:00:17,918 --> 00:00:23,117
+Here's a simple formula for strong prompts: R-C-T-F-C.
+
+7
+00:00:23,497 --> 00:00:29,383
+Role. Who should the AI be? You are a structural engineering tutor.
+
+8
+00:00:29,763 --> 00:00:36,577
+Context. What's the situation? I'm a 2nd-year civil student revising for exams.
+
+9
+00:00:36,957 --> 00:00:41,331
+Task. What exactly do you want?
+
+10
+00:00:41,331 --> 00:00:43,993
+Explain simply supported versus cantilever beams.
+
+11
+00:00:44,373 --> 00:00:49,552
+Format. What shape should the answer take? A table,
+
+12
+00:00:49,552 --> 00:00:51,451
+then one real example of each.
+
+13
+00:00:51,831 --> 00:00:58,156
+Constraints. Any limits? Under 150 words, simple English.
+
+14
+00:00:59,256 --> 00:01:00,739
+Let's give a prompt a glow-up!
+
+15
+00:01:01,119 --> 00:01:03,907
+Weak prompt: Explain PLC.
+
+16
+00:01:04,287 --> 00:01:08,960
+Strong prompt: You are an industrial automation trainer.
+
+17
+00:01:08,960 --> 00:01:12,783
+I am a first-year mechanical student with no electronics background.
+
+18
+00:01:13,163 --> 00:01:17,160
+Explain what a PLC is and why factories use it,
+
+19
+00:01:17,160 --> 00:01:19,266
+using a bottle-filling line as the example.
+
+20
+00:01:19,646 --> 00:01:24,591
+Give 5 short bullet points and a one-line summary. Simple English.
+
+21
+00:01:24,971 --> 00:01:31,071
+See? Role, context, task, format and constraints, all in one prompt.
+
+22
+00:01:32,171 --> 00:01:35,210
+Next, zero-shot versus few-shot prompting.
+
+23
+00:01:35,590 --> 00:01:40,910
+Zero-shot means you just ask. Classify this complaint as Electrical,
+
+24
+00:01:40,910 --> 00:01:44,615
+Mechanical or Civil: water leaking from the hostel ceiling.
+
+25
+00:01:44,995 --> 00:01:50,690
+Few-shot means you show the pattern first, then ask. It's much more consistent.
+
+26
+00:01:51,070 --> 00:01:57,851
+Here, we give three examples: fan not working, Electrical. Crack in the wall,
+
+27
+00:01:57,851 --> 00:02:01,357
+Civil. Lift making a grinding noise, Mechanical.
+
+28
+00:02:01,737 --> 00:02:04,800
+Then we ask about the tube light flickering in the lab.
+
+29
+00:02:05,180 --> 00:02:08,774
+The AI follows your pattern and answers: Electrical!
+
+30
+00:02:09,874 --> 00:02:11,422
+Now, two pro moves.
+
+31
+00:02:11,802 --> 00:02:17,872
+First: solve step by step and show each step. Use it for maths and logic,
+
+32
+00:02:17,872 --> 00:02:19,196
+so you can check every step.
+
+33
+00:02:19,576 --> 00:02:24,813
+Second: iterate. First answer not right? Follow up!
+
+34
+00:02:25,193 --> 00:02:33,472
+Shorter. Use an Indian example. Explain step 3 again, simpler. Make it a table.
+
+35
+00:02:34,572 --> 00:02:36,186
+Excellent, students!
+
+36
+00:02:36,566 --> 00:02:41,078
+Remember: Role, Context, Task, Format and Constraints.
+
+37
+00:02:41,458 --> 00:02:46,537
+Use few-shot for consistency, step by step for logic, and keep iterating.
+
+38
+00:02:46,917 --> 00:02:47,610
+Thank you!
+

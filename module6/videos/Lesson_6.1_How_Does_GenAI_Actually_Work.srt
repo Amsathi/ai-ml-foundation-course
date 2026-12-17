@@ -1,0 +1,224 @@
+1
+00:00:00,300 --> 00:00:06,109
+Hello students! Welcome to Module 6: Generative AI and Prompt Engineering.
+
+2
+00:00:06,489 --> 00:00:11,243
+In this module, you will learn to use AI like a pro, not like a beginner!
+
+3
+00:00:12,343 --> 00:00:14,665
+Here's what you'll unlock in this module.
+
+4
+00:00:15,045 --> 00:00:20,046
+First, explain in simple words how ChatGPT-style tools actually write.
+
+5
+00:00:20,426 --> 00:00:25,304
+Second, write prompts that get sharp, useful answers the first time.
+
+6
+00:00:25,684 --> 00:00:30,989
+Third, use GenAI to learn faster, debug code and draft engineering work.
+
+7
+00:00:31,369 --> 00:00:34,480
+Fourth, catch AI when it's confidently wrong.
+
+8
+00:00:34,860 --> 00:00:39,753
+Finally, use AI honestly and safely, in college and at work.
+
+9
+00:00:40,853 --> 00:00:44,188
+The AI in earlier modules recognised or predicted.
+
+10
+00:00:44,568 --> 00:00:47,846
+Is this a crack? Will this motor fail?
+
+11
+00:00:48,596 --> 00:00:52,866
+Generative AI creates new stuff that didn't exist a second ago.
+
+12
+00:00:53,966 --> 00:00:55,225
+What can it create?
+
+13
+00:00:55,975 --> 00:01:02,651
+Text: essays, emails, summaries and answers, with tools like ChatGPT, Gemini,
+
+14
+00:01:02,651 --> 00:01:03,564
+Claude and Copilot.
+
+15
+00:01:03,944 --> 00:01:08,510
+Code: with coding assistants inside editors, and the same chat tools.
+
+16
+00:01:08,890 --> 00:01:13,312
+Images and video: with image generators built into many chat apps.
+
+17
+00:01:13,692 --> 00:01:17,273
+And voice and music: with text-to-speech and music tools.
+
+18
+00:01:17,653 --> 00:01:21,405
+In fact, the voice you're hearing right now is text-to-speech!
+
+19
+00:01:22,505 --> 00:01:26,655
+The engine behind it is the Large Language Model, or LLM.
+
+20
+00:01:27,035 --> 00:01:32,241
+An LLM is a giant transformer network. Remember Module 5?
+
+21
+00:01:32,991 --> 00:01:38,209
+It is trained on a huge amount of text: books, websites, articles and code.
+
+22
+00:01:38,589 --> 00:01:44,471
+How does it write? In one line: it predicts the most likely next bit of text,
+
+23
+00:01:44,851 --> 00:01:49,157
+adds it, then predicts the next bit again, and again, and again.
+
+24
+00:01:50,257 --> 00:01:53,837
+Try it in your head. The capital of India is…
+
+25
+00:01:54,217 --> 00:01:55,722
+You predicted New Delhi!
+
+26
+00:01:56,102 --> 00:01:59,869
+An LLM does the same. It adds New Delhi,
+
+27
+00:02:00,249 --> 00:02:02,394
+and then predicts the next bit again.
+
+28
+00:02:02,774 --> 00:02:07,317
+Having learned from billions of sentences, it can continue almost anything:
+
+29
+00:02:07,317 --> 00:02:11,360
+a letter, Python code, or an explanation of Ohm's law.
+
+30
+00:02:12,460 --> 00:02:15,504
+LLMs read tokens, small chunks of text.
+
+31
+00:02:15,884 --> 00:02:20,822
+For example, the word Engineering might be split into engineer, plus ing.
+
+32
+00:02:21,202 --> 00:02:25,164
+Roughly, 100 tokens is about 75 English words.
+
+33
+00:02:25,544 --> 00:02:28,360
+The limit on how much text a model can handle
+
+34
+00:02:28,360 --> 00:02:30,523
+at once is called its context window.
+
+35
+00:02:31,623 --> 00:02:37,117
+How is an LLM trained? Here's a simplified view, in three steps.
+
+36
+00:02:37,497 --> 00:02:38,869
+First, pre-training.
+
+37
+00:02:38,869 --> 00:02:43,555
+It reads a mountain of text and learns to predict the next token.
+
+38
+00:02:43,935 --> 00:02:46,922
+It picks up grammar, facts and patterns,
+
+39
+00:02:46,922 --> 00:02:49,306
+plus the mistakes and biases in that text.
+
+40
+00:02:49,686 --> 00:02:51,290
+Second, fine-tuning.
+
+41
+00:02:51,290 --> 00:02:55,872
+It trains further on examples of good questions and answers,
+
+42
+00:02:55,872 --> 00:02:58,500
+so it behaves like a helpful assistant.
+
+43
+00:02:58,880 --> 00:03:02,747
+Third, human feedback. People rate answers,
+
+44
+00:03:02,747 --> 00:03:05,479
+and the model learns to prefer the better ones.
+
+45
+00:03:06,579 --> 00:03:08,939
+So, what is GenAI good at?
+
+46
+00:03:09,689 --> 00:03:15,380
+It's good at explaining concepts simply, drafting emails, reports and summaries,
+
+47
+00:03:15,380 --> 00:03:17,777
+writing and explaining code, and brainstorming.
+
+48
+00:03:18,157 --> 00:03:19,414
+And where is it weak?
+
+49
+00:03:20,164 --> 00:03:25,688
+It can't guarantee that facts are correct. It's weak at long exact calculations,
+
+50
+00:03:25,688 --> 00:03:29,059
+and at very recent events, unless it can search.
+
+51
+00:03:29,439 --> 00:03:33,159
+And it can't take responsibility. That's still you!
+
+52
+00:03:34,259 --> 00:03:35,873
+Excellent, students!
+
+53
+00:03:36,253 --> 00:03:41,670
+Remember: an LLM writes by predicting the next token, again and again.
+
+54
+00:03:42,050 --> 00:03:44,351
+It's brilliant at explaining and drafting,
+
+55
+00:03:44,351 --> 00:03:46,681
+but you stay responsible for the facts.
+
+56
+00:03:47,061 --> 00:03:47,754
+Thank you!
+

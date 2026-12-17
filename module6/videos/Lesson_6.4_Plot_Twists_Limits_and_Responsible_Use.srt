@@ -1,0 +1,204 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:06,684
+Now for the plot twists. Let's learn the limits of GenAI,
+
+3
+00:00:06,684 --> 00:00:08,464
+and how to use it responsibly.
+
+4
+00:00:09,564 --> 00:00:15,042
+GenAI can hallucinate. That means it can be confident, and wrong.
+
+5
+00:00:15,422 --> 00:00:20,891
+Because an LLM predicts likely-sounding text rather than looking facts up, it can:
+
+6
+00:00:21,271 --> 00:00:24,216
+invent an I S code clause or a standard number;
+
+7
+00:00:24,596 --> 00:00:27,186
+cite research papers that don't exist;
+
+8
+00:00:27,566 --> 00:00:29,573
+slip up in long calculations;
+
+9
+00:00:29,953 --> 00:00:32,059
+and state old values as current.
+
+10
+00:00:32,439 --> 00:00:35,995
+Remember the 2023 case where lawyers were fined
+
+11
+00:00:35,995 --> 00:00:38,483
+for submitting AI-invented court cases?
+
+12
+00:00:38,483 --> 00:00:40,791
+Don't be that person!
+
+13
+00:00:41,891 --> 00:00:43,951
+So, follow the fact-check rule.
+
+14
+00:00:44,331 --> 00:00:48,889
+For numbers, standards, safety limits, formulas and references,
+
+15
+00:00:48,889 --> 00:00:52,951
+verify with the original source: the standard, your textbook,
+
+16
+00:00:52,951 --> 00:00:55,038
+a datasheet or your faculty.
+
+17
+00:00:55,418 --> 00:00:58,727
+For calculations, redo them, or run the code.
+
+18
+00:00:59,827 --> 00:01:04,791
+Next, bias. GenAI learned from human writing,
+
+19
+00:01:04,791 --> 00:01:09,620
+so it can repeat human stereotypes, like assuming every engineer is a man.
+
+20
+00:01:10,000 --> 00:01:11,786
+Notice it, and correct it.
+
+21
+00:01:12,166 --> 00:01:18,093
+And privacy. Never paste passwords, Aadhaar, bank or personal details.
+
+22
+00:01:18,473 --> 00:01:23,708
+Never paste confidential drawings, data or code from an internship or company.
+
+23
+00:01:24,088 --> 00:01:27,125
+And never paste other people's private information.
+
+24
+00:01:28,225 --> 00:01:35,106
+Now, academic integrity. What's usually OK? Always check your college rules.
+
+25
+00:01:35,486 --> 00:01:41,435
+Asking AI to explain something you don't get. Using AI to find a bug,
+
+26
+00:01:41,435 --> 00:01:47,300
+then fixing and understanding it. Getting feedback on your own draft.
+
+27
+00:01:47,300 --> 00:01:49,258
+And disclosing how you used AI.
+
+28
+00:01:49,638 --> 00:01:50,798
+What's not OK?
+
+29
+00:01:51,548 --> 00:01:57,662
+Submitting AI-written work as your own. Using AI in exams or graded quizzes.
+
+30
+00:01:57,662 --> 00:02:04,391
+Inventing references or data. And hiding AI use when you're asked to state it.
+
+31
+00:02:04,771 --> 00:02:09,522
+In your capstone, in Module 10, you'll add a short AI-use disclosure:
+
+32
+00:02:09,522 --> 00:02:12,158
+which tool, and what you used it for.
+
+33
+00:02:13,258 --> 00:02:17,793
+Time for the Prompt Lab Challenges! Do these on your own,
+
+34
+00:02:17,793 --> 00:02:19,943
+and again in the 1-hour guided prompt lab.
+
+35
+00:02:20,323 --> 00:02:25,840
+1. Glow-up. Rewrite: explain transformers, give project ideas,
+
+36
+00:02:25,840 --> 00:02:31,695
+and help with Python, using R-C-T-F-C. Compare the answers.
+
+37
+00:02:32,075 --> 00:02:38,139
+2. Few-shot. Write a prompt that sorts five sensor alarms into Low,
+
+38
+00:02:38,139 --> 00:02:39,354
+Medium or High priority.
+
+39
+00:02:39,734 --> 00:02:41,585
+3. Hallucination hunt.
+
+40
+00:02:41,585 --> 00:02:46,860
+Ask for 3 research papers on AI crack detection in bridges,
+
+41
+00:02:46,860 --> 00:02:53,607
+with authors and DOIs. Search each one on Google Scholar. How many are real?
+
+42
+00:02:54,357 --> 00:02:57,088
+4. Check the maths.
+
+43
+00:02:57,088 --> 00:03:02,888
+Ask it to calculate the 250-unit electricity bill from Module 2.
+
+44
+00:03:02,888 --> 00:03:05,632
+Does it get ₹1,150?
+
+45
+00:03:06,382 --> 00:03:09,026
+5. Code review.
+
+46
+00:03:09,026 --> 00:03:14,276
+Paste your Module 2 machine-health checker and ask for one improvement. Run it.
+
+47
+00:03:14,276 --> 00:03:16,373
+Does it still work?
+
+48
+00:03:17,473 --> 00:03:19,086
+Excellent, students!
+
+49
+00:03:19,466 --> 00:03:23,785
+Remember: verify important facts, never paste private data,
+
+50
+00:03:23,785 --> 00:03:26,026
+and disclose your AI use.
+
+51
+00:03:26,406 --> 00:03:29,904
+You stay responsible for the work. Thank you!
+
