@@ -1,0 +1,228 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:04,315
+Welcome to the Module 6 quiz explanation.
+
+3
+00:00:04,695 --> 00:00:10,313
+In this session, we will revise how GenAI works, prompt engineering,
+
+4
+00:00:10,313 --> 00:00:11,722
+hallucinations and responsible use.
+
+5
+00:00:12,102 --> 00:00:12,941
+Let's begin!
+
+6
+00:00:14,041 --> 00:00:18,615
+Question 1: What makes GenAI different from earlier AI?
+
+7
+00:00:19,365 --> 00:00:22,885
+Correct answer: B – It creates new content.
+
+8
+00:00:23,435 --> 00:00:27,259
+Earlier AI recognised or predicted, like spotting a crack.
+
+9
+00:00:27,259 --> 00:00:31,103
+Generative AI creates new text, code,
+
+10
+00:00:31,103 --> 00:00:34,420
+images and voice that didn't exist a second ago.
+
+11
+00:00:35,520 --> 00:00:39,375
+Question 2: An LLM writes mainly by doing what?
+
+12
+00:00:40,125 --> 00:00:44,410
+Correct answer: C – Predicting the next token again and again.
+
+13
+00:00:44,960 --> 00:00:49,556
+An LLM predicts the most likely next bit of text, adds it,
+
+14
+00:00:49,556 --> 00:00:51,420
+and then predicts again and again.
+
+15
+00:00:52,520 --> 00:00:56,982
+Question 3: What are the small text chunks an LLM reads called?
+
+16
+00:00:57,732 --> 00:00:59,985
+Correct answer: A – Tokens.
+
+17
+00:01:00,535 --> 00:01:04,012
+Tokens are small chunks of text.
+
+18
+00:01:04,012 --> 00:01:08,075
+Engineering might be split into engineer plus ing. Roughly,
+
+19
+00:01:08,075 --> 00:01:10,998
+100 tokens is about 75 words.
+
+20
+00:01:12,098 --> 00:01:19,248
+Question 4: A tool confidently cites a standard clause that doesn't exist. What is this?
+
+21
+00:01:19,998 --> 00:01:22,915
+Correct answer: D – A hallucination.
+
+22
+00:01:23,465 --> 00:01:27,889
+A hallucination is a confident but false answer.
+
+23
+00:01:27,889 --> 00:01:30,417
+Always verify standards with the original source.
+
+24
+00:01:31,517 --> 00:01:34,120
+Question 5: Which prompt is best?
+
+25
+00:01:34,870 --> 00:01:41,126
+Correct answer: B – A prompt with role, audience, task, word limit,
+
+26
+00:01:41,126 --> 00:01:42,043
+examples and format.
+
+27
+00:01:42,593 --> 00:01:47,609
+The more clearly you give the role, context, task, format and constraints,
+
+28
+00:01:47,609 --> 00:01:48,746
+the sharper the answer.
+
+29
+00:01:49,846 --> 00:01:54,931
+Question 6: Showing a few examples before your real question is called what?
+
+30
+00:01:55,681 --> 00:01:58,152
+Correct answer: C – Few-shot.
+
+31
+00:01:58,702 --> 00:02:03,186
+Few-shot prompting shows the pattern first, then asks.
+
+32
+00:02:03,186 --> 00:02:05,514
+It gives much more consistent answers.
+
+33
+00:02:06,614 --> 00:02:11,081
+Question 7: You have a confidential client drawing from your internship.
+
+34
+00:02:11,081 --> 00:02:13,058
+What should you do?
+
+35
+00:02:13,808 --> 00:02:18,416
+Correct answer: B – Not paste it, and follow company rules.
+
+36
+00:02:18,966 --> 00:02:21,123
+Never paste confidential drawings,
+
+37
+00:02:21,123 --> 00:02:25,791
+data or code from an internship or company into a public chatbot.
+
+38
+00:02:26,891 --> 00:02:33,108
+Question 8: GenAI answers a long calculation. What's the best action?
+
+39
+00:02:33,858 --> 00:02:37,534
+Correct answer: A – Recheck it or run it in code.
+
+40
+00:02:38,084 --> 00:02:44,088
+LLMs can slip up in long calculations. Redo them, or run the code to check.
+
+41
+00:02:45,188 --> 00:02:49,145
+Question 9: Which is generally acceptable in a college project?
+
+42
+00:02:49,895 --> 00:02:55,064
+Correct answer: D – Using AI to understand a concept and disclosing it.
+
+43
+00:02:55,614 --> 00:02:58,395
+Using AI to learn is usually fine,
+
+44
+00:02:58,395 --> 00:03:01,484
+as long as you disclose it and follow your college rules.
+
+45
+00:03:02,584 --> 00:03:08,306
+Question 10: In R-C-T-F-C, what does F stand for?
+
+46
+00:03:09,056 --> 00:03:11,415
+Correct answer: A – Format.
+
+47
+00:03:11,965 --> 00:03:19,825
+R-C-T-F-C stands for Role, Context, Task, Format and Constraints.
+
+48
+00:03:19,825 --> 00:03:23,265
+Format is the shape of the answer, like a table or bullet points.
+
+49
+00:03:24,365 --> 00:03:25,979
+Excellent, students!
+
+50
+00:03:26,359 --> 00:03:30,127
+You have now revised the important concepts from Module 6.
+
+51
+00:03:30,507 --> 00:03:32,176
+Remember the key ideas:
+
+52
+00:03:32,556 --> 00:03:35,240
+LLMs write by predicting the next token.
+
+53
+00:03:35,620 --> 00:03:41,376
+Strong prompts use R-C-T-F-C, and few-shot for consistency.
+
+54
+00:03:41,756 --> 00:03:45,519
+Verify important facts, because AI can hallucinate.
+
+55
+00:03:45,899 --> 00:03:49,516
+And protect private data, and disclose your AI use.
+
+56
+00:03:49,896 --> 00:03:50,923
+Keep practising!
+
+57
+00:03:51,303 --> 00:03:52,842
+Thank you, students!
+

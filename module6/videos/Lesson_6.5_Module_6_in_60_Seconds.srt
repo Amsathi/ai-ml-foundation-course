@@ -1,0 +1,40 @@
+1
+00:00:00,300 --> 00:00:04,644
+Hello students! Here is Module 6 in 60 seconds.
+
+2
+00:00:05,744 --> 00:00:12,837
+GenAI creates new content. LLMs write by predicting the next token, again and again.
+
+3
+00:00:13,217 --> 00:00:19,040
+Prompts matter: Role, Context, Task, Format and Constraints.
+
+4
+00:00:19,040 --> 00:00:23,418
+Use few-shot for consistency, step by step for logic, and iterate.
+
+5
+00:00:23,798 --> 00:00:27,717
+Use GenAI to learn, debug, draft and brainstorm.
+
+6
+00:00:28,097 --> 00:00:32,916
+It can hallucinate and be biased. Verify important facts,
+
+7
+00:00:32,916 --> 00:00:34,515
+and never paste private data.
+
+8
+00:00:34,895 --> 00:00:39,360
+Disclose AI use. You stay responsible for the work.
+
+9
+00:00:40,460 --> 00:00:46,996
+Up next, Module 7: computer vision and Edge AI, putting AI eyes on real devices!
+
+10
+00:00:47,376 --> 00:00:48,915
+Thank you, students!
+

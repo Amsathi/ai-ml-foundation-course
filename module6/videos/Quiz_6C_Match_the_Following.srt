@@ -1,0 +1,100 @@
+1
+00:00:00,300 --> 00:00:01,341
+Hello students!
+
+2
+00:00:01,721 --> 00:00:04,355
+Welcome to Part C of the Module 6 quiz.
+
+3
+00:00:04,735 --> 00:00:05,674
+In this section,
+
+4
+00:00:05,674 --> 00:00:12,078
+we will match the five parts of the R-C-T-F-C formula with example prompt lines.
+
+5
+00:00:12,458 --> 00:00:13,997
+Let's understand each pair.
+
+6
+00:00:15,097 --> 00:00:19,701
+1. Role – c. You are an electrical machines tutor.
+
+7
+00:00:20,081 --> 00:00:22,380
+The role tells the AI who it should be.
+
+8
+00:00:22,760 --> 00:00:28,164
+2. Context – d. I'm a first-year student with no machines background.
+
+9
+00:00:28,544 --> 00:00:32,354
+The context describes your situation, so the answer fits you.
+
+10
+00:00:32,734 --> 00:00:37,150
+3. Task – b. Explain how a transformer steps down voltage.
+
+11
+00:00:37,530 --> 00:00:41,955
+The task says exactly what you want. Here,
+
+12
+00:00:41,955 --> 00:00:45,052
+transformer means the electrical machine, not the AI model!
+
+13
+00:00:45,432 --> 00:00:48,965
+4. Format – e. Answer as a 3-column table.
+
+14
+00:00:49,345 --> 00:00:51,411
+The format is the shape of the answer.
+
+15
+00:00:51,791 --> 00:00:57,426
+5. Constraints – a. Under 150 words, simple English.
+
+16
+00:00:57,806 --> 00:01:00,822
+Constraints are the limits, like length and language.
+
+17
+00:01:01,922 --> 00:01:03,535
+Excellent, students!
+
+18
+00:01:03,915 --> 00:01:05,361
+Let's quickly revise:
+
+19
+00:01:05,741 --> 00:01:07,841
+Role: who the AI should be.
+
+20
+00:01:08,221 --> 00:01:10,116
+Context: your situation.
+
+21
+00:01:10,496 --> 00:01:12,584
+Task: what exactly you want.
+
+22
+00:01:12,964 --> 00:01:15,131
+Format: the shape of the answer.
+
+23
+00:01:15,511 --> 00:01:17,537
+And constraints: any limits.
+
+24
+00:01:17,917 --> 00:01:20,105
+Keep practising and continue learning!
+
+25
+00:01:20,485 --> 00:01:22,024
+Thank you, students!
+
