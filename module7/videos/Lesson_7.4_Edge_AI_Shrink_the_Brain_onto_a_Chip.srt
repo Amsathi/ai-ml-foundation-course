@@ -1,0 +1,220 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:06,450
+Imagine a camera installed on a factory production line.
+
+3
+00:00:06,450 --> 00:00:11,384
+It detects a defective product and rejects it immediately, within milliseconds.
+
+4
+00:00:11,764 --> 00:00:14,511
+Should the camera send every image to a
+
+5
+00:00:14,511 --> 00:00:16,878
+distant cloud server and wait for a response?
+
+6
+00:00:17,628 --> 00:00:19,343
+That could take too much time.
+
+7
+00:00:19,723 --> 00:00:23,473
+This is where Edge AI becomes important.
+
+8
+00:00:23,473 --> 00:00:26,994
+Edge AI allows artificial intelligence to run directly on a
+
+9
+00:00:26,994 --> 00:00:30,214
+device or near the machine where the data is generated.
+
+10
+00:00:31,314 --> 00:00:35,174
+Let us understand the difference between Cloud AI and Edge AI.
+
+11
+00:00:35,554 --> 00:00:38,649
+Cloud AI runs on powerful remote data centres.
+
+12
+00:00:38,649 --> 00:00:43,380
+Data must travel through the internet to the cloud and back to the device.
+
+13
+00:00:43,760 --> 00:00:47,262
+It is useful for large models and heavy data analysis.
+
+14
+00:00:47,642 --> 00:00:52,295
+Edge AI, on the other hand, runs directly on a local device.
+
+15
+00:00:52,675 --> 00:00:56,451
+It can make decisions quickly, often within milliseconds,
+
+16
+00:00:56,451 --> 00:00:59,295
+and may continue working without an internet connection.
+
+17
+00:00:59,675 --> 00:01:03,993
+It can also help protect privacy because data can remain on the device.
+
+18
+00:01:04,373 --> 00:01:05,598
+For example,
+
+19
+00:01:05,598 --> 00:01:10,142
+a factory camera can identify and reject a defective product
+
+20
+00:01:10,142 --> 00:01:12,461
+immediately without waiting for a cloud response.
+
+21
+00:01:13,561 --> 00:01:17,168
+But how can we run AI models on small devices
+
+22
+00:01:17,168 --> 00:01:19,493
+with limited memory and computing power?
+
+23
+00:01:20,243 --> 00:01:22,185
+There are three important approaches.
+
+24
+00:01:22,565 --> 00:01:27,769
+First, Quantisation: It reduces the precision used to store model numbers.
+
+25
+00:01:28,149 --> 00:01:33,890
+For example, an AI model can use 8-bit numbers instead of 32-bit numbers.
+
+26
+00:01:34,270 --> 00:01:38,910
+This can make the model approximately four times smaller for those weights,
+
+27
+00:01:38,910 --> 00:01:41,570
+with a possible small reduction in accuracy.
+
+28
+00:01:41,950 --> 00:01:45,043
+Second, Smaller Architectures:
+
+29
+00:01:45,043 --> 00:01:46,955
+Engineers design lightweight neural networks
+
+30
+00:01:46,955 --> 00:01:50,593
+specifically for mobile devices and microcontrollers.
+
+31
+00:01:50,973 --> 00:01:55,062
+Third, Specialised Models: Instead of solving many problems,
+
+32
+00:01:55,062 --> 00:01:58,959
+a small model can focus on one specific task,
+
+33
+00:01:58,959 --> 00:02:01,380
+such as detecting an abnormal pump sound.
+
+34
+00:02:02,480 --> 00:02:04,848
+32-bit weights take the full space.
+
+35
+00:02:05,228 --> 00:02:08,184
+8-bit weights need only about a quarter of it.
+
+36
+00:02:08,564 --> 00:02:12,699
+That is why quantisation makes those weights about four times smaller.
+
+37
+00:02:13,799 --> 00:02:17,537
+Now, let us explore some popular Edge AI devices.
+
+38
+00:02:17,917 --> 00:02:24,820
+ESP32 and STM32 are low-power microcontrollers used for simple AI tasks,
+
+39
+00:02:24,820 --> 00:02:27,510
+such as vibration alerts and keyword detection.
+
+40
+00:02:27,890 --> 00:02:33,304
+Raspberry Pi is a small computer used for camera projects and IoT applications.
+
+41
+00:02:33,684 --> 00:02:38,928
+NVIDIA Jetson is a compact computing platform with GPU capabilities,
+
+42
+00:02:38,928 --> 00:02:41,889
+suitable for real-time vision and robotics applications.
+
+43
+00:02:42,269 --> 00:02:44,183
+Here is an interesting connection:
+
+44
+00:02:44,183 --> 00:02:48,197
+the SMC AIT-400 used in your earlier laboratory
+
+45
+00:02:48,197 --> 00:02:51,659
+sessions runs AI on an NVIDIA Jetson processor.
+
+46
+00:02:51,659 --> 00:02:55,384
+This is an example of Edge AI in action.
+
+47
+00:02:56,484 --> 00:03:01,990
+TinyML takes Edge AI even further by running machine learning on very small,
+
+48
+00:03:01,990 --> 00:03:02,792
+low-power devices.
+
+49
+00:03:03,172 --> 00:03:04,287
+For example,
+
+50
+00:03:04,287 --> 00:03:08,013
+a battery-powered pump sensor can continuously monitor sound and
+
+51
+00:03:08,013 --> 00:03:10,901
+send an alert when it detects an abnormal condition.
+
+52
+00:03:11,281 --> 00:03:17,294
+In your IICT online lab, you will test a trained model on a remote edge board,
+
+53
+00:03:17,294 --> 00:03:21,665
+measure its response time, and compare its performance with cloud-based AI.
+
+54
+00:03:22,765 --> 00:03:28,223
+Remember, students, Edge AI brings intelligence closer to the machine,
+
+55
+00:03:28,223 --> 00:03:30,554
+enabling faster and more local decision-making!
+

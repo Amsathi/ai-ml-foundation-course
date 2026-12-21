@@ -1,0 +1,116 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:05,883
+Welcome to Module 7 Quiz Part B: Fill in the Blanks.
+
+3
+00:00:06,263 --> 00:00:10,804
+Let us review five important terms related to Computer Vision and Edge AI.
+
+4
+00:00:11,904 --> 00:00:15,734
+Question 1: IoU stands for Intersection over ______.
+
+5
+00:00:16,634 --> 00:00:18,397
+The correct answer is Union.
+
+6
+00:00:18,947 --> 00:00:21,616
+IoU stands for Intersection over Union.
+
+7
+00:00:21,616 --> 00:00:25,220
+It measures how well a predicted bounding box
+
+8
+00:00:25,220 --> 00:00:27,703
+overlaps with the actual bounding box.
+
+9
+00:00:28,803 --> 00:00:33,922
+Question 2: Edge AI on the smallest, lowest-power chips is called ______.
+
+10
+00:00:34,822 --> 00:00:37,165
+The correct answer is TinyML.
+
+11
+00:00:37,715 --> 00:00:42,251
+TinyML enables machine learning models to run on small,
+
+12
+00:00:42,251 --> 00:00:44,616
+low-power devices such as microcontrollers.
+
+13
+00:00:45,716 --> 00:00:46,598
+Question 3:
+
+14
+00:00:46,598 --> 00:00:51,040
+Converting a colour image to shades of grey is called converting to ______.
+
+15
+00:00:51,940 --> 00:00:53,938
+The correct answer is Grayscale.
+
+16
+00:00:54,488 --> 00:00:59,147
+Grayscale images contain different shades of grey instead of colour information.
+
+17
+00:01:00,247 --> 00:01:05,298
+Question 4: The detector family whose name means You Only Look Once is ______.
+
+18
+00:01:06,198 --> 00:01:07,945
+The correct answer is YOLO.
+
+19
+00:01:08,495 --> 00:01:11,671
+YOLO is a popular object detection model
+
+20
+00:01:11,671 --> 00:01:13,950
+family designed for fast object detection.
+
+21
+00:01:15,050 --> 00:01:17,000
+Question 5:
+
+22
+00:01:17,000 --> 00:01:21,568
+Quantising from 32-bit to 8-bit makes a model about ______ times smaller.
+
+23
+00:01:22,468 --> 00:01:25,366
+The correct answer is Four, or 4 times.
+
+24
+00:01:25,916 --> 00:01:31,089
+Using 8-bit numbers instead of 32-bit numbers can reduce the storage
+
+25
+00:01:31,089 --> 00:01:33,791
+required for model weights to approximately one-quarter.
+
+26
+00:01:34,891 --> 00:01:36,701
+Excellent work, students!
+
+27
+00:01:37,081 --> 00:01:40,076
+You have now completed Module 7 Quiz Part B.
+
+28
+00:01:40,076 --> 00:01:42,733
+Keep practising these important concepts and strengthen
+
+29
+00:01:42,733 --> 00:01:45,813
+your understanding of Computer Vision and Edge AI.
+

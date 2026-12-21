@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1 Three Ways AI Sees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#f1f1ee);--soft:light-dark(#5b5b57,#b3b3ad);--plane:light-dark(#ededea,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--ok:light-dark(#0f7a3d,#5fd08f);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b);--code:#0d1117}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 90px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h1{font-weight:700;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+p{max-width:68ch}
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:50ch;text-wrap:balance}
+.obj{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0 8px}
+.obj h2{margin:0 0 8px;font-size:20px}.obj ul{margin:0;padding-left:1.2em}.obj li{margin:4px 0}
+.vid{margin:24px 0 8px}
+.vid video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid figcaption{font-size:15px;color:var(--soft);margin:8px 0 0}
+.vid .vt{font-weight:700;font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.vid .vt span{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px;font-size:14px}
+.callout{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.remember{margin:22px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:19px;font-weight:500}
+.remember b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--ink);color:var(--bg);font-weight:700}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+tbody tr:nth-child(even){background:var(--plane)}
+td.miss{color:var(--no);font-weight:700}
+.tscroll{overflow-x:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
+p code,li code,td code,.q code,.fbk code,label code,span code{background:var(--plane);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+pre.py{background:var(--code);color:#e6edf3;border-radius:12px;padding:14px 18px;overflow-x:auto;font-size:15px;line-height:1.6;margin:12px 0}
+pre.py .kw{color:#ff7b72}pre.py .st{color:#a5d6ff}pre.py .nu{color:#79c0ff}pre.py .fn{color:#d2a8ff}pre.py .cm{color:#8b949e}
+pre.out{background:light-dark(#eef7f1,#10241a);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;overflow-x:auto;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile .e{font-size:30px;line-height:1}.tile b{display:block;font-size:17px;margin-top:6px}.tile span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+/* activities */
+.act{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.act>.lab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 10px;margin-bottom:8px}
+.q{font-weight:700;font-size:18px;line-height:1.35;margin:6px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--yel);color:#151515;border-color:#151515}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:1}
+button.bad{background:var(--nobg);border-color:var(--no);color:var(--ink);opacity:1}
+.opts.code button{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:15px}
+.fbk{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px}
+.fbk.show{display:block;animation:pop .25s ease-out}
+.fbk.r{background:var(--okbg);border-left:5px solid var(--ok)}.fbk.w{background:var(--nobg);border-left:5px solid var(--no)}
+.fbk b:first-child{display:block}.fbk.r b:first-child{color:var(--ok)}.fbk.w b:first-child{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+input[type=text]{min-width:180px;flex:1;max-width:320px}
+input.ok,select.ok{border-color:var(--ok);background:var(--okbg)}input.bad,select.bad{border-color:var(--no);background:var(--nobg)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mrow b{font-size:17px}
+.mkey{display:grid;gap:6px;margin:10px 0;background:var(--plane);border-radius:12px;padding:12px 14px;font-size:15px}
+.board{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;position:sticky;top:8px;z-index:3;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.board .sc{font-size:26px;font-weight:700}.board .sc b{color:var(--yel)}
+.board button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:36px;padding:4px 14px;font-size:14px}
+.pbar{flex:1 1 160px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.flip button{min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--plane);border:1.5px solid var(--line);border-radius:14px;font-weight:400}
+.flip button b{font-size:18px}.flip button small{font-size:13px;color:var(--soft)}
+.flip button.on{background:var(--ink);color:var(--bg)}.flip button.on small{color:var(--yel)}
+.slider{display:grid;gap:8px;margin:12px 0}
+input[type=range]{width:100%;accent-color:#151515}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{background:var(--plane);border-radius:12px;padding:10px 12px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:14px;color:var(--soft)}
+svg.fig{width:100%;height:auto;display:block;background:var(--plane);border-radius:14px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.music:hover:not(:disabled){background:var(--yel);color:#151515}
+.music svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music.on .bars{display:flex}.music .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.navl{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.navl a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Module 7: Computer Vision and Edge AI</p>
+  <h1>7.1 Three Ways AI Sees</h1>
+  <p class="meta">Read: 1 hour · Activities: 15 min</p>
+  <p class="hook">How does a computer recognise a face, spot a defective product or read a number plate? Computer Vision lets computers understand and analyse images and videos.</p>
+  <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Tell image classification, object detection and segmentation apart</li><li>Name everyday and industrial uses of computer vision</li><li>Use OpenCV to read, convert and find edges in an image</li></ul></div>
+<figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Three Ways AI Sees</p>
+<video controls preload="metadata" playsinline poster="videos/Lesson_7.1_Three_Ways_AI_Sees.jpg"><source src="videos/Lesson_7.1_Three_Ways_AI_Sees.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_7.1_Three_Ways_AI_Sees.mp4">Download it</a>.</video>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_7.1_Three_Ways_AI_Sees.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
+<h2>Three ways AI sees</h2>
+<div class="tscroll"><table><thead><tr><th>Task</th><th>Question it answers</th><th>Output</th><th>Engineering example</th></tr></thead><tbody>
+<tr><td><b>Image classification</b></td><td>“What is this image?”</td><td>One <b>label</b></td><td>A machine component photo → defective or non-defective</td></tr>
+<tr><td><b>Object detection</b></td><td>“What objects are present, and where?”</td><td><b>Bounding boxes</b> + labels</td><td>Workers without safety helmets on a construction site</td></tr>
+<tr><td><b>Image segmentation</b></td><td>“Exactly which pixels belong to what?”</td><td>A <b>pixel mask</b></td><td>The precise shape of a crack in concrete, or a tumour in a medical image</td></tr></tbody></table></div>
+<h2>You already use it</h2>
+<div class="grid"><div class="tile"><span class="e">🤳</span><b>Instagram filters</b><span>Detect and track facial features</span></div>
+<div class="tile"><span class="e">🔍</span><b>Google Lens</b><span>Recognises objects around you</span></div>
+<div class="tile"><span class="e">🚗</span><b>Toll plazas</b><span>Number-plate recognition reads registration numbers</span></div>
+<div class="tile"><span class="e">🏭</span><b>Industry</b><span>Healthcare, manufacturing, transportation and inspection</span></div></div>
+<h2>Meet OpenCV</h2>
+<p><b>OpenCV</b> is a popular open-source library for image processing and computer vision. With Python it can <b>read, resize, crop</b> and <b>convert</b> images into different colour formats. Run this in <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>:</p>
+<pre class="py"><code><span class="kw">import</span> cv2
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> google.colab.patches <span class="kw">import</span> cv2_imshow
+
+img = np.<span class="fn">full</span>((300, 400, 3), 150, np.uint8)  <span class="cm"># grey concrete</span>
+cv2.<span class="fn">line</span>(img, (40, 70), (360, 230), (30, 30, 30), 5)  <span class="cm"># crack</span>
+gray = cv2.<span class="fn">cvtColor</span>(img, cv2.COLOR_BGR2GRAY)  <span class="cm"># grayscale</span>
+edges = cv2.<span class="fn">Canny</span>(gray, 50, 150)  <span class="cm"># sharp edges</span>
+small = cv2.<span class="fn">resize</span>(edges, (200, 150))  <span class="cm"># resize</span>
+cv2_imshow(edges)</code></pre>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><figure style="margin:0"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAEsCAIAAABi1XKVAAAJVElEQVR4Ae3Bi40bSBJEwSyv04Sy4Nl7wAELrLD6tKQZDpt8EQNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQCTpBgNEkm4wQL7C7iZpG0k6M0Aea3fzrbaRpF8ZII+1u/metpGkHxsgD7S7+am2kaTvGSCPtbv5lbaRpG8NkMfa3ZxpG0n6xwB5uN3NsbaRpGSAfJHdzbG2kfTeBsiX2t0caxtJ72qAPIHdzbG2kfR+BsjT2N0caxtJ72SAPJndzbG2kfQeBshT2t0caxtJr26APLHdzbG2kfS6BsjT290caxtJr2iAXGJ3c6xtJL2WAXKV3c2xtpH0KgbIhXY3x9pG0v0GyLV2N8faRtLNBsjldjfH2kbSnQbIS9jdHGsbSbcZIC9kd3OsbSTdY4C8nN3NsbaRdIMB8qJ2N8faRtJzGyAvbXdzrG0kPasB8gZ2N8faRtLzGSBvY3dzrG0kPZMB8mZ2N8faRtJzGCBvaXdzrG0kfbUB8sZ2N8faRtLXGSBvb3dzrG0kfYUBov/b3RxrG0mPNUD0L7ubY20j6VEGiP5jd3OsbSR9vgGiH9jdHGsbSZ9pgOindjfH2kbS5xggOrC7OdY2kj7aANGx3c2xtpH0cQaIftPu5ljbSPoIA0R/ZHdzrG0k/Z0Bor+wuznWNpL+1ADRX9vdHGsbSb9vgOiD7G6OtY2k3zFA9KF2N8faRtKZAaJPsLs51jaSfmWA6NPsbo61jaQfGyD6ZLubY20j6XsGiB5id3OsbSR9a4DogXY3x9pG0j8GiB5ud3OsbSQlA0RfZHdzrG2k9zZA9KV2N8faRnpXA0RPYHdzrG2k9zNA9DR2N8faRnonA0RPZndzrG2k9zBA9JR2N8faRnp1A0RPbHdzrG2k1zVA9PR2N8faRnpFA0SX2N0caxvptQwQXWV3c6xtpFcxQHSh3c2xtpHuN0B0rd3NsbaRbjZAdLndzbG2ke40QPQSdjfH2ka6zQDRC9ndHGsb6R4DRC9nd3OsbaQbDBC9qN3NsbaRntsA0Uvb3RxrG+lZDRC9gd3NsbaRns8A0dvY3RxrG+mZDBC9md3NsbaRnsMA0Vva3RxrG+mrDRC9sd3NsbaRvs4A0dvb3RxrG+krDBDp/3Y3x9pGeqwBIv3L7uZY20iPMkCk/9jdHGsb6fMNEOkHdjfH2kb6TANE+qndzbG2kT7HAJEO7G6OtY300QaIdGx3c6xtpI8zQKTftLs51jbSRxgg0h/Z3RxrG+nvDBDpL+xujrWN9KcGiPTXdjfH2kb6fQNE+iC7m2NtI/2OASJ9qN3NsbaRzgwQ6RPsbo61jfQrA0T6NLubY20j/dgAkT7Z7uZY20jfM0Ckh9jdHGsb6VsDRHqg3c2xtpH+MUCkh9vdHGsbKRkg0hfZ3RxrG723ASJ9qd3NsbbRuxog0hPY3RxrG72fASI9jd3NsbbROxkg0pPZ3RxrG72HASI9pd3NsbbRqxsg0hPb3RxrG72uASI9vd3NsbbRKxog0iV2N8faRq9lgEhX2d0caxu9igEiXWh3c6xtdL8BIl1rd3OsbXSzASJdbndzrG10pwEivYTdzbG20W0GiPRCdjfH2kb3GCDSy9ndHGsb3WCASC9qd3OsbfTcBoj00nY3x9pGz2qASG9gd3OsbfR8Boj0NnY3x9pGz2SASG9md3OsbfQcBoj0lnY3x9pGX22ASG9sd3OsbfR1Boj09nY3x9pGX2GASPq/3c2xttFjDRBJ/7K7OdY2epQBIuk/djfH2kafb4BI+oHdzbG20WcaIJJ+andzrG30OQaIpAO7m2Nto482QCQd290caxt9nAEi6Tftbo61jT7CAJH0R3Y3x9pGf2eASPoLu5tjbaM/NUAk/bXdzbG20e8bIJI+yO7mWNvodwwQSR9qd3OsbXRmgEj6BLubY22jXxkgkj7N7uZY2+jHBoikT7a7OdY2+p4BIukhdjfH2kbfGiCSHmh3c6xt9I8BIunhdjfH2kbJAJH0RXY3x9rmvQ0QSV9qd3Osbd7VAJH0BHY3x9rm/QwQSU9jd3Osbd7JAJH0ZHY3x9rmPQwQSU9pd3OsbV7dAJH0xHY3x9rmdQ0QSU9vd3OsbV7RAJF0id3NsbZ5LQNE0lV2N8fa5lUMEEkX2t0ca5v7DRBJ19rdHGubmw0QSZfb3RxrmzsNEEkvYXdzrG1uM0AkvZDdzbG2uccAkfRydjfH2uYGA0TSi9rdHGub5zZAJL203c2xtnlWA0TSG9jdHGub5zNAJL2N3c2xtnkmA0TSm9ndHGub5zBAJL2l3c2xtvlqA0TSG9vdHGubrzNAJL293c2xtvkKA0SS/m93c6xtHmuASNK/7G7OtM0DDRBJ+o/dza+0zQMNEEn6gd3NT7XNowwQSfqp3c33tM0DDRBJOrC7+VbbPNAAkaRju5ukbR5ugEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN1ggEjSDQaIJN3gf//ZBcFsih7JAAAAAElFTkSuQmCC" alt="Grey surface with a dark diagonal crack" style="width:100%;border-radius:10px"><figcaption>Input: grey concrete with a dark crack</figcaption></figure>
+<figure style="margin:0"><img src="data:image/png;base64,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" alt="Black image with two thin white lines along the crack's edges" style="width:100%;border-radius:10px"><figcaption>Output of <code>cv2.Canny(gray, 50, 150)</code>: the crack's edges</figcaption></figure></div>
+<h3>Try it: edge detector</h3><div class="act"><span class="lab">Explore</span>
+<p class="q" style="margin-top:0">Move the threshold. Low thresholds pick up surface noise; high ones keep only the strongest edges, like the crack.</p>
+<canvas id="edIn" width="400" height="300" style="width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#222" aria-label="Noisy concrete image with a crack"></canvas>
+<div class="slider"><label for="edT">Edge threshold: <b id="edV"></b></label><input type="range" id="edT" min="10" max="200" value="20"></div>
+<canvas id="edOut" width="400" height="300" style="width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#222" aria-label="Detected edges"></canvas>
+<div class="fbk show r" id="edMsg" role="status"></div>
+<p style="font-size:.9em;margin-bottom:0">This demo uses a simple gradient filter in your browser. Canny adds smoothing and edge thinning on top of the same idea.</p></div>
+<div class="remember">Edge detection is a <b>traditional</b> computer vision technique. Modern systems often use <b>Convolutional Neural Networks (CNNs)</b> for advanced image analysis. OpenCV is still the go-to tool for preparing images before AI models process them.</div>
+<h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each task to its output.</div><div class="mkey"><div><b>A</b> &nbsp;One label for the whole image</div><div><b>B</b> &nbsp;Boxes around objects, with labels</div><div><b>C</b> &nbsp;The exact pixels of each object or region</div></div><div class="mrow"><b>1. Image classification</b><select data-a="A" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: One label for the whole image</option><option value="B">B: Boxes around objects, with labels</option><option value="C">C: The exact pixels of each object or region</option></select></div><div class="mrow"><b>2. Object detection</b><select data-a="B" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: One label for the whole image</option><option value="B">B: Boxes around objects, with labels</option><option value="C">C: The exact pixels of each object or region</option></select></div><div class="mrow"><b>3. Image segmentation</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: One label for the whole image</option><option value="B">B: Boxes around objects, with labels</option><option value="C">C: The exact pixels of each object or region</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> Label, boxes, pixels.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">A toll plaza camera finds the number plate in each frame and draws a box around it. This is…</div><div class="opts"><button type="button">Classification</button><button type="button">Object detection</button><button type="button">Segmentation</button><button type="button">Augmentation</button></div><div class="ex" hidden> It finds what and where, with a bounding box.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">A doctor needs the precise outline of a tumour in a scan. Which task fits?</div><div class="opts"><button type="button">Classification</button><button type="button">Object detection</button><button type="button">Image segmentation</button><button type="button">Grayscale conversion</button></div><div class="ex" hidden> Segmentation marks the exact pixels.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Which OpenCV function converts a colour image to grayscale?</div><div class="opts"><button type="button">cv2.Canny</button><button type="button">cv2.cvtColor</button><button type="button">cv2.resize</button><button type="button">cv2_imshow</button></div><div class="ex" hidden> <code>cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)</code>.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;canny&quot;, &quot;cv2.canny&quot;]"><span class="lab">Fill in the blank</span><div class="q">The OpenCV method that finds sharp edges is ______ edge detection.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> <code>cv2.Canny(gray, 50, 150)</code>.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: garbage in, garbage out, build a great image dataset.</p>
+<nav class="navl"><span></span><a href="lesson-7.2.html">7.2 Garbage In, Garbage Out →</a></nav>
+</main>
+<button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span id="mlab">Music: off</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<script>
+
+(()=>{
+const acts=[...document.querySelectorAll('[data-q]')];
+const total=acts.length, done=new Map();
+const sc=document.getElementById('score'), bar=document.getElementById('pbar');
+function upd(){ if(!sc) return; const r=[...done.values()].filter(Boolean).length; sc.innerHTML='Score: <b>'+r+'</b> / '+total; if(bar) bar.style.width=(done.size/total*100)+'%';
+  const fin=document.getElementById('final'); if(fin&&done.size===total){fin.hidden=false;fin.querySelector('b').textContent=r+' / '+total;} }
+function fb(el,ok,html){const f=el.querySelector('.fbk'); f.className='fbk show '+(ok?'r':'w'); f.innerHTML=html;}
+const norm=s=>s.toLowerCase().replace(/[\s_\-()'"`.]/g,'').replace(/^plus/,'+');
+acts.forEach(el=>{
+  const t=el.dataset.q, ex=el.querySelector('.ex')?.innerHTML||'';
+  if(t==='mcq'){
+    const bs=[...el.querySelectorAll('.opts button')], ans=+el.dataset.a;
+    bs.forEach((b,i)=>b.addEventListener('click',()=>{
+      if(done.has(el)) return; const ok=i===ans; done.set(el,ok);
+      bs.forEach(x=>x.disabled=true); b.classList.add(ok?'ok':'bad'); bs[ans].classList.add('ok');
+      fb(el,ok,(ok?'<b>Correct!</b>':'<b>Not quite. The answer is '+bs[ans].innerHTML+'.</b>')+ex); upd();
+    }));
+  } else if(t==='fib'){
+    const inp=el.querySelector('input'), btn=el.querySelector('button.chk'), acc=JSON.parse(el.dataset.a);
+    const go=()=>{ if(!inp.value.trim()) return; const ok=acc.some(a=>norm(a)===norm(inp.value)); if(!done.has(el)) done.set(el,ok);
+      inp.className=ok?'ok':'bad'; if(ok){inp.disabled=true;btn.disabled=true;}
+      fb(el,ok,(ok?'<b>Correct!</b>':'<b>Not yet. Try again, or reveal the answer.</b>')+(ok?ex:'')); 
+      if(!ok&&!el.querySelector('.rev')){const r=document.createElement('button');r.className='rev';r.type='button';r.textContent='Show answer';r.onclick=()=>{inp.value=acc[0];inp.className='ok';inp.disabled=true;btn.disabled=true;r.remove();fb(el,true,'<b>Answer: '+acc[0]+'</b>'+ex);};btn.after(r);} upd(); };
+    btn.addEventListener('click',go); inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+  } else if(t==='match'){
+    const ss=[...el.querySelectorAll('select')], btn=el.querySelector('button.chk');
+    btn.addEventListener('click',()=>{ if(ss.some(s=>!s.value)){fb(el,false,'<b>Pick an answer for every row first.</b>');return;}
+      let n=0; ss.forEach(s=>{const ok=s.value===s.dataset.a; s.className=ok?'ok':'bad'; if(ok)n++;});
+      const ok=n===ss.length; if(!done.has(el)) done.set(el,ok);
+      if(ok){ss.forEach(s=>s.disabled=true);btn.disabled=true;}
+      fb(el,ok,(ok?'<b>All '+n+' correct!</b>':'<b>'+n+' of '+ss.length+' correct.</b> Red rows are wrong. Change them and check again.')+(ok?ex:'')); upd(); });
+  }
+});
+document.getElementById('reset')?.addEventListener('click',()=>location.reload());
+document.querySelectorAll('.flip button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');const s=b.querySelector('small'),t=b.dataset;s.textContent=b.classList.contains('on')?t.back:t.hint;b.setAttribute('aria-pressed',b.classList.contains('on'));}));
+upd();
+/* light background music, made live in the browser (no audio file, no copyright) */
+const btn=document.getElementById('music'),lab=document.getElementById('mlab'),vids=[...document.querySelectorAll('video')];
+let ctx=null,master=null,timer=null,want=false,step=0,next=0;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];
+const hz=m=>440*2**((m-69)/12);
+function note(m,t,d,v,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.4,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05);}
+function schedule(){while(next<ctx.currentTime+1.2){const c=chords[Math.floor(step/8)%4],beat=.42;
+  if(step%8===0){c.forEach(m=>note(m-12,next,beat*8,.05,'sine'));note(c[0]-24,next,beat*8,.07,'triangle');}
+  const arp=[0,1,2,3,2,1,2,3][step%8]; if(step%2===0||Math.random()<.4)note(c[arp]+12,next,beat*2.2,.035,'sine'); next+=beat;step++;}}
+function start(){try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.6;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;master.connect(lp);lp.connect(ctx.destination);}
+  ctx.resume();next=ctx.currentTime+.1;if(!timer)timer=setInterval(schedule,300);schedule();}catch(e){lab.textContent='Music not available';}}
+function stop(){if(timer){clearInterval(timer);timer=null;}if(ctx)ctx.suspend();}
+const playing=()=>vids.some(v=>!v.paused&&!v.ended);
+function show(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);lab.textContent=want?(playing()?'Music: paused for video':'Music: on'):'Music: off';}
+btn.addEventListener('click',()=>{want=!want;if(want&&!playing())start();else stop();show();});
+vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.pause()});stop();show()});
+  ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
+})();
+
+(function(){const W=400,H=300,ci=document.getElementById('edIn'),co=document.getElementById('edOut'),xi=ci.getContext('2d'),xo=co.getContext('2d');
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+const g=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){g[y*W+x]=150+(rnd()-.5)*50;}
+for(let t=0;t<=1;t+=.0005){const x=40+320*t,y=70+160*t+12*Math.sin(t*18);for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=Math.round(x+dx),Y=Math.round(y+dy);if(X>=0&&X<W&&Y>=0&&Y<H&&dx*dx+dy*dy<=9)g[Y*W+X]=35;}}
+const im=xi.createImageData(W,H);for(let i=0;i<W*H;i++){const v=Math.max(0,Math.min(255,g[i]));im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}xi.putImageData(im,0,0);
+const mag=new Float32Array(W*H);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const p=(a,b)=>g[(y+b)*W+x+a];
+const gx=-p(-1,-1)-2*p(-1,0)-p(-1,1)+p(1,-1)+2*p(1,0)+p(1,1),gy=-p(-1,-1)-2*p(0,-1)-p(1,-1)+p(-1,1)+2*p(0,1)+p(1,1);mag[y*W+x]=Math.hypot(gx,gy)/4;}
+const sl=document.getElementById('edT'),o=xo.createImageData(W,H);
+function draw(){const t=+sl.value;let n=0;for(let i=0;i<W*H;i++){const on=mag[i]>t;if(on)n++;const v=on?255:0;o.data[i*4]=o.data[i*4+1]=o.data[i*4+2]=v;o.data[i*4+3]=255;}xo.putImageData(o,0,0);
+document.getElementById('edV').textContent=t;const pct=100*n/(W*H);const m=document.getElementById('edMsg');
+m.innerHTML=pct>1.4?'<b>Too noisy:</b> '+pct.toFixed(1)+'% of pixels are “edges”. The surface texture is drowning out the crack.':pct>0.9?'<b>Clean!</b> '+pct.toFixed(1)+'% of pixels are edges: mostly the crack outline.':'<b>Too strict:</b> parts of the crack outline are disappearing.';}
+sl.addEventListener('input',draw);draw();})();
+</script>
+</body>
+</html>

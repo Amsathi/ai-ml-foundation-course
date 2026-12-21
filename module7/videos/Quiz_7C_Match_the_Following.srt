@@ -1,0 +1,120 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:05,789
+Welcome to Module 7 Quiz Part C: Match the Following.
+
+3
+00:00:06,169 --> 00:00:10,668
+In this activity, we will revise important terms related to Computer Vision,
+
+4
+00:00:10,668 --> 00:00:12,945
+image detection, and Edge AI.
+
+5
+00:00:13,325 --> 00:00:15,260
+Let us check the correct matches.
+
+6
+00:00:16,360 --> 00:00:18,430
+Question 1: Classification.
+
+7
+00:00:18,810 --> 00:00:22,617
+The correct match is Option B – One label for the whole image.
+
+8
+00:00:23,167 --> 00:00:25,828
+Image classification identifies the main
+
+9
+00:00:25,828 --> 00:00:28,881
+category of an image and provides a label,
+
+10
+00:00:28,881 --> 00:00:30,800
+such as defective or non-defective.
+
+11
+00:00:31,180 --> 00:00:33,310
+Question 2: Bounding box.
+
+12
+00:00:33,691 --> 00:00:38,043
+The correct match is Option D – Rectangle marking where an object is.
+
+13
+00:00:38,593 --> 00:00:43,356
+A bounding box identifies the location of an object in an image or video.
+
+14
+00:00:43,736 --> 00:00:45,838
+Question 3: Raspberry Pi.
+
+15
+00:00:46,218 --> 00:00:49,600
+The correct match is Option A – Small Linux
+
+16
+00:00:49,600 --> 00:00:51,990
+computer for camera and IoT projects.
+
+17
+00:00:52,540 --> 00:00:56,519
+Raspberry Pi is a compact computer commonly used for programming,
+
+18
+00:00:56,519 --> 00:00:59,818
+camera applications, and IoT projects.
+
+19
+00:01:00,198 --> 00:01:02,771
+Question 4: ESP32.
+
+20
+00:01:03,151 --> 00:01:08,376
+The correct match is Option C – Battery-powered microcontroller for TinyML.
+
+21
+00:01:08,926 --> 00:01:13,583
+ESP32 is a low-power microcontroller that can support simple
+
+22
+00:01:13,583 --> 00:01:16,667
+machine learning applications and sensor-based projects.
+
+23
+00:01:17,047 --> 00:01:19,215
+Question 5: Cloud AI.
+
+24
+00:01:19,595 --> 00:01:23,526
+The correct match is Option E – Runs in a remote data centre.
+
+25
+00:01:24,076 --> 00:01:27,808
+Cloud AI uses remote computing resources to process
+
+26
+00:01:27,808 --> 00:01:30,365
+data and run artificial intelligence models.
+
+27
+00:01:31,465 --> 00:01:33,276
+Excellent work, students!
+
+28
+00:01:33,656 --> 00:01:35,951
+Remember these important concepts as you
+
+29
+00:01:35,951 --> 00:01:39,235
+continue exploring Computer Vision and Edge AI.
+
+30
+00:01:39,615 --> 00:01:44,089
+You have now completed Module 7 Quiz Part C. Keep learning and practising!
+

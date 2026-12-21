@@ -1,0 +1,184 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:07,149
+Imagine building an AI system to identify defective products in a factory.
+
+3
+00:00:07,530 --> 00:00:12,028
+You train the model, but when you test it on the actual factory floor,
+
+4
+00:00:12,028 --> 00:00:13,709
+it makes too many mistakes.
+
+5
+00:00:14,089 --> 00:00:15,164
+What went wrong?
+
+6
+00:00:16,264 --> 00:00:20,452
+In many computer vision projects, the problem is not the AI model.
+
+7
+00:00:20,832 --> 00:00:24,228
+The problem is the quality of the images used to train it.
+
+8
+00:00:24,608 --> 00:00:30,603
+Remember this important principle: Garbage In, Garbage Out.
+
+9
+00:00:30,603 --> 00:00:33,516
+Poor-quality training data often leads to poor predictions.
+
+10
+00:00:34,616 --> 00:00:38,970
+Let us understand six important rules for creating a good image dataset.
+
+11
+00:00:39,350 --> 00:00:41,142
+First, enough examples:
+
+12
+00:00:41,142 --> 00:00:46,469
+Start with around 50 to 100 images per class when using transfer learning.
+
+13
+00:00:46,849 --> 00:00:48,719
+Second, balanced classes:
+
+14
+00:00:48,719 --> 00:00:53,902
+If you have 500 good-product images but only 20 defective-product images,
+
+15
+00:00:53,902 --> 00:00:57,429
+the model may learn to predict good products most of the time.
+
+16
+00:00:57,809 --> 00:01:03,016
+Third, variety: Capture images from different angles, distances,
+
+17
+00:01:03,016 --> 00:01:04,939
+lighting conditions, and backgrounds.
+
+18
+00:01:05,319 --> 00:01:07,413
+Fourth, real conditions:
+
+19
+00:01:07,413 --> 00:01:11,524
+Take photographs in the actual environment where the camera will be used.
+
+20
+00:01:11,904 --> 00:01:14,008
+Fifth, correct labels:
+
+21
+00:01:14,008 --> 00:01:17,080
+Make sure every image is assigned to the correct category.
+
+22
+00:01:17,460 --> 00:01:22,181
+Sixth, augmentation: Create additional training variations by flipping,
+
+23
+00:01:22,181 --> 00:01:25,876
+rotating, zooming, or adjusting image brightness.
+
+24
+00:01:26,975 --> 00:01:29,330
+Now, consider a factory example.
+
+25
+00:01:29,710 --> 00:01:34,553
+A team trains a defect detection system in a bright laboratory.
+
+26
+00:01:34,553 --> 00:01:36,744
+The model performs well during testing.
+
+27
+00:01:37,124 --> 00:01:41,704
+But on the factory floor, overhead lights create reflections on the products.
+
+28
+00:01:42,085 --> 00:01:46,853
+The AI mistakes these reflections for scratches and rejects good products.
+
+29
+00:01:47,233 --> 00:01:48,470
+What is the solution?
+
+30
+00:01:49,220 --> 00:01:52,780
+The team captures new training images under actual factory
+
+31
+00:01:52,780 --> 00:01:55,481
+lighting and from the correct camera positions.
+
+32
+00:01:55,861 --> 00:01:58,136
+This teaches us that lighting and camera
+
+33
+00:01:58,136 --> 00:02:00,990
+position are just as important as the algorithm.
+
+34
+00:02:02,090 --> 00:02:03,585
+Now, it is your turn!
+
+35
+00:02:03,965 --> 00:02:08,721
+Open Google Teachable Machine and create a Good and Defective image classifier.
+
+36
+00:02:09,101 --> 00:02:13,478
+You can use a simple object, such as a pen with and without its cap,
+
+37
+00:02:13,478 --> 00:02:15,301
+or a straight and bent paper clip.
+
+38
+00:02:15,681 --> 00:02:22,497
+First, train the model using only 10 images per class, captured in one location.
+
+39
+00:02:22,497 --> 00:02:25,518
+Test it using 10 new images and record the results.
+
+40
+00:02:25,898 --> 00:02:31,983
+Next, retrain it using 60 varied images per class, with different angles,
+
+41
+00:02:31,983 --> 00:02:33,544
+backgrounds, and lighting conditions.
+
+42
+00:02:33,924 --> 00:02:36,155
+Test again and compare the results.
+
+43
+00:02:37,255 --> 00:02:39,066
+Excellent work, students!
+
+44
+00:02:39,446 --> 00:02:43,423
+You have seen how better training images can improve an AI model.
+
+45
+00:02:43,803 --> 00:02:50,059
+Remember, a successful computer vision system starts with a good dataset.
+
+46
+00:02:50,059 --> 00:02:51,774
+Better data leads to better learning!
+
