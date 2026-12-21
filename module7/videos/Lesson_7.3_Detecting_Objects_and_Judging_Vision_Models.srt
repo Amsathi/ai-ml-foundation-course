@@ -1,0 +1,188 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:05,024
+Imagine a camera monitoring a construction site.
+
+3
+00:00:05,404 --> 00:00:09,928
+It identifies workers, checks whether they are wearing safety helmets,
+
+4
+00:00:09,928 --> 00:00:13,748
+and alerts supervisors when someone is not following safety rules.
+
+5
+00:00:14,128 --> 00:00:17,874
+How does the AI system identify objects and
+
+6
+00:00:17,874 --> 00:00:19,815
+decide whether its predictions are correct?
+
+7
+00:00:20,565 --> 00:00:25,270
+In this lesson, we will understand object detection, Intersection over Union,
+
+8
+00:00:25,270 --> 00:00:26,979
+precision, and recall.
+
+9
+00:00:28,079 --> 00:00:31,845
+Object detection is a computer vision technique that identifies
+
+10
+00:00:31,845 --> 00:00:35,285
+objects in an image or video and shows their locations.
+
+11
+00:00:35,665 --> 00:00:40,076
+It draws a rectangle called a bounding box around each detected object.
+
+12
+00:00:40,456 --> 00:00:43,393
+It also provides a label and a confidence score.
+
+13
+00:00:43,773 --> 00:00:48,997
+For example, the system may display: Helmet, 94% confidence.
+
+14
+00:00:49,377 --> 00:00:52,433
+One popular object detection family is YOLO,
+
+15
+00:00:52,433 --> 00:00:54,795
+which stands for You Only Look Once.
+
+16
+00:00:55,175 --> 00:00:57,664
+YOLO models are designed for fast object
+
+17
+00:00:57,664 --> 00:01:00,449
+detection and can process video in real time.
+
+18
+00:01:01,549 --> 00:01:05,634
+Now, let us understand Intersection over Union, or IoU.
+
+19
+00:01:06,014 --> 00:01:08,602
+IoU measures how closely the predicted
+
+20
+00:01:08,602 --> 00:01:11,582
+bounding box matches the correct bounding box.
+
+21
+00:01:11,962 --> 00:01:17,660
+The formula is: IoU equals Area of Overlap divided by Area of Union.
+
+22
+00:01:18,040 --> 00:01:22,875
+Imagine the correct box covers an area from 0 to 100 pixels,
+
+23
+00:01:22,875 --> 00:01:28,811
+while the predicted box covers an area from 50 to 150 pixels.
+
+24
+00:01:28,811 --> 00:01:31,108
+Both boxes are 100 pixels tall.
+
+25
+00:01:31,488 --> 00:01:34,841
+Their overlapping area is 5,000 square pixels,
+
+26
+00:01:35,221 --> 00:01:38,695
+and their combined area is 15,000 square pixels.
+
+27
+00:01:39,076 --> 00:01:46,397
+Therefore, IoU is 5,000 divided by 15,000, which equals approximately 0.33.
+
+28
+00:01:46,777 --> 00:01:51,681
+Many detection evaluations use an IoU threshold of 0.5.
+
+29
+00:01:52,061 --> 00:01:55,268
+Since 0.33 is below that threshold,
+
+30
+00:01:55,268 --> 00:01:59,154
+this detection would not count as a correct match under that rule.
+
+31
+00:02:00,254 --> 00:02:03,993
+Next, let us revise two important evaluation measures.
+
+32
+00:02:04,373 --> 00:02:06,862
+Precision tells us how many of the objects
+
+33
+00:02:06,862 --> 00:02:09,696
+flagged by the AI were actually defective.
+
+34
+00:02:10,076 --> 00:02:13,906
+Low precision means more good products may be incorrectly rejected.
+
+35
+00:02:14,286 --> 00:02:17,398
+Recall tells us how many of the actual
+
+36
+00:02:17,398 --> 00:02:19,957
+defective products the AI successfully detected.
+
+37
+00:02:20,337 --> 00:02:24,184
+Low recall means more defective products may escape detection.
+
+38
+00:02:24,564 --> 00:02:28,090
+Both measures are important when evaluating a vision model.
+
+39
+00:02:29,190 --> 00:02:32,224
+Consider a construction site where AI cameras
+
+40
+00:02:32,224 --> 00:02:35,516
+detect workers without helmets or safety vests.
+
+41
+00:02:35,896 --> 00:02:36,749
+Here,
+
+42
+00:02:36,749 --> 00:02:39,610
+high recall is especially important because missing an
+
+43
+00:02:39,610 --> 00:02:42,852
+unprotected worker can create a serious safety risk.
+
+44
+00:02:43,232 --> 00:02:47,703
+Remember, students, object detection identifies objects,
+
+45
+00:02:48,083 --> 00:02:50,658
+IoU checks bounding-box accuracy,
+
+46
+00:02:51,038 --> 00:02:54,485
+and precision and recall help us judge model performance.
+
+47
+00:02:55,585 --> 00:02:59,616
+Keep practising and explore how AI can make workplaces safer!
+

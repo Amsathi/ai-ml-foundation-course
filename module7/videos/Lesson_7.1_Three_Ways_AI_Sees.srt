@@ -1,0 +1,204 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:06,467
+Have you ever wondered how a computer recognises a face,
+
+3
+00:00:06,467 --> 00:00:10,470
+detects a defective product, or identifies a vehicle's number plate?
+
+4
+00:00:11,220 --> 00:00:15,305
+These tasks are possible through a technology called Computer Vision.
+
+5
+00:00:16,405 --> 00:00:21,570
+Computer Vision enables computers to understand and analyse images and videos.
+
+6
+00:00:21,950 --> 00:00:26,063
+In this lesson, we will explore three important ways AI sees:
+
+7
+00:00:26,443 --> 00:00:27,843
+image classification,
+
+8
+00:00:28,223 --> 00:00:29,433
+object detection,
+
+9
+00:00:29,813 --> 00:00:31,203
+and image segmentation.
+
+10
+00:00:32,303 --> 00:00:34,500
+First, Image Classification.
+
+11
+00:00:34,880 --> 00:00:37,683
+It answers the question: What is this image?
+
+12
+00:00:38,433 --> 00:00:39,766
+For example,
+
+13
+00:00:39,766 --> 00:00:43,336
+an AI system examines a photograph of a machine component and
+
+14
+00:00:43,336 --> 00:00:46,569
+classifies it as either defective or non-defective.
+
+15
+00:00:46,569 --> 00:00:48,849
+The output is a label.
+
+16
+00:00:49,229 --> 00:00:51,245
+Second, Object Detection.
+
+17
+00:00:51,625 --> 00:00:55,679
+It answers: What objects are present, and where are they located?
+
+18
+00:00:56,429 --> 00:00:59,419
+For example, on a construction site,
+
+19
+00:00:59,419 --> 00:01:02,941
+AI can identify workers who are not wearing safety helmets
+
+20
+00:01:02,941 --> 00:01:05,848
+and highlight their locations using bounding boxes.
+
+21
+00:01:06,228 --> 00:01:08,091
+Third, Image Segmentation.
+
+22
+00:01:08,471 --> 00:01:13,226
+It identifies the exact pixels belonging to different objects or regions.
+
+23
+00:01:13,606 --> 00:01:14,518
+For example,
+
+24
+00:01:14,518 --> 00:01:17,751
+it can outline the precise shape of a crack in a
+
+25
+00:01:17,751 --> 00:01:20,403
+concrete structure or a tumour in a medical image.
+
+26
+00:01:21,503 --> 00:01:24,605
+You may already have experienced these technologies.
+
+27
+00:01:24,985 --> 00:01:28,271
+Instagram filters detect and track facial features.
+
+28
+00:01:28,651 --> 00:01:31,539
+Google Lens recognises objects around you.
+
+29
+00:01:31,919 --> 00:01:35,685
+Number-plate recognition systems at toll plazas
+
+30
+00:01:35,685 --> 00:01:37,538
+identify vehicle registration numbers.
+
+31
+00:01:37,918 --> 00:01:43,161
+Computer Vision is widely used in healthcare, manufacturing, transportation,
+
+32
+00:01:43,161 --> 00:01:44,573
+and industrial inspection.
+
+33
+00:01:45,673 --> 00:01:48,944
+Now, let us introduce OpenCV,
+
+34
+00:01:48,944 --> 00:01:52,629
+a popular open-source library for image processing and computer vision.
+
+35
+00:01:53,009 --> 00:01:55,498
+Using Python, OpenCV can read,
+
+36
+00:01:55,878 --> 00:01:56,699
+resize,
+
+37
+00:01:57,079 --> 00:01:57,439
+crop,
+
+38
+00:01:57,819 --> 00:02:00,673
+and convert images into different colour formats.
+
+39
+00:02:01,773 --> 00:02:05,884
+For example, imagine a grey concrete surface with a dark crack.
+
+40
+00:02:06,264 --> 00:02:09,027
+We can create this sample image using NumPy,
+
+41
+00:02:09,407 --> 00:02:12,096
+convert it into grayscale using OpenCV,
+
+42
+00:02:12,476 --> 00:02:16,461
+and apply the Canny edge detection method to identify sharp edges.
+
+43
+00:02:16,841 --> 00:02:20,989
+We can also resize the image to make it suitable for further processing.
+
+44
+00:02:21,369 --> 00:02:27,085
+In Google Colab, we can display the detected edges using cv2_imshow().
+
+45
+00:02:28,185 --> 00:02:33,535
+Here is the result. The crack's sharp edges appear as bright white lines.
+
+46
+00:02:34,635 --> 00:02:39,842
+Remember, students, edge detection is a traditional computer vision technique,
+
+47
+00:02:39,842 --> 00:02:42,642
+while modern systems often use Convolutional
+
+48
+00:02:42,642 --> 00:02:45,261
+Neural Networks for advanced image analysis.
+
+49
+00:02:45,641 --> 00:02:48,468
+OpenCV remains a valuable tool for preparing
+
+50
+00:02:48,468 --> 00:02:51,151
+images before AI models process them.
+
+51
+00:02:51,531 --> 00:02:55,538
+Keep practising, and discover how computers learn to see the world!
+

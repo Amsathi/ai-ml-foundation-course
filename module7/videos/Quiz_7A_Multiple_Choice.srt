@@ -1,0 +1,224 @@
+1
+00:00:00,300 --> 00:00:01,765
+Hello, students!
+
+2
+00:00:02,145 --> 00:00:06,271
+Welcome to Module 7 Quiz Part A: Multiple-Choice Questions.
+
+3
+00:00:06,651 --> 00:00:11,354
+In this quiz, we will revise important concepts from Computer Vision,
+
+4
+00:00:11,354 --> 00:00:17,556
+image processing, object detection, dataset preparation, model evaluation, and Edge AI.
+
+5
+00:00:17,936 --> 00:00:20,548
+Let us check the correct answers one by one.
+
+6
+00:00:21,648 --> 00:00:23,165
+Question 1:
+
+7
+00:00:23,165 --> 00:00:26,103
+Drawing boxes around every helmet on a
+
+8
+00:00:26,103 --> 00:00:28,582
+construction site is an example of which technique?
+
+9
+00:00:29,332 --> 00:00:32,790
+The correct answer is Option B – Object Detection.
+
+10
+00:00:33,340 --> 00:00:36,093
+Object detection identifies objects and
+
+11
+00:00:36,093 --> 00:00:39,060
+highlights their locations using bounding boxes.
+
+12
+00:00:40,160 --> 00:00:44,671
+Question 2: Outlining the exact pixels of a crack is called what?
+
+13
+00:00:45,421 --> 00:00:48,421
+The correct answer is Option A – Segmentation.
+
+14
+00:00:48,971 --> 00:00:52,188
+Image segmentation identifies the exact pixels
+
+15
+00:00:52,188 --> 00:00:54,847
+belonging to a particular object or region.
+
+16
+00:00:55,947 --> 00:00:59,339
+Question 3: What is OpenCV mainly used for?
+
+17
+00:01:00,089 --> 00:01:04,092
+The correct answer is Option B – Processing images and video.
+
+18
+00:01:04,642 --> 00:01:07,708
+OpenCV is a popular open-source library used
+
+19
+00:01:07,708 --> 00:01:10,195
+for image processing and computer vision.
+
+20
+00:01:11,295 --> 00:01:12,587
+Question 4:
+
+21
+00:01:12,587 --> 00:01:15,687
+Your dataset contains 500 good-product images
+
+22
+00:01:15,687 --> 00:01:18,375
+and only 20 defective-product images.
+
+23
+00:01:18,375 --> 00:01:20,760
+What is the main problem?
+
+24
+00:01:21,510 --> 00:01:24,712
+The correct answer is Option B – Class Imbalance.
+
+25
+00:01:25,262 --> 00:01:30,079
+Class imbalance occurs when one category has many more examples than another.
+
+26
+00:01:31,179 --> 00:01:34,059
+Question 5: Flipping, rotating,
+
+27
+00:01:34,059 --> 00:01:38,274
+and brightening images to create additional training data is called what?
+
+28
+00:01:39,024 --> 00:01:42,061
+The correct answer is Option A – Augmentation.
+
+29
+00:01:42,611 --> 00:01:45,668
+Data augmentation creates variations of existing
+
+30
+00:01:45,668 --> 00:01:48,150
+training images to improve model learning.
+
+31
+00:01:49,250 --> 00:01:52,061
+Question 6: What does IoU measure?
+
+32
+00:01:52,811 --> 00:01:56,117
+The correct answer is Option B – How well a
+
+33
+00:01:56,117 --> 00:01:58,442
+predicted box overlaps the correct box.
+
+34
+00:01:58,992 --> 00:02:02,071
+Intersection over Union measures the overlap between the
+
+35
+00:02:02,071 --> 00:02:05,271
+predicted bounding box and the actual bounding box.
+
+36
+00:02:06,371 --> 00:02:07,675
+Question 7:
+
+37
+00:02:07,675 --> 00:02:12,325
+A defect detection camera allows many defective products to reach customers.
+
+38
+00:02:12,325 --> 00:02:15,224
+Which evaluation measure is low?
+
+39
+00:02:15,974 --> 00:02:18,873
+The correct answer is Option B – Recall.
+
+40
+00:02:19,423 --> 00:02:23,831
+Low recall means the system is missing many actual defective products.
+
+41
+00:02:24,931 --> 00:02:28,610
+Question 8: What is a major advantage of Edge AI?
+
+42
+00:02:29,360 --> 00:02:34,028
+The correct answer is Option C – Very fast, on-device decisions.
+
+43
+00:02:34,578 --> 00:02:37,770
+Edge AI processes information locally,
+
+44
+00:02:37,770 --> 00:02:41,858
+allowing faster responses without always depending on an internet connection.
+
+45
+00:02:42,958 --> 00:02:48,625
+Question 9: Storing model numbers in 8 bits instead of 32 bits is called what?
+
+46
+00:02:49,375 --> 00:02:52,516
+The correct answer is Option C – Quantisation.
+
+47
+00:02:53,066 --> 00:02:57,706
+Quantisation reduces the numerical precision used by a model,
+
+48
+00:02:57,706 --> 00:02:59,854
+helping to reduce its memory requirements.
+
+49
+00:03:00,954 --> 00:03:06,584
+Question 10: Which device has an AI-ready GPU for real-time vision applications?
+
+50
+00:03:07,334 --> 00:03:10,746
+The correct answer is Option A – NVIDIA Jetson.
+
+51
+00:03:11,296 --> 00:03:16,408
+NVIDIA Jetson is a compact computing platform used in robotics,
+
+52
+00:03:16,408 --> 00:03:19,096
+industrial automation, and real-time computer vision.
+
+53
+00:03:20,196 --> 00:03:22,006
+Excellent work, students!
+
+54
+00:03:22,386 --> 00:03:25,454
+You have now completed Module 7 Quiz Part A.
+
+55
+00:03:25,454 --> 00:03:28,291
+Keep practising and explore how Computer Vision and
+
+56
+00:03:28,291 --> 00:03:30,842
+Edge AI are transforming modern industries.
+
