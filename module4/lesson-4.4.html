@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 8 min · Activities: 12 min</p>
   <p class="hook">A factory watches 500 motors. Based on today's temperature, vibration and speed, will a motor fail next week? Yes or No: that's classification.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain logistic regression, decision trees and KNN</li><li>Explain why accuracy isn't the whole story</li><li>Train a classifier with <code>DecisionTreeClassifier()</code></li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lesson-4-4a">New lesson: From decision trees to random forests</a> (1 hour)</li><li><a href="#lesson-4-4b">New lesson: SVM and Naive Bayes</a> (1 hour)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Classification: Predicting a Category</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_4.4_Classification_Predicting_a_Category.jpg"><source src="videos/Lesson_4.4_Classification_Predicting_a_Category.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_4.4_Classification_Predicting_a_Category.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_4.4_Classification_Predicting_a_Category.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -126,6 +162,189 @@ model = <span class="fn">DecisionTreeClassifier</span>()
 model.<span class="fn">fit</span>(X_train, y_train)          <span class="cm"># train</span>
 y_pred = model.<span class="fn">predict</span>(X_test)       <span class="cm"># Fail or OK</span>
 <span class="cm"># Try LogisticRegression() or KNeighborsClassifier() and compare</span></code></pre>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lesson-4-4a"><summary><span class="tg"><b>New lesson</b>1 hour<i></i></span><span class="ttl">From decision trees to random forests</span><span class="gl">See why one tree makes shaky decisions, and how hundreds of trees voting together fix it.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lesson-4.4a.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>A single decision tree has a weakness: it can grow until it memorises every training example. Change a few rows and you get a very different tree.</p>
+<p>A <strong>random forest</strong> fixes this the way a good committee does. It trains many trees and lets them vote. Two tricks make the trees different from each other:</p>
+<ol>
+<li><strong>Different data:</strong> each tree sees a random sample of the rows, picked with repeats. This is called <em>bagging</em>.</li>
+<li><strong>Different questions:</strong> at each split, a tree may only choose from a random few of the features.</li>
+</ol>
+<p>If all the trees were the same, voting would be useless. Being different is what makes the forest strong.</p>
+<div class="act2"><span class="lab2">Explore</span><p class="q2">Each tree is right 70% of the time. How often is the majority right?</p>
+<label>Number of trees: <b id="rfN">1</b><input type="range" id="rfR" min="1" max="101" step="2" value="1"></label>
+<div class="meter"><i id="rfB"></i></div><p id="rfT" role="status"></p></div>
+<script>(()=>{const r=document.getElementById('rfR');function f(){const n=+r.value,p=.7;let s=0,c=1;const t=[];let lc=0;for(let k=0;k<=n;k++){if(k>0)lc+=Math.log((n-k+1)/k);if(k>n/2)s+=Math.exp(lc+k*Math.log(p)+(n-k)*Math.log(1-p));}
+const v=(100*s).toFixed(s>.999?2:1);document.getElementById('rfN').textContent=n;document.getElementById('rfB').style.width=Math.min(100,100*s)+'%';document.getElementById('rfT').innerHTML='The majority is right <b>'+v+'%</b> of the time.'+(n===1?' That is just one tree.':' This assumes that every tree makes its own separate mistakes. Real trees share some mistakes, so real forests improve less than this.');}
+r.addEventListener('input',f);f();})()</script>
+<h3>See it on the machine failure data</h3>
+<pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> average_precision_score
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;machine_failure.csv&quot;</span>)
+X, y = df.<span class="fn">drop</span>(columns=<span class="st">&quot;failed&quot;</span>), df[<span class="st">&quot;failed&quot;</span>]
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="nu">0.25</span>, random_state=<span class="nu">42</span>, stratify=y)
+
+tree = <span class="fn">DecisionTreeClassifier</span>(random_state=<span class="nu">42</span>).<span class="fn">fit</span>(X_train, y_train)
+forest = <span class="fn">RandomForestClassifier</span>(n_estimators=<span class="nu">300</span>, random_state=<span class="nu">42</span>).<span class="fn">fit</span>(X_train, y_train)
+<span class="kw">for</span> name, m <span class="kw">in</span> [(<span class="st">&quot;One tree&quot;</span>, tree), (<span class="st">&quot;Forest&quot;</span>, forest)]:
+    <span class="fn">print</span>(name)
+    <span class="fn">print</span>(<span class="st">&quot;   accuracy on training data:&quot;</span>, <span class="fn">round</span>(m.<span class="fn">score</span>(X_train, y_train), <span class="nu">3</span>))
+    <span class="fn">print</span>(<span class="st">&quot;   accuracy on new data:     &quot;</span>, <span class="fn">round</span>(m.<span class="fn">score</span>(X_test, y_test), <span class="nu">3</span>))
+    <span class="fn">print</span>(<span class="st">&quot;   failure ranking score:    &quot;</span>, <span class="fn">round</span>(<span class="fn">average_precision_score</span>(y_test, m.<span class="fn">predict_proba</span>(X_test)[:, <span class="nu">1</span>]), <span class="nu">2</span>))</code></pre><pre class="out">One tree
+   accuracy on training data: 1.0
+   accuracy on new data:      0.954
+   failure ranking score:     0.28
+Forest
+   accuracy on training data: 1.0
+   accuracy on new data:      0.96
+   failure ranking score:     0.57</pre>
+<p>Both score 100% on training data, so training accuracy tells you nothing here. The <em>failure ranking score</em> (average precision) runs from 0 to 1. It is high when real failures get higher risk scores than healthy machines, so it is much more useful than accuracy when failures are rare.</p>
+<h3>Ask the forest what matters</h3>
+<pre class="py"><code>imp = pd.<span class="fn">Series</span>(forest.feature_importances_, index=X.columns)
+<span class="fn">print</span>(imp.<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>).<span class="fn">round</span>(<span class="nu">2</span>))</code></pre><pre class="out">vibration_mm_s         0.42
+temp_c                 0.20
+hours_since_service    0.16
+speed_rpm              0.12
+load_pct               0.10
+dtype: float64</pre>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>One tree</th>
+<th>Random forest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy to explain</td>
+<td>Yes, you can draw it</td>
+<td>Harder, there are hundreds</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>High risk</td>
+<td>Much lower risk</td>
+</tr>
+<tr>
+<td>Needs scaling</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Very fast</td>
+<td>Slower, but fine for most jobs</td>
+</tr>
+</tbody>
+</table></div>
+<div class="qq" data-a="1"><p class="q2">Why does each tree in the forest see a different random sample of rows?</p><button type="button">To make training use less electricity</button><button type="button">So the trees make different mistakes, which cancel out in the vote</button><button type="button">Because the computer can't hold all the rows</button><p class="why" hidden>If every tree saw the same data, they would all make the same mistakes, and voting would not help.</p></div>
+<div class="qq" data-a="2"><p class="q2">A bank must explain every loan refusal to the customer in simple words. Which model is the easiest to explain?</p><button type="button">A forest of 500 trees</button><button type="button">A forest of 50 trees</button><button type="button">One small decision tree</button><p class="why" hidden>You can read one small tree as a list of questions. The best score is not always the best choice.</p></div>
+<div class="turn"><b>Your turn 1</b><p>Limit the single tree with <code>DecisionTreeClassifier(max_depth=3, random_state=42)</code>. What happens to its training accuracy and its ranking score?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>small = <span class="fn">DecisionTreeClassifier</span>(max_depth=<span class="nu">3</span>, random_state=<span class="nu">42</span>).<span class="fn">fit</span>(X_train, y_train)
+<span class="fn">print</span>(<span class="st">&quot;Training accuracy:&quot;</span>, <span class="fn">round</span>(small.<span class="fn">score</span>(X_train, y_train), <span class="nu">3</span>))
+<span class="fn">print</span>(<span class="st">&quot;Ranking score:&quot;</span>, <span class="fn">round</span>(<span class="fn">average_precision_score</span>(y_test, small.<span class="fn">predict_proba</span>(X_test)[:, <span class="nu">1</span>]), <span class="nu">2</span>))
+<span class="fn">print</span>(<span class="st">&quot;It can no longer memorise, so it does better on new machines.&quot;</span>)</code></pre><pre class="out">Training accuracy: 0.965
+Ranking score: 0.46
+It can no longer memorise, so it does better on new machines.</pre></details></div>
+</div></details>
+<details class="add" id="lesson-4-4b"><summary><span class="tg"><b>New lesson</b>1 hour<i></i></span><span class="ttl">SVM and Naive Bayes</span><span class="gl">Learn two more classifiers: one that draws the widest possible road between groups, and one that adds up clues.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lesson-4.4b.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><h3>Support Vector Machine (SVM): the widest road</h3>
+<p>Many lines can separate two groups. An SVM picks the line with the <strong>widest empty road</strong> on both sides. That road is called the <em>margin</em>. A wide margin leaves room for new points that land a little off.</p>
+<p>The points that touch the edge of the road are the <strong>support vectors</strong>. Only they decide where the line goes. Move any other point and nothing changes.</p>
+<div class="act2"><span class="lab2">Explore</span><p class="q2">Turn the line and find the widest road.</p>
+<svg class="fig2" viewBox="0 0 400 240" role="img" aria-label="Two groups of points with a line you can turn"><g id="svR"></g><g id="svP"></g></svg>
+<label>Angle: <b id="svA">90</b>°<input type="range" id="svS" min="60" max="150" step="1" value="90"></label><p id="svT" role="status"></p></div>
+<script>(()=>{const A=[[70,60],[110,110],[60,130],[130,170],[90,195],[155,140]],B=[[250,55],[300,95],[270,130],[345,60],[330,160],[230,85]];
+const P=document.getElementById('svP'),R=document.getElementById('svR'),s=document.getElementById('svS');
+function w(d){const a=d*Math.PI/180,n=[Math.sin(a),-Math.cos(a)],f=p=>p[0]*n[0]+p[1]*n[1];const ma=Math.max(...A.map(f)),mb=Math.min(...B.map(f));return{g:mb-ma,m:(ma+mb)/2,ma,mb,n,f};}
+let best=0;for(let d=60;d<=150;d++)best=Math.max(best,w(d).g);
+function dr(){const d=+s.value,o=w(d),t=[-o.n[1],o.n[0]],c=o.m-200*o.n[0]-120*o.n[1],L=k=>{const x=200+(c+k)*o.n[0],y=120+(c+k)*o.n[1];return `x1="${x-400*t[0]}" y1="${y-400*t[1]}" x2="${x+400*t[0]}" y2="${y+400*t[1]}"`;};
+const ok=o.g>0;R.innerHTML=(ok?`<line ${L(0)} stroke="#ffe600" stroke-opacity=".55" stroke-width="${o.g}"/>`:'')+`<line ${L(0)} stroke="currentColor" stroke-width="2.5"/>`;
+P.innerHTML=[...A.map(p=>[p,'#1f77b4',Math.abs(o.f(p)-o.ma)<.01]),...B.map(p=>[p,'#d62728',Math.abs(o.f(p)-o.mb)<.01])].map(([p,c,v])=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${c}"/>`+(v&&ok?`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="none" stroke="currentColor" stroke-width="2"/>`:'')).join('');
+document.getElementById('svA').textContent=d;document.getElementById('svT').innerHTML=!ok?'This line cannot separate the groups.':'Road width: <b>'+Math.round(o.g)+'</b>. The ringed points are the support vectors.'+(o.g>best-1?' <b>This is the widest road. An SVM would choose it.</b>':'');}
+s.addEventListener('input',dr);dr();})()</script>
+<p><strong>What if no straight line works?</strong> Imagine one group inside a circle of the other. An SVM can use a <em>kernel</em>, which lets it draw curved borders. The usual choice is <code>rbf</code>, and scikit-learn uses it by default.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> make_circles
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
+<span class="kw">from</span> sklearn.svm <span class="kw">import</span> SVC
+
+X, y = <span class="fn">make_circles</span>(n_samples=<span class="nu">300</span>, noise=<span class="nu">0.1</span>, factor=<span class="nu">0.4</span>, random_state=<span class="nu">1</span>)
+<span class="kw">for</span> kernel <span class="kw">in</span> [<span class="st">&quot;linear&quot;</span>, <span class="st">&quot;rbf&quot;</span>]:
+    score = <span class="fn">cross_val_score</span>(<span class="fn">SVC</span>(kernel=kernel), X, y, cv=<span class="nu">5</span>).<span class="fn">mean</span>()
+    <span class="fn">print</span>(kernel, <span class="st">&quot;accuracy:&quot;</span>, <span class="fn">round</span>(score, <span class="nu">2</span>))</code></pre><pre class="out">linear accuracy: 0.55
+rbf accuracy: 1.0</pre>
+<p><strong>Remember:</strong> an SVM measures distances, so always scale your features first.</p>
+<h3>Naive Bayes: add up the clues</h3>
+<p>Naive Bayes asks: <em>how often does each clue appear in spam, and how often in normal mail?</em> Then it multiplies the clues together. It is called "naive" because it treats every clue as separate, even when they are related. That is not quite true, but it works well for text, and it is very fast.</p>
+<div class="act2"><span class="lab2">Explore</span><p class="q2">Tick the words that appear in a message. Before reading it, the chance of spam is 40%.</p>
+<div id="nbW"></div><div class="meter"><i id="nbB"></i></div><p id="nbT" role="status"></p></div>
+<script>(()=>{const W=[['free',.5,.05],['winner',.3,.01],['click',.4,.08],['meeting',.02,.25],['assignment',.01,.2]],d=document.getElementById('nbW');
+d.innerHTML=W.map((w,i)=>`<label class="ck"><input type="checkbox" data-i="${i}"> <b>${w[0]}</b> <small>in ${Math.round(w[1]*100)}% of spam, ${Math.round(w[2]*100)}% of normal mail</small></label>`).join('');
+function f(){let s=.4,n=.6;d.querySelectorAll('input:checked').forEach(c=>{const w=W[c.dataset.i];s*=w[1];n*=w[2];});const p=100*s/(s+n);document.getElementById('nbB').style.width=p+'%';document.getElementById('nbT').innerHTML='Chance of spam: <b>'+(p>99.95?'over 99.9':p<.05?'under 0.1':p.toFixed(1))+'%</b> → '+(p>=50?'Spam':'Not spam')+'. <small>To keep it simple, we count only the ticked words.</small>';}
+d.addEventListener('change',f);f();})()</script>
+<pre class="py"><code><span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> CountVectorizer
+<span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> MultinomialNB
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+
+messages = [<span class="st">&quot;free prize click now&quot;</span>, <span class="st">&quot;you are a winner claim free cash&quot;</span>, <span class="st">&quot;click to win a free phone&quot;</span>,
+            <span class="st">&quot;meeting moved to 3 pm&quot;</span>, <span class="st">&quot;please submit your assignment&quot;</span>, <span class="st">&quot;lab meeting tomorrow at 10&quot;</span>]
+labels = [<span class="st">&quot;spam&quot;</span>, <span class="st">&quot;spam&quot;</span>, <span class="st">&quot;spam&quot;</span>, <span class="st">&quot;ok&quot;</span>, <span class="st">&quot;ok&quot;</span>, <span class="st">&quot;ok&quot;</span>]
+
+model = <span class="fn">make_pipeline</span>(<span class="fn">CountVectorizer</span>(), <span class="fn">MultinomialNB</span>())
+model.<span class="fn">fit</span>(messages, labels)
+<span class="kw">for</span> m <span class="kw">in</span> [<span class="st">&quot;claim your free phone&quot;</span>, <span class="st">&quot;assignment meeting at 4 pm&quot;</span>]:
+    <span class="fn">print</span>(m, <span class="st">&quot;-&gt;&quot;</span>, model.<span class="fn">predict</span>([m])[<span class="nu">0</span>], <span class="fn">round</span>(model.<span class="fn">predict_proba</span>([m]).<span class="fn">max</span>(), <span class="nu">2</span>))</code></pre><pre class="out">claim your free phone -&gt; spam 0.87
+assignment meeting at 4 pm -&gt; ok 0.97</pre>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>SVM</th>
+<th>Naive Bayes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idea</td>
+<td>Widest road between groups</td>
+<td>Multiply the clues</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Small and medium data with clear borders</td>
+<td>Text: spam, topics, reviews</td>
+</tr>
+<tr>
+<td>Needs scaling</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Watch out</td>
+<td>Slow on very large data</td>
+<td>Its probabilities are often too sure</td>
+</tr>
+</tbody>
+</table></div>
+<div class="qq" data-a="0"><p class="q2">In an SVM, which points decide where the line goes?</p><button type="button">Only the support vectors at the edge of the road</button><button type="button">Every point equally</button><button type="button">The points furthest from the line</button><p class="why" hidden>Points far from the road can move without changing the line.</p></div>
+<div class="qq" data-a="1"><p class="q2">You have 50,000 short customer reviews to sort into good and bad, and a slow laptop. What should you try first?</p><button type="button">SVM with an rbf kernel</button><button type="button">Naive Bayes</button><button type="button">K-means</button><p class="why" hidden>Naive Bayes is fast and suits text. K-means does not use labels at all.</p></div>
+<div class="turn"><b>Your turn 1</b><p>Add three spam and three normal messages of your own, train again, and test with two new messages. Can you write a spam message that fools the model?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>messages += [<span class="st">&quot;urgent your account is blocked click here&quot;</span>, <span class="st">&quot;lowest price loan apply now&quot;</span>, <span class="st">&quot;win cash today&quot;</span>,
+             <span class="st">&quot;can we meet after class&quot;</span>, <span class="st">&quot;the lab report is due on friday&quot;</span>, <span class="st">&quot;thanks for the notes&quot;</span>]
+labels += [<span class="st">&quot;spam&quot;</span>] * <span class="nu">3</span> + [<span class="st">&quot;ok&quot;</span>] * <span class="nu">3</span>
+model.<span class="fn">fit</span>(messages, labels)
+<span class="kw">for</span> m <span class="kw">in</span> [<span class="st">&quot;win a free loan today&quot;</span>, <span class="st">&quot;the notes for class are due friday click&quot;</span>]:
+    <span class="fn">print</span>(m, <span class="st">&quot;-&gt;&quot;</span>, model.<span class="fn">predict</span>([m])[<span class="nu">0</span>], <span class="fn">round</span>(model.<span class="fn">predict_proba</span>([m]).<span class="fn">max</span>(), <span class="nu">2</span>))
+<span class="fn">print</span>(<span class="st">&quot;Spammers add normal words to fool filters. This trick is called word stuffing.&quot;</span>)</code></pre><pre class="out">win a free loan today -&gt; spam 0.98
+the notes for class are due friday click -&gt; ok 0.93
+Spammers add normal words to fool filters. This trick is called word stuffing.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each algorithm to how it decides.</div><div class="mkey"><div><b>A</b> &nbsp;Gives a probability, then uses a threshold</div><div><b>B</b> &nbsp;Follows a flowchart of questions</div><div><b>C</b> &nbsp;Majority vote of the most similar past items</div></div><div class="mrow"><b>1. Logistic Regression</b><select data-a="A" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Gives a probability, then uses a threshold</option><option value="B">B: Follows a flowchart of questions</option><option value="C">C: Majority vote of the most similar past items</option></select></div><div class="mrow"><b>2. Decision Tree</b><select data-a="B" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Gives a probability, then uses a threshold</option><option value="B">B: Follows a flowchart of questions</option><option value="C">C: Majority vote of the most similar past items</option></select></div><div class="mrow"><b>3. KNN</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Gives a probability, then uses a threshold</option><option value="B">B: Follows a flowchart of questions</option><option value="C">C: Majority vote of the most similar past items</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> Probability, flowchart, neighbours.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Why must we scale features before using KNN?</div><div class="opts"><button type="button">KNN can't read decimals</button><button type="button">KNN uses distances, so big-number features would dominate</button><button type="button">Scaling adds more data</button><button type="button">It doesn't matter</button></div><div class="ex" hidden> Distances get swamped by the feature with the biggest numbers.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Recall answers which question?</div><div class="opts"><button type="button">When it says Fail, how often is it right?</button><button type="button">Of all real failures, how many did it find?</button><button type="button">How many predictions are right overall?</button><button type="button">How fast is the model?</button></div><div class="ex" hidden> Recall = found failures / all real failures.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Two models both have 90% accuracy. What should an engineer check next?</div><div class="opts"><button type="button">Nothing, they are equal</button><button type="button">Precision, recall and the cost of mistakes</button><button type="button">Which one has the longer name</button><button type="button">Only training accuracy</button></div><div class="ex" hidden> Accuracy alone doesn't tell the full story.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;DecisionTreeClassifier&quot;, &quot;DecisionTreeClassifier()&quot;]"><span class="lab">Fill in the blank</span><div class="q">In Scikit-learn, the decision tree for classification is ______()</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> Then fit() and predict().</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: is your model lying to you?</p>
 <nav class="navl"><a href="lesson-4.3.html">← 4.3 Regression</a><a href="lesson-4.5.html">4.5 Is Your Model Lying? →</a></nav>
 </main>
@@ -195,5 +414,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
 const th=document.getElementById('thr'),to=document.getElementById('tOut');th.oninput=()=>{const t=+th.value;document.getElementById('tVal').textContent=t;const f=83>t;to.className='fbk show '+(f?'r':'w');to.innerHTML='<b>Prediction: '+(f?'Fail':'OK')+'</b> 83% is '+(f?'above':'below')+' the '+t+'% threshold.';};
 const kn=document.getElementById('knn'),ko=document.getElementById('kOut');kn.oninput=()=>{const k=+kn.value;document.getElementById('kVal').textContent=k;const f=k>=3;ko.className='fbk show '+(f?'r':'w');ko.innerHTML='<b>KNN predicts: '+(f?'Fail':'OK')+'</b> Majority vote '+Math.max(k,5-k)+' to '+Math.min(k,5-k)+'.';};
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

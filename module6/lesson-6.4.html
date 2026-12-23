@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read: 1 hour · Prompt lab: 1 hour</p>
   <p class="hook">Because an LLM predicts likely-sounding text rather than looking facts up, it can be confident and wrong. Learn to catch it, protect private data and use AI honestly.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Spot hallucinations and apply the fact-check rule</li><li>Know what never to paste into a chatbot</li><li>Tell acceptable AI use from academic misconduct</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-6-4">Lab: Build a study-helper chatbot</a> (2 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Plot Twists: Limits and Responsible Use</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_6.4_Plot_Twists_Limits_and_Responsible_Use.jpg"><source src="videos/Lesson_6.4_Plot_Twists_Limits_and_Responsible_Use.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_6.4_Plot_Twists_Limits_and_Responsible_Use.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_6.4_Plot_Twists_Limits_and_Responsible_Use.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -125,6 +161,105 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 <h2>Prompt Lab Challenges</h2>
 <p>Do these on your own, and again in the 1-hour guided prompt lab. Tick each one as you finish it.</p>
 <div class="act"><span class="lab">Checklist</span><label style="display:block;margin:6px 0"><input type="checkbox" class="ck"> <b>1. Glow-up:</b> Rewrite “Explain transformers”, “Give project ideas” and “Help with Python” using R-C-T-F-C. Compare the answers.</label><label style="display:block;margin:6px 0"><input type="checkbox" class="ck"> <b>2. Few-shot:</b> Write a prompt that sorts five sensor alarms into Low, Medium or High priority.</label><label style="display:block;margin:6px 0"><input type="checkbox" class="ck"> <b>3. Hallucination hunt:</b> Ask for “3 research papers on AI crack detection in bridges, with authors and DOIs”. Search each one on <a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a>. How many are real?</label><label style="display:block;margin:6px 0"><input type="checkbox" class="ck"> <b>4. Check the maths:</b> Ask it to calculate the 250-unit electricity bill from Module 2. Does it get ₹1,150?</label><label style="display:block;margin:6px 0"><input type="checkbox" class="ck"> <b>5. Code review:</b> Paste your Module 2 machine-health checker and ask for one improvement. Run it. Does it still work?</label><div class="fbk" id="ckOut" role="status"></div></div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-6-4"><summary><span class="tg"><b>Lab</b>2 hours<i></i></span><span class="ttl">Build a study-helper chatbot</span><span class="gl">Build a small RAG chatbot that answers from your own notes, shows its source, and says "I don't know" when the notes don't cover it.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-6.4.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p class="callout">Everything here is free and needs no API key. The language model downloads once, about 1 GB. In Colab, choose Runtime &gt; Change runtime type &gt; T4 GPU to make it faster.</p><p><strong>Step 1: Your notes.</strong> Each note is one small chunk. Later, replace these with your own subject.</p>
+<pre class="py"><code>notes = [
+    <span class="st">&quot;Ohm&#x27;s law: voltage equals current times resistance, V = I x R. Resistance is measured in ohms.&quot;</span>,
+    <span class="st">&quot;A transformer changes AC voltage using two coils. A step-up transformer has more turns on the secondary coil.&quot;</span>,
+    <span class="st">&quot;Overfitting means a model memorises the training data and fails on new data. Fixes: more data, a simpler model, or early stopping.&quot;</span>,
+    <span class="st">&quot;Precision is the share of predicted positives that are correct. Recall is the share of real positives that were found.&quot;</span>,
+    <span class="st">&quot;A PLC reads inputs, runs the program, then updates outputs. This loop is called the scan cycle.&quot;</span>,
+    <span class="st">&quot;K-means groups data into K clusters. The elbow method helps to choose K.&quot;</span>,
+    <span class="st">&quot;The internal exam is on 12 March and covers units 1 to 3. The lab record must be submitted on 5 March.&quot;</span>,
+]
+<span class="fn">print</span>(<span class="fn">len</span>(notes), <span class="st">&quot;notes loaded&quot;</span>)</code></pre><pre class="out">7 notes loaded</pre>
+<p><strong>Step 2: The search.</strong> This turns every note into numbers, then finds the notes closest to the question. It is the "R" in RAG: <em>retrieval</em>.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> TfidfVectorizer
+<span class="kw">from</span> sklearn.metrics.pairwise <span class="kw">import</span> cosine_similarity
+
+vec = <span class="fn">TfidfVectorizer</span>(stop_words=<span class="st">&quot;english&quot;</span>, ngram_range=(<span class="nu">1</span>, <span class="nu">2</span>), sublinear_tf=<span class="kw">True</span>)
+note_vectors = vec.<span class="fn">fit_transform</span>(notes)
+
+<span class="kw">def</span> <span class="fn">search</span>(question, k=<span class="nu">2</span>):
+    scores = <span class="fn">cosine_similarity</span>(vec.<span class="fn">transform</span>([question]), note_vectors)[<span class="nu">0</span>]
+    top = scores.<span class="fn">argsort</span>()[::-<span class="nu">1</span>][:k]
+    <span class="kw">return</span> [(<span class="fn">round</span>(<span class="fn">float</span>(scores[i]), <span class="nu">2</span>), notes[i]) <span class="kw">for</span> i <span class="kw">in</span> top <span class="kw">if</span> scores[i] &gt; <span class="nu">0.1</span>]
+
+<span class="kw">for</span> q <span class="kw">in</span> [<span class="st">&quot;When is the internal exam?&quot;</span>, <span class="st">&quot;What is overfitting?&quot;</span>, <span class="st">&quot;Who won the cricket match?&quot;</span>]:
+    <span class="fn">print</span>(q)
+    <span class="fn">print</span>(<span class="st">&quot;  &quot;</span>, <span class="fn">search</span>(q, k=<span class="nu">1</span>))</code></pre><pre class="out">When is the internal exam?
+   [(0.39, &#x27;The internal exam is on 12 March and covers units 1 to 3. The lab record must be submitted on 5 March.&#x27;)]
+What is overfitting?
+   [(0.18, &#x27;Overfitting means a model memorises the training data and fails on new data. Fixes: more data, a simpler model, or early stopping.&#x27;)]
+Who won the cricket match?
+   []</pre>
+<p>The cricket question found nothing. Remember that: it lets the bot say "I don't know" instead of making something up.</p>
+<p><strong>Step 3: The language model.</strong> Qwen2.5-0.5B is a small open model that runs on a normal computer.</p>
+<pre class="py"><code><span class="kw">from</span> transformers <span class="kw">import</span> pipeline
+
+llm = <span class="fn">pipeline</span>(<span class="st">&quot;text-generation&quot;</span>, model=<span class="st">&quot;Qwen/Qwen2.5-0.5B-Instruct&quot;</span>)
+
+<span class="kw">def</span> <span class="fn">ask_llm</span>(system, user):
+    chat = [{<span class="st">&quot;role&quot;</span>: <span class="st">&quot;system&quot;</span>, <span class="st">&quot;content&quot;</span>: system}, {<span class="st">&quot;role&quot;</span>: <span class="st">&quot;user&quot;</span>, <span class="st">&quot;content&quot;</span>: user}]
+    out = <span class="fn">llm</span>(chat, max_new_tokens=<span class="nu">80</span>, do_sample=<span class="kw">False</span>)
+    <span class="kw">return</span> out[<span class="nu">0</span>][<span class="st">&quot;generated_text&quot;</span>][-<span class="nu">1</span>][<span class="st">&quot;content&quot;</span>].<span class="fn">strip</span>()</code></pre>
+<p><strong>Step 4: Put it together.</strong> Search first. If nothing is found, stop. If something is found, give it to the model with a strict instruction.</p>
+<pre class="py"><code><span class="kw">def</span> <span class="fn">study_bot</span>(question):
+    found = <span class="fn">search</span>(question)
+    <span class="kw">if</span> <span class="kw">not</span> found:
+        <span class="kw">return</span> <span class="st">&quot;I don&#x27;t know. Your notes don&#x27;t cover this.&quot;</span>
+    context = <span class="st">&quot;\n&quot;</span>.<span class="fn">join</span>(text <span class="kw">for</span> score, text <span class="kw">in</span> found)
+    system = <span class="st">&quot;You are a study helper. Answer in one or two short sentences, using only the notes given.&quot;</span>
+    answer = <span class="fn">ask_llm</span>(system, <span class="st">f&quot;</span><span class="st">Notes:\n</span>{context}<span class="st">\n\nQuestion: </span>{question}<span class="st">&quot;</span>)
+    <span class="kw">return</span> answer + <span class="st">&quot;\n   Source: &quot;</span> + found[<span class="nu">0</span>][<span class="nu">1</span>][:<span class="nu">60</span>] + <span class="st">&quot;...&quot;</span>
+
+<span class="kw">for</span> q <span class="kw">in</span> [<span class="st">&quot;When is the internal exam?&quot;</span>,
+          <span class="st">&quot;What is overfitting and how do I fix it?&quot;</span>,
+          <span class="st">&quot;What does a PLC do in a scan cycle?&quot;</span>,
+          <span class="st">&quot;Who won the cricket match?&quot;</span>]:
+    <span class="fn">print</span>(<span class="st">&quot;You:&quot;</span>, q)
+    <span class="fn">print</span>(<span class="st">&quot;Bot:&quot;</span>, <span class="fn">study_bot</span>(q))
+    <span class="fn">print</span>()</code></pre><pre class="out">You: When is the internal exam?
+Bot: The internal exam is on 12 March.
+   Source: The internal exam is on 12 March and covers units 1 to 3. Th...
+
+You: What is overfitting and how do I fix it?
+Bot: Overfitting occurs when a model learns the noise in the training data rather than the underlying pattern. To fix it, increase the amount of data used for training, simplify the model, or implement early stopping.
+   Source: Overfitting means a model memorises the training data and fa...
+
+You: What does a PLC do in a scan cycle?
+Bot: A PLC performs input scanning and executes the program to update output values.
+   Source: A PLC reads inputs, runs the program, then updates outputs. ...
+
+You: Who won the cricket match?
+Bot: I don&#x27;t know. Your notes don&#x27;t cover this.</pre>
+<p><strong>Check every answer against its source.</strong> A small model can still get details wrong, even with the right note in front of it. That is why the bot shows its source.</p>
+<p><strong>Step 5: Chat with it.</strong> In your notebook, run this and type <code>stop</code> to finish:</p>
+<p><code>while (q := input("You: ")) != "stop": print("Bot:", study_bot(q))</code></p>
+<div class="turn"><b>Your turn 1</b><p>Ask the model the exam question <strong>without</strong> the notes: <code>ask_llm("You are a study helper.", "When is the internal exam?")</code>. Compare it with the RAG answer.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(<span class="fn">ask_llm</span>(<span class="st">&quot;You are a study helper.&quot;</span>, <span class="st">&quot;When is the internal exam?&quot;</span>))
+<span class="fn">print</span>(<span class="st">&quot;\nWithout your notes the model can&#x27;t know your exam date. It can only talk in general or guess.&quot;</span>)</code></pre><pre class="out">I&#x27;m sorry, but I need more context to provide an accurate answer. Could you please specify which subject or field of study you&#x27;re referring to for your internal exam? Additionally, what time zone and location are you in? This information will help me give you a more precise response.
+
+Without your notes the model can&#x27;t know your exam date. It can only talk in general or guess.</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Break the search: ask "What is the formula connecting volts and amps?" Does it find Ohm's law? Why not?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(<span class="fn">search</span>(<span class="st">&quot;What is the formula connecting volts and amps?&quot;</span>))
+<span class="fn">print</span>(<span class="st">&quot;This search matches exact words. The note says &#x27;voltage&#x27; and &#x27;current&#x27;, not &#x27;volts&#x27; and &#x27;amps&#x27;.&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;Real RAG systems use embeddings, which match meaning instead of spelling.&quot;</span>)</code></pre><pre class="out">[]
+This search matches exact words. The note says &#x27;voltage&#x27; and &#x27;current&#x27;, not &#x27;volts&#x27; and &#x27;amps&#x27;.
+Real RAG systems use embeddings, which match meaning instead of spelling.</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p>Add five notes from your own subject. Remember to run <code>note_vectors = vec.fit_transform(notes)</code> again. Then test ten questions: five that your notes answer and five that they don't. Record how many the bot handles correctly.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(<span class="st">&quot;&quot;&quot;Example score sheet
+Question                      In notes?   Bot answer OK?
+What is Ohm&#x27;s law?            yes         yes
+Who invented the PLC?         no          should say I don&#x27;t know
+Aim for: right answers with a source, and no invented answers.&quot;&quot;&quot;</span>)</code></pre><pre class="out">Example score sheet
+Question                      In notes?   Bot answer OK?
+What is Ohm&#x27;s law?            yes         yes
+Who invented the PLC?         no          should say I don&#x27;t know
+Aim for: right answers with a source, and no invented answers.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Module 6 in 60 seconds</h2>
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>Module 6 in 60 Seconds</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_6.5_Module_6_in_60_Seconds.jpg"><source src="videos/Lesson_6.5_Module_6_in_60_Seconds.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_6.5_Module_6_in_60_Seconds.mp4">Download it</a>.</video>
@@ -204,5 +339,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
 })();
 const cks=[...document.querySelectorAll('.ck')],cko=document.getElementById('ckOut');cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;cko.className='fbk show r';cko.innerHTML=n===cks.length?'<b>All five challenges done!</b> How many of the “research papers” were real?':'<b>'+n+' of '+cks.length+'</b> challenges done.';});
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

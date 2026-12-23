@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 7 min · Activities: 12 min</p>
   <p class="hook">Missing values, repeated records, wrong types and strange readings. Poor-quality data produces poor-quality results, so cleaning comes before any AI.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Find missing values with <code>df.isnull().sum()</code> and choose how to fix them</li><li>Remove duplicates and fix wrong data types</li><li>Use the IQR method to flag possible outliers, and investigate before deleting</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-3-3">Lab: Clean a messy machine log</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Cleaning Data: The Unglamorous Superpower</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_3.3_Cleaning_Data.jpg"><source src="videos/Lesson_3.3_Cleaning_Data.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.3_Cleaning_Data.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.3_Cleaning_Data.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -121,6 +157,98 @@ df[<span class="st">&quot;energy_kwh&quot;</span>] = pd.<span class="fn">to_nume
 <h3>Try it: is it an outlier?</h3><div class="act"><span class="lab">Explore</span><p class="q" style="margin-top:0">Type a monthly energy reading (kWh) and see where it falls for our campus data.</p>
 <div class="row"><input type="text" id="iqrIn" inputmode="numeric" placeholder="e.g. 30000" aria-label="Energy reading in kWh"><button type="button" id="iqrBtn">Check</button></div><div class="fbk" id="iqrOut" role="status"></div></div>
 <div class="remember"><b>Golden rule:</b> never remove an unusual value without understanding why it exists. And always document the changes you make.</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-3-3"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">Clean a messy machine log</span><span class="gl">Take a log with typing mistakes, missing values, duplicates and impossible readings, and make it safe to analyse.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-3.3.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>Data file: <a href="../data/messy_machines.csv" download>messy_machines.csv</a>. The notebook loads it for you.</p><p class="callout">This log is simulated, with the same faults you meet in real factory files.</p><p><strong>Step 1: Look before you touch.</strong> Load the file and count the problems.</p>
+<pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;messy_machines.csv&quot;</span>)
+<span class="fn">print</span>(df.shape)
+<span class="fn">print</span>(df.dtypes)
+<span class="fn">print</span>(df.<span class="fn">isnull</span>().<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="st">&quot;Duplicate rows:&quot;</span>, df.<span class="fn">duplicated</span>().<span class="fn">sum</span>())
+<span class="fn">print</span>(df[<span class="st">&quot;machine&quot;</span>].<span class="fn">unique</span>())</code></pre><pre class="out">(64, 4)
+machine           str
+date              str
+temp_c            str
+energy_kwh    float64
+dtype: object
+machine       0
+date          0
+temp_c        0
+energy_kwh    6
+dtype: int64
+Duplicate rows: 4
+&lt;StringArray&gt;
+[ &#x27;Drill&#x27;,  &#x27;Press&#x27;, &#x27; Lathe&#x27;,  &#x27;Lathe&#x27;,   &#x27;Mill&#x27;,  &#x27;DRILL&#x27;,  &#x27;LATHE&#x27;,
+  &#x27; Mill&#x27;, &#x27; Drill&#x27;, &#x27;press &#x27;, &#x27; Press&#x27;,   &#x27;MILL&#x27;, &#x27;lathe &#x27;,  &#x27;mill &#x27;]
+Length: 14, dtype: str</pre>
+<p>What to notice: there should be only 4 machine names, but there are many spellings. <code>temp_c</code> should be a number, but pandas read it as text, so something in that column is not a number.</p>
+<p><strong>Step 2: Remove duplicate rows.</strong></p>
+<pre class="py"><code>df = df.<span class="fn">drop_duplicates</span>()
+<span class="fn">print</span>(df.shape)</code></pre><pre class="out">(60, 4)</pre>
+<p><strong>Step 3: Fix the text.</strong> Remove extra spaces, then use one style of capitals.</p>
+<pre class="py"><code>df[<span class="st">&quot;machine&quot;</span>] = df[<span class="st">&quot;machine&quot;</span>].str.<span class="fn">strip</span>().str.<span class="fn">title</span>()
+<span class="fn">print</span>(df[<span class="st">&quot;machine&quot;</span>].<span class="fn">value_counts</span>())</code></pre><pre class="out">machine
+Drill    20
+Mill     15
+Press    14
+Lathe    11
+Name: count, dtype: int64</pre>
+<p><strong>Step 4: Turn text into numbers.</strong> <code>errors="coerce"</code> changes anything that isn't a number, like the word "error", into a missing value.</p>
+<pre class="py"><code>df[<span class="st">&quot;temp_c&quot;</span>] = pd.<span class="fn">to_numeric</span>(df[<span class="st">&quot;temp_c&quot;</span>], errors=<span class="st">&quot;coerce&quot;</span>)
+<span class="fn">print</span>(df.<span class="fn">isnull</span>().<span class="fn">sum</span>())</code></pre><pre class="out">machine       0
+date          0
+temp_c        3
+energy_kwh    6
+dtype: int64</pre>
+<p><strong>Step 5: Remove impossible energy values.</strong> Energy can't be negative, and a reading ten times the usual is a meter fault. Use the IQR method from this lesson.</p>
+<pre class="py"><code>q1, q3 = df[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">quantile</span>([<span class="nu">0.25</span>, <span class="nu">0.75</span>])
+iqr = q3 - q1
+low, high = q1 - <span class="nu">1.5</span> * iqr, q3 + <span class="nu">1.5</span> * iqr
+<span class="fn">print</span>(<span class="st">&quot;Keep values between&quot;</span>, <span class="fn">round</span>(low, <span class="nu">1</span>), <span class="st">&quot;and&quot;</span>, <span class="fn">round</span>(high, <span class="nu">1</span>))
+out = (df[<span class="st">&quot;energy_kwh&quot;</span>] &lt; low) | (df[<span class="st">&quot;energy_kwh&quot;</span>] &gt; high)
+<span class="fn">print</span>(df[out])
+df.loc[out, <span class="st">&quot;energy_kwh&quot;</span>] = <span class="kw">None</span></code></pre><pre class="out">Keep values between 89.0 and 185.4
+   machine        date  temp_c  energy_kwh
+8    Lathe  2026-01-12    67.3      1450.0
+59   Drill  2026-03-01    55.3       -20.0</pre>
+<p><strong>Step 6: Fill the gaps</strong> with the median of the <em>same machine</em>, because a lathe and a press don't use the same energy.</p>
+<pre class="py"><code><span class="kw">for</span> col <span class="kw">in</span> [<span class="st">&quot;temp_c&quot;</span>, <span class="st">&quot;energy_kwh&quot;</span>]:
+    df[col] = df[col].<span class="fn">fillna</span>(df.<span class="fn">groupby</span>(<span class="st">&quot;machine&quot;</span>)[col].<span class="fn">transform</span>(<span class="st">&quot;median&quot;</span>))
+<span class="fn">print</span>(df.<span class="fn">isnull</span>().<span class="fn">sum</span>().<span class="fn">sum</span>(), <span class="st">&quot;missing values left&quot;</span>)
+<span class="fn">print</span>(df.<span class="fn">describe</span>().<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">0 missing values left
+       temp_c  energy_kwh
+count    60.0        60.0
+mean     61.9       137.2
+std       5.0        15.5
+min      50.0       101.7
+25%      59.0       128.8
+50%      61.5       138.4
+75%      65.9       145.1
+max      74.0       180.4</pre>
+<div class="turn"><b>Your turn 1</b><p>Which machine used the most energy in total? Show all four, highest first.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(df.<span class="fn">groupby</span>(<span class="st">&quot;machine&quot;</span>)[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">sum</span>().<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>).<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">machine
+Drill    2797.1
+Mill     1983.6
+Press    1923.2
+Lathe    1530.7
+Name: energy_kwh, dtype: float64</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>How much did cleaning matter? Load the raw file again and compare the mean of <code>energy_kwh</code> before and after cleaning.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>raw = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;messy_machines.csv&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;Before:&quot;</span>, raw[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">1</span>))
+<span class="fn">print</span>(<span class="st">&quot;After :&quot;</span>, df[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">Before: 157.2
+After : 137.2</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p>Convert <code>date</code> to real dates with <code>pd.to_datetime</code>, add a <code>month</code> column, and find the average energy of each month.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>df[<span class="st">&quot;date&quot;</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="st">&quot;date&quot;</span>])
+df[<span class="st">&quot;month&quot;</span>] = df[<span class="st">&quot;date&quot;</span>].dt.month
+<span class="fn">print</span>(df.<span class="fn">groupby</span>(<span class="st">&quot;month&quot;</span>)[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">month
+1    136.7
+2    135.8
+3    148.1
+Name: energy_kwh, dtype: float64</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Diagnose the dirty data. Which problem is each one?</div><div class="mkey"><div><b>A</b> &nbsp;Missing value</div><div><b>B</b> &nbsp;Duplicate</div><div><b>C</b> &nbsp;Wrong data type</div><div><b>D</b> &nbsp;Possible outlier</div></div><div class="mrow"><b>1. Building C appears twice with identical values</b><select data-a="B" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Missing value</option><option value="B">B: Duplicate</option><option value="C">C: Wrong data type</option><option value="D">D: Possible outlier</option></select></div><div class="mrow"><b>2. Floor area of Building H is blank</b><select data-a="A" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Missing value</option><option value="B">B: Duplicate</option><option value="C">C: Wrong data type</option><option value="D">D: Possible outlier</option></select></div><div class="mrow"><b>3. energy_kwh for Building E says <code>"error"</code></b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Missing value</option><option value="B">B: Duplicate</option><option value="C">C: Wrong data type</option><option value="D">D: Possible outlier</option></select></div><div class="mrow"><b>4. A room sensor reads 999 °C</b><select data-a="D" aria-label="Match for item 4"><option value="">Choose…</option><option value="A">A: Missing value</option><option value="B">B: Duplicate</option><option value="C">C: Wrong data type</option><option value="D">D: Possible outlier</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> </div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="0"><span class="lab">Quick check</span><div class="q">Which command counts the missing values in each column?</div><div class="opts"><button type="button"><code>df.isnull().sum()</code></button><button type="button"><code>df.drop_duplicates()</code></button><button type="button"><code>df.describe()</code></button><button type="button"><code>df.head()</code></button></div><div class="ex" hidden> isnull() marks missing cells, and sum() counts them per column.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="0"><span class="lab">Quick check</span><div class="q">Building H's floor area is missing. The other areas are 1100, 900, 980, 650, 850, 720 and 1100. What does filling with the median give?</div><div class="opts"><button type="button">900</button><button type="button">850</button><button type="button">980</button><button type="button">1100</button></div><div class="ex" hidden> Sorted: 650, 720, 850, <b>900</b>, 980, 1100, 1100. The middle value is 900 m².</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">What does <code>errors="coerce"</code> do in <code>pd.to_numeric()</code>?</div><div class="opts"><button type="button">Deletes the whole column</button><button type="button">Turns invalid entries into missing values (NaN)</button><button type="button">Replaces errors with zero</button><button type="button">Stops the program</button></div><div class="ex" hidden> Then you handle those NaNs like any other missing value.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Calculate</span><div class="q">Q1 = 10, Q3 = 20. What is the upper limit for outliers?</div><div class="opts"><button type="button">20</button><button type="button">30</button><button type="button">35</button><button type="button">45</button></div><div class="ex" hidden> IQR = 10. Upper limit = 20 + 1.5 × 10 = 35.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a='[&quot;drop_duplicates()&quot;, &quot;drop_duplicates&quot;, &quot;df.drop_duplicates()&quot;]'><span class="lab">Fill in the blank</span><div class="q">The pandas method that removes repeated rows is ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> Duplicates inflate totals, so remove them before you add things up.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: finding the story in clean numbers.</p>
 <nav class="navl"><a href="lesson-3.2.html">← 3.2 NumPy and pandas</a><a href="lesson-3.4.html">3.4 Find the Story in the Numbers →</a></nav>
 </main>
@@ -194,5 +322,11 @@ document.getElementById('iqrBtn').onclick=()=>{const v=parseFloat(document.getEl
  o.innerHTML=out?'<b>'+v.toLocaleString('en-IN')+' kWh is outside the limits ('+lo.toLocaleString('en-IN')+' to '+hi.toLocaleString('en-IN')+').</b> Flag it as a potential outlier, then investigate: glitch or real event?':'<b>'+v.toLocaleString('en-IN')+' kWh is inside the limits.</b> Not an outlier by the IQR rule.';};
 document.getElementById('iqrIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('iqrBtn').click();});
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

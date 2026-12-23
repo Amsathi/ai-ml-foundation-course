@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read + do: 1.5 hours · Activities: 30 min</p>
   <p class="hook">Training a CNN from scratch needs millions of images. Transfer learning lets you borrow a genius. Then meet the transformer, the brain behind ChatGPT.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain transfer learning</li><li>Build a crack detector with Teachable Machine (no code)</li><li>Explain what attention does in a transformer</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lesson-5-5a">New lesson: RNN and LSTM for time series</a> (1 hour)</li><li><a href="#lab-5-5">Lab: Forecast electricity demand</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Shortcuts, Crack Detectors and Transformers</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_5.5_Shortcuts_Crack_Detectors_and_Transformers.jpg"><source src="videos/Lesson_5.5_Shortcuts_Crack_Detectors_and_Transformers.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_5.5_Shortcuts_Crack_Detectors_and_Transformers.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_5.5_Shortcuts_Crack_Detectors_and_Transformers.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -126,6 +162,152 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 <p style="font-size:.9em;margin-bottom:0">These attention weights are made up to show the idea. A real model learns them.</p></div>
 <h2>Quick check</h2>
 <div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Why is a CNN better for images than a plain network that treats every pixel separately?</div><div class="opts"><button type="button">It uses more electricity</button><button type="button">Its filters look at neighbouring pixels together and the same filter works anywhere in the image</button><button type="button">It doesn't need any training data</button><button type="button">It turns images into text first</button></div><div class="ex" hidden> Filters catch edges and shapes in small patches, and one filter finds a pattern wherever it appears.</div><div class="fbk" role="status"></div></div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lesson-5-5a"><summary><span class="tg"><b>New lesson</b>1 hour<i></i></span><span class="ttl">RNN and LSTM for time series</span><span class="gl">Understand how a network can remember what came before, so it can read data that arrives in order.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lesson-5.5a.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>A CNN looks at one picture at a time. But many engineering signals arrive <strong>in order</strong>: temperature every minute, electricity demand every half hour, words in a sentence. To understand the latest value, you must remember the earlier ones.</p>
+<h3>RNN: a network with a memory</h3>
+<p>A <strong>Recurrent Neural Network (RNN)</strong> reads one step at a time. At each step it mixes the new value with its memory of everything so far:</p>
+<p><em>new memory = mix(new value, old memory)</em></p>
+<p>The same small network is used again at every step, so it can read a sequence of any length.</p>
+<h3>The problem: it forgets</h3>
+<p>At every step the old memory gets squeezed a little. After 50 steps, almost nothing of step 1 is left. During training, the learning signal fades in the same way. This is the <strong>vanishing gradient</strong> problem.</p>
+<h3>LSTM: a memory with gates</h3>
+<p>An <strong>LSTM</strong> (Long Short-Term Memory) adds a separate memory line with three gates. Each gate is a number from 0 (closed) to 1 (open), and the network learns when to open each one.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>The question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forget gate</td>
+<td>How much of the old memory should I keep?</td>
+</tr>
+<tr>
+<td>Input gate</td>
+<td>How much of the new value should I write down?</td>
+</tr>
+<tr>
+<td>Output gate</td>
+<td>How much of my memory should I use right now?</td>
+</tr>
+</tbody>
+</table></div>
+<div class="act2"><span class="lab2">Explore</span><p class="q2">A machine overheats once, at step 1. How long does the network remember it?</p>
+<label>Forget gate (share of memory kept each step): <b id="lsV">0.70</b><input type="range" id="lsR" min="0.3" max="1" step="0.01" value="0.7"></label>
+<svg class="fig2" id="lsS" viewBox="0 0 400 170" role="img" aria-label="Memory left at each of 20 steps"></svg><p id="lsT" role="status"></p></div>
+<script>(()=>{const r=document.getElementById('lsR');function f(){const k=+r.value;let h='';for(let i=0;i<20;i++){const m=Math.pow(k,i);h+=`<rect x="${12+i*19}" y="${140-120*m}" width="14" height="${120*m+1}" rx="2" fill="${m>.1?'#1f77b4':'#9aa0a6'}"/>`;}
+h+='<text x="12" y="160" font-size="12" fill="currentColor">step 1</text><text x="345" y="160" font-size="12" fill="currentColor">step 20</text>';document.getElementById('lsS').innerHTML=h;document.getElementById('lsV').textContent=k.toFixed(2);const e=100*Math.pow(k,19);
+document.getElementById('lsT').innerHTML='Memory left at step 20: <b>'+(e<.1?'under 0.1':e.toFixed(1))+'%</b>. '+(k>.97?'With the gate almost fully open, the network remembers for a long time. An LSTM can learn to do this.':'The early event fades away, like in a simple RNN.');}
+r.addEventListener('input',f);f();})()</script>
+<h3>Turn a series into training examples</h3>
+<p>A network needs pairs of input and answer. Slide a window along the series: the last few values are the input, and the next value is the answer.</p>
+<pre class="py"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+series = np.<span class="fn">array</span>([<span class="nu">20</span>, <span class="nu">22</span>, <span class="nu">25</span>, <span class="nu">27</span>, <span class="nu">30</span>, <span class="nu">33</span>, <span class="nu">35</span>])
+window = <span class="nu">3</span>
+X = np.<span class="fn">array</span>([series[i:i + window] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(series) - window)])
+y = series[window:]
+<span class="kw">for</span> a, b <span class="kw">in</span> <span class="fn">zip</span>(X, y):
+    <span class="fn">print</span>(a, <span class="st">&quot;-&gt;&quot;</span>, b)
+<span class="fn">print</span>(<span class="st">&quot;LSTM input shape (examples, steps, features):&quot;</span>, X[..., <span class="kw">None</span>].shape)</code></pre><pre class="out">[20 22 25] -&gt; 27
+[22 25 27] -&gt; 30
+[25 27 30] -&gt; 33
+[27 30 33] -&gt; 35
+LSTM input shape (examples, steps, features): (4, 3, 1)</pre>
+<h3>The code</h3>
+<pre class="py"><code><span class="kw">from</span> tensorflow <span class="kw">import</span> keras
+
+model = keras.<span class="fn">Sequential</span>([
+    keras.<span class="fn">Input</span>(shape=(window, <span class="nu">1</span>)),
+    keras.layers.<span class="fn">LSTM</span>(<span class="nu">16</span>),
+    keras.layers.<span class="fn">Dense</span>(<span class="nu">1</span>),
+])
+<span class="fn">print</span>(<span class="st">&quot;Numbers to learn:&quot;</span>, model.<span class="fn">count_params</span>())</code></pre><pre class="out">Numbers to learn: 1169</pre>
+<p><strong>And transformers?</strong> They read all steps at once and use attention to pick what matters. That makes them stronger for language. LSTMs are smaller, and are still useful for sensor data and small devices.</p>
+<div class="qq" data-a="1"><p class="q2">You forecast demand for the next hour. How should you split the data?</p><button type="button">Shuffle all rows, then split</button><button type="button">Train on the earlier dates, test on the latest dates</button><button type="button">Train on the latest dates, test on the earlier dates</button><p class="why" hidden>In real life you never have data from the future. A random split would let the model peek at it.</p></div>
+<div class="qq" data-a="0"><p class="q2">Which gate decides how much old memory to keep?</p><button type="button">Forget gate</button><button type="button">Input gate</button><button type="button">Output gate</button><p class="why" hidden>A forget gate close to 1 keeps the memory. Close to 0 wipes it.</p></div>
+<div class="turn"><b>Your turn 1</b><p>Change <code>window</code> to 4. How many training pairs do you get from the 7 values, and why fewer than before?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>window = <span class="nu">4</span>
+X = np.<span class="fn">array</span>([series[i:i + window] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(series) - window)])
+<span class="fn">print</span>(<span class="fn">len</span>(X), <span class="st">&quot;pairs. A longer window uses up more values before the first answer.&quot;</span>)</code></pre><pre class="out">3 pairs. A longer window uses up more values before the first answer.</pre></details></div>
+</div></details>
+<details class="add" id="lab-5-5"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">Forecast electricity demand</span><span class="gl">Predict the next half hour of a country's electricity demand with an LSTM, and check that it beats two simple guesses.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-5.5.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>Data file: <a href="../data/electricity_demand.csv" download>electricity_demand.csv</a>. The notebook loads it for you.</p><p class="callout">Real data: electricity demand in England and Wales every 30 minutes, 5 June to 27 August 2000 (Taylor, 2003). Your numbers will differ slightly from these.</p><pre class="py"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;electricity_demand.csv&quot;</span>, parse_dates=[<span class="st">&quot;time&quot;</span>])
+<span class="fn">print</span>(df.shape)
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">9</span>, <span class="nu">3.2</span>))
+plt.<span class="fn">plot</span>(df[<span class="st">&quot;time&quot;</span>][:<span class="nu">48</span> * <span class="nu">14</span>], df[<span class="st">&quot;demand_mw&quot;</span>][:<span class="nu">48</span> * <span class="nu">14</span>])
+plt.<span class="fn">title</span>(<span class="st">&quot;Two weeks of electricity demand&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Demand (MW)&quot;</span>)
+plt.<span class="fn">xticks</span>(rotation=<span class="nu">30</span>)
+plt.<span class="fn">show</span>()</code></pre><pre class="out">(4032, 2)</pre><img class="plot" loading="lazy" src="images/lab-5.5-1.png" alt="Chart: Two weeks of electricity demand">
+<p>You can see each day as a wave, and weekends as lower waves. One day is 48 readings.</p>
+<p><strong>Step 1: Split by time, never randomly.</strong> We train on the past and test on the last two weeks. A random split would let the model see the future.</p>
+<pre class="py"><code>y = df[<span class="st">&quot;demand_mw&quot;</span>].<span class="fn">to_numpy</span>(dtype=<span class="st">&quot;float32&quot;</span>)
+cut = <span class="fn">len</span>(y) - <span class="nu">48</span> * <span class="nu">14</span>
+mean, std = y[:cut].<span class="fn">mean</span>(), y[:cut].<span class="fn">std</span>()     <span class="cm"># from training data only</span>
+z = (y - mean) / std
+
+W = <span class="nu">48</span>                                        <span class="cm"># look back one day</span>
+X = np.<span class="fn">array</span>([z[i - W:i] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(W, <span class="fn">len</span>(z))])[..., <span class="kw">None</span>]
+t = z[W:]
+X_train, X_test = X[:cut - W], X[cut - W:]
+t_train, t_test = t[:cut - W], t[cut - W:]
+<span class="fn">print</span>(X_train.shape, X_test.shape)</code></pre><pre class="out">(3312, 48, 1) (672, 48, 1)</pre>
+<p><strong>Step 2: Two simple guesses to beat.</strong> "Same as 30 minutes ago" and "same as this time yesterday".</p>
+<pre class="py"><code>real = y[cut:]
+<span class="kw">def</span> <span class="fn">error</span>(p):
+    <span class="kw">return</span> <span class="fn">round</span>(<span class="fn">float</span>(np.<span class="fn">mean</span>(np.<span class="fn">abs</span>(real - p))))
+
+<span class="fn">print</span>(<span class="st">&quot;Same as last half hour: &quot;</span>, <span class="fn">error</span>(y[cut - <span class="nu">1</span>:-<span class="nu">1</span>]), <span class="st">&quot;MW&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;Same as yesterday:      &quot;</span>, <span class="fn">error</span>(y[cut - <span class="nu">48</span>:-<span class="nu">48</span>]), <span class="st">&quot;MW&quot;</span>)</code></pre><pre class="out">Same as last half hour:  652 MW
+Same as yesterday:       1923 MW</pre>
+<p><strong>Step 3: Train the LSTM.</strong> It reads 48 values in order and keeps a memory of what matters.</p>
+<pre class="py"><code><span class="kw">from</span> tensorflow <span class="kw">import</span> keras
+
+keras.utils.<span class="fn">set_random_seed</span>(<span class="nu">42</span>)
+model = keras.<span class="fn">Sequential</span>([
+    keras.<span class="fn">Input</span>(shape=(W, <span class="nu">1</span>)),
+    keras.layers.<span class="fn">LSTM</span>(<span class="nu">32</span>),
+    keras.layers.<span class="fn">Dense</span>(<span class="nu">1</span>),
+])
+model.<span class="fn">compile</span>(optimizer=keras.optimizers.<span class="fn">Adam</span>(<span class="nu">0.005</span>), loss=<span class="st">&quot;mse&quot;</span>)
+model.<span class="fn">fit</span>(X_train, t_train, epochs=<span class="nu">20</span>, batch_size=<span class="nu">64</span>, verbose=<span class="nu">0</span>)
+pred = model.<span class="fn">predict</span>(X_test, verbose=<span class="nu">0</span>)[:, <span class="nu">0</span>] * std + mean
+<span class="fn">print</span>(<span class="st">&quot;LSTM error:&quot;</span>, <span class="fn">error</span>(pred), <span class="st">&quot;MW&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;That is&quot;</span>, <span class="fn">round</span>(<span class="nu">100</span> * <span class="fn">error</span>(pred) / real.<span class="fn">mean</span>(), <span class="nu">1</span>), <span class="st">&quot;% of average demand&quot;</span>)</code></pre><pre class="out">LSTM error: 230 MW
+That is 0.8 % of average demand</pre>
+<pre class="py"><code>plt.<span class="fn">figure</span>(figsize=(<span class="nu">9</span>, <span class="nu">3.2</span>))
+plt.<span class="fn">plot</span>(df[<span class="st">&quot;time&quot;</span>][cut:cut + <span class="nu">144</span>], real[:<span class="nu">144</span>], label=<span class="st">&quot;Real&quot;</span>)
+plt.<span class="fn">plot</span>(df[<span class="st">&quot;time&quot;</span>][cut:cut + <span class="nu">144</span>], pred[:<span class="nu">144</span>], <span class="st">&quot;--&quot;</span>, label=<span class="st">&quot;LSTM forecast&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Forecast for three unseen days&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Demand (MW)&quot;</span>)
+plt.<span class="fn">xticks</span>(rotation=<span class="nu">30</span>)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-5.5-2.png" alt="Chart: Forecast for three unseen days">
+<div class="turn"><b>Your turn 1</b><p>At what time of day is the model worst? Group the absolute error by hour.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>hour = df[<span class="st">&quot;time&quot;</span>][cut:].dt.hour.<span class="fn">to_numpy</span>()
+err = pd.<span class="fn">Series</span>(np.<span class="fn">abs</span>(real - pred)).<span class="fn">groupby</span>(hour).<span class="fn">mean</span>()
+<span class="fn">print</span>(err.<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>).<span class="fn">head</span>(<span class="nu">3</span>).<span class="fn">round</span>(<span class="nu">0</span>))</code></pre><pre class="out">20    709.0
+21    544.0
+6     411.0
+dtype: float32</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Is an LSTM really needed? Train a plain <code>LinearRegression</code> on the same 48 values (<code>X_train[..., 0]</code>) and compare.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+lin = <span class="fn">LinearRegression</span>().<span class="fn">fit</span>(X_train[..., <span class="nu">0</span>], t_train)
+<span class="fn">print</span>(<span class="st">&quot;Linear regression error:&quot;</span>, <span class="fn">error</span>(lin.<span class="fn">predict</span>(X_test[..., <span class="nu">0</span>]) * std + mean), <span class="st">&quot;MW&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;LSTM error:             &quot;</span>, <span class="fn">error</span>(pred), <span class="st">&quot;MW&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;Always try the simple model too. Use the bigger one only if it earns its place.&quot;</span>)</code></pre><pre class="out">Linear regression error: 227 MW
+LSTM error:              230 MW
+Always try the simple model too. Use the bigger one only if it earns its place.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>In your SMC AIT-400 lab (3 hours)</h2>
 <p>Deep learning on real factory hardware:</p>
 <ul><li>The trainer's camera identifies objects with a built-in deep-learning model; you read its confidence scores.</li><li>Quality validation: it classifies pieces as valid or faulty.</li><li>You capture new images and retrain or adjust the model.</li><li>You'll see for yourself how lighting and image variety change accuracy.</li></ul>
@@ -214,5 +396,11 @@ const aw=document.getElementById('atW');AW.forEach((w,i)=>{const b=document.crea
 function ashow(i){[...aw.children].forEach((b,k)=>b.style.outline=k===i?'3px solid #e0b000':'none');document.getElementById('atBars').innerHTML=AW.map((w,k)=>'<div style="display:grid;grid-template-columns:90px 1fr 46px;gap:8px;align-items:center;margin:3px 0"><span>'+w+'</span><span style="height:14px;border-radius:7px;background:#8883"><i style="display:block;height:100%;border-radius:7px;width:'+Math.round(AT[i][k]*100/0.62)+'%;max-width:100%;background:'+(k===1?'#e0b000':'#7aa2ff')+'"></i></span><span>'+Math.round(AT[i][k]*100)+'%</span></div>').join('');document.getElementById('atOut').innerHTML=AN[i];}
 ashow(5);
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

@@ -242,6 +242,41 @@ svg .t{font:600 12px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}svg .
 @media(max-width:760px){.pnh,.pf{grid-template-columns:minmax(0,1fr)}.flow5{grid-template-columns:minmax(0,1fr)}.labs{grid-template-columns:minmax(0,1fr)}.nobel{grid-template-columns:minmax(0,1fr)}.nobel svg{max-width:180px}}
 .gd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.gd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -255,6 +290,7 @@ svg .t{font:600 12px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}svg .
   </figure>
 
   <p class="hook">AI isn't just a Computer Science thing. Here's what it's doing in your branch right now.</p>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#case-study">Case study: Five uses of AI in your branch</a> (1.5 hours)</li></ul></div><!-- /more -->
   <p><b>Find yours first, then read at least two others.</b></p>
   <div class="tabs" role="tablist" aria-label="Engineering branches"><button type="button" role="tab" id="t-civil" aria-controls="p-civil" aria-selected="true" tabindex="0"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22h28M5 22V14M27 22V14M2 14c5-6 23-6 28 0M10 22v-6M16 22v-7M22 22v-6"/></svg></span><span>Civil</span></button><button type="button" role="tab" id="t-mech" aria-controls="p-mech" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/><circle cx="16" cy="16" r="9"/></svg></span><span>Mechanical</span></button><button type="button" role="tab" id="t-elec" aria-controls="p-elec" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg></span><span>Electrical</span></button><button type="button" role="tab" id="t-ece" aria-controls="p-ece" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2"/><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4"/></svg></span><span>Electronics</span></button><button type="button" role="tab" id="t-cs" aria-controls="p-cs" aria-selected="false" tabindex="-1"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M10 28h12M16 23v5M11 11l-3 3 3 3M21 11l3 3-3 3M17 10l-2 8"/></svg></span><span>Computer Science</span></button></div>
   <div class="panels"><section class="pn" role="tabpanel" id="p-civil" aria-labelledby="t-civil" >
@@ -297,7 +333,18 @@ svg .t{font:600 12px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}svg .
   <p>You'll see this for real.</p>
   <ul class="labs"><li><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="2"/><path d="M9 9h14M9 14h4M15 14h4M9 19h4M15 19h4M21 14v6"/></svg></span><div><b>Schneider Electric Automation Lab</b><span>Program a real PLC and an operator screen.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4.5"/></svg></span><div><b>SMC AIT-400 AI Lab</b><span>Watch AI vision and predictive maintenance run on industrial hardware.</span></div></li><li><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24h15a6 6 0 000-12 8 8 0 00-15.5 2A5 5 0 009 24z"/></svg></span><div><b>IICT GmbH Online Lab</b><span>Connect devices, stream data and run Edge AI.</span></div></li></ul>
 
-  <h2>Quick check</h2>
+  <!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="case-study"><summary><span class="tg"><b>Case study</b>1.5 hours<i></i></span><span class="ttl">Five uses of AI in your branch</span><span class="gl">Research five real examples, check your sources, and present the best one.</span></summary><div class="in">
+<p>Find <b>five real uses of AI in your own branch</b>, then present the best one to your class. This is good practice for your capstone project.</p>
+<ol><li><b>Search (40 min):</b> find five uses. Good places to look: company websites, news, your professors, and the branch cases on this page.</li><li><b>Check (15 min):</b> every use needs a source. If you asked an AI tool for ideas, find a second source that proves each one is real.</li><li><b>Choose (5 min):</b> pick the one you can explain best.</li><li><b>Present (30 min):</b> prepare a 3-minute talk: problem, AI fix, data, and one risk.</li></ol><p>Your answers are saved on this device only.</p><div id="csF"><fieldset class="cs"><legend><b>Use 1</b></legend><label for="cs1where">Where is AI used? (one place, product or company)</label><input type="text" id="cs1where"><label for="cs1prob">What problem did it solve?</label><textarea id="cs1prob" rows="2"></textarea><label for="cs1fix">What does the AI predict, detect or create?</label><textarea id="cs1fix" rows="2"></textarea><label for="cs1data">What data does it learn from?</label><input type="text" id="cs1data"><label for="cs1src">Where did you read this? (link or book)</label><input type="text" id="cs1src"></fieldset><fieldset class="cs"><legend><b>Use 2</b></legend><label for="cs2where">Where is AI used? (one place, product or company)</label><input type="text" id="cs2where"><label for="cs2prob">What problem did it solve?</label><textarea id="cs2prob" rows="2"></textarea><label for="cs2fix">What does the AI predict, detect or create?</label><textarea id="cs2fix" rows="2"></textarea><label for="cs2data">What data does it learn from?</label><input type="text" id="cs2data"><label for="cs2src">Where did you read this? (link or book)</label><input type="text" id="cs2src"></fieldset><fieldset class="cs"><legend><b>Use 3</b></legend><label for="cs3where">Where is AI used? (one place, product or company)</label><input type="text" id="cs3where"><label for="cs3prob">What problem did it solve?</label><textarea id="cs3prob" rows="2"></textarea><label for="cs3fix">What does the AI predict, detect or create?</label><textarea id="cs3fix" rows="2"></textarea><label for="cs3data">What data does it learn from?</label><input type="text" id="cs3data"><label for="cs3src">Where did you read this? (link or book)</label><input type="text" id="cs3src"></fieldset><fieldset class="cs"><legend><b>Use 4</b></legend><label for="cs4where">Where is AI used? (one place, product or company)</label><input type="text" id="cs4where"><label for="cs4prob">What problem did it solve?</label><textarea id="cs4prob" rows="2"></textarea><label for="cs4fix">What does the AI predict, detect or create?</label><textarea id="cs4fix" rows="2"></textarea><label for="cs4data">What data does it learn from?</label><input type="text" id="cs4data"><label for="cs4src">Where did you read this? (link or book)</label><input type="text" id="cs4src"></fieldset><fieldset class="cs"><legend><b>Use 5</b></legend><label for="cs5where">Where is AI used? (one place, product or company)</label><input type="text" id="cs5where"><label for="cs5prob">What problem did it solve?</label><textarea id="cs5prob" rows="2"></textarea><label for="cs5fix">What does the AI predict, detect or create?</label><textarea id="cs5fix" rows="2"></textarea><label for="cs5data">What data does it learn from?</label><input type="text" id="cs5data"><label for="cs5src">Where did you read this? (link or book)</label><input type="text" id="cs5src"></fieldset></div><button type="button" id="csC">Copy my case study</button> <span id="csM" role="status"></span>
+<h3>How it is marked (20 marks)</h3><div class="tscroll"><table><thead><tr><th>What</th><th>Marks</th><th>Full marks means</th></tr></thead><tbody><tr><td>Five uses</td><td>5</td><td>All five are real and from your branch</td></tr><tr><td>Explanation</td><td>5</td><td>Problem, AI fix and data are clear for each</td></tr><tr><td>Sources</td><td>4</td><td>Every use has a source that opens and agrees</td></tr><tr><td>Talk</td><td>4</td><td>Clear, within 3 minutes, no reading from slides</td></tr><tr><td>Risk</td><td>2</td><td>One honest risk or limit, such as bias or privacy</td></tr></tbody></table></div>
+<script>(()=>{const K='mentric-m1-case',f=document.getElementById('csF'),e=[...f.querySelectorAll('input,textarea')],m=document.getElementById('csM');let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
+e.forEach(i=>{i.value=d[i.id]||'';i.addEventListener('input',()=>{d[i.id]=i.value;try{localStorage.setItem(K,JSON.stringify(d))}catch(x){}});});
+document.getElementById('csC').addEventListener('click',async()=>{const t=[...f.querySelectorAll('fieldset')].map((s,n)=>'USE '+(n+1)+'\n'+[...s.querySelectorAll('label')].map(l=>l.textContent+'\n  '+(document.getElementById(l.htmlFor).value||'-')).join('\n')).join('\n\n');
+try{await navigator.clipboard.writeText(t);m.textContent='Copied. Paste it into a document or an email.';}catch(x){m.textContent='Copying is blocked here. Select the text below.';let p=document.getElementById('csP');if(!p){p=document.createElement('textarea');p.id='csP';p.rows=8;p.style.width='100%';p.readOnly=true;m.after(p);}p.value=t;p.select();}});})()</script>
+</div></details>
+</section><!-- /more -->
+<h2>Quick check</h2>
   <div class="qc">
     <label id="qb">Pick your branch.</label>
     <div class="chips" id="qchips" role="group" aria-labelledby="qb"><button type="button" data-k="Civil" aria-pressed="false">Civil</button><button type="button" data-k="Mechanical" aria-pressed="false">Mechanical</button><button type="button" data-k="Electrical" aria-pressed="false">Electrical</button><button type="button" data-k="Electronics" aria-pressed="false">Electronics</button><button type="button" data-k="Computer Science" aria-pressed="false">Computer Science</button><button type="button" data-k="Other" aria-pressed="false">Other</button></div>
@@ -370,5 +417,11 @@ if(vid){vid.addEventListener('play',()=>{stop();show()});
   ['pause','ended'].forEach(ev=>vid.addEventListener(ev,()=>{if(want)start();show()}));}
 }
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

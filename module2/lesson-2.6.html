@@ -116,6 +116,41 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
 .colab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:6px 0}
 #best{font-size:16px;margin-top:6px}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -124,6 +159,7 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
   <p class="meta">Read + code: 1 hour · 1 video · live Python</p>
   <p class="hook">Real data is messy and every programmer sees red errors daily. Learn to survive bad data with try / except, and decode any error in seconds.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain what a CSV file is</li><li>Use <code>try / except</code> to survive bad data</li><li>Read the last line of an error and name the 7 common errors</li><li>Fix real bugs on your own</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#practice">Practice: Practice problems 27 to 30</a> (about 32 min)</li></ul></div><!-- /more -->
 <div class="callout"><b>Live Python on this page.</b> The dark boxes marked <i>Try it live</i> run real Python in your browser. Edit the code and press <b>Run</b> (or Shift + Enter). The first run downloads Python once (about 13 MB), so give it a few seconds. You can also practise everything in <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>.</div>
 <h2>Survive messy data, decode any error</h2>
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Files, Errors and Debugging</p>
@@ -167,6 +203,47 @@ material = &quot;Steel&quot;
 print(f&quot;{material}: {density[material]}&quot;)</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div>
 <div class="callout"><b>Pro move:</b> paste the error into a GenAI chatbot and ask, <i>"Explain this error in simple words."</i> Then fix it yourself so you actually learn.</div>
 <div id="final" hidden class="remember">You scored <b></b>. Red errors don't scare you anymore! Next up: the mini-project.</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="practice"><summary><span class="tg"><b>Practice</b>about 32 min<i></i></span><span class="ttl">Practice problems 27 to 30</span><span class="gl">4 problems on this lesson: 4 hard. There are 30 across Module 2.</span></summary><div class="in">
+<p>Write your code in the box and press <b>Run</b>. Your output is checked for you. Try for at least five minutes before you open a solution.</p><h3><span class="lv">Hard</span>27. Survive bad data</h3><div class="run" data-check="[&quot;^30(\\.0)?$&quot;]"><div class="task">Add up only the values that are real numbers and print the total. Use <code>try / except</code>.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:110px">data = [&quot;12.5&quot;, &quot;error&quot;, &quot;7.5&quot;, &quot;&quot;, &quot;10&quot;]
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>data = [<span class="st">&quot;12.5&quot;</span>, <span class="st">&quot;error&quot;</span>, <span class="st">&quot;7.5&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="st">&quot;10&quot;</span>]
+total = <span class="nu">0</span>
+<span class="kw">for</span> d <span class="kw">in</span> data:
+    <span class="kw">try</span>:
+        total += <span class="fn">float</span>(d)
+    <span class="kw">except</span> ValueError:
+        <span class="kw">continue</span>
+<span class="fn">print</span>(total)</code></pre></details><h3><span class="lv">Hard</span>28. Safe division</h3><div class="run" data-check="[&quot;^2\\.5$&quot;, &quot;^cannot divide by zero$&quot;]"><div class="task">Write <code>safe_divide(a, b)</code> that returns the answer, or the text <code>cannot divide by zero</code>. Print the result for (10, 4) and (10, 0).</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:110px"></textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">def</span> <span class="fn">safe_divide</span>(a, b):
+    <span class="kw">try</span>:
+        <span class="kw">return</span> a / b
+    <span class="kw">except</span> ZeroDivisionError:
+        <span class="kw">return</span> <span class="st">&quot;cannot divide by zero&quot;</span>
+
+<span class="fn">print</span>(<span class="fn">safe_divide</span>(<span class="nu">10</span>, <span class="nu">4</span>))
+<span class="fn">print</span>(<span class="fn">safe_divide</span>(<span class="nu">10</span>, <span class="nu">0</span>))</code></pre></details><h3><span class="lv">Hard</span>29. Log file</h3><div class="run" data-check="[&quot;^3$&quot;]"><div class="task">Count how many lines in the log contain <code>ERROR</code>, and print the count.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:182px">with open(&quot;log.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;OK start\nERROR temp high\nOK running\nERROR door open\nERROR stop\n&quot;)
+
+# read the file back and count
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">with</span> <span class="fn">open</span>(<span class="st">&quot;log.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(<span class="st">&quot;OK start\nERROR temp high\nOK running\nERROR door open\nERROR stop\n&quot;</span>)
+
+count = <span class="nu">0</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">&quot;log.txt&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        <span class="kw">if</span> <span class="st">&quot;ERROR&quot;</span> <span class="kw">in</span> line:
+            count += <span class="nu">1</span>
+<span class="fn">print</span>(count)</code></pre></details><h3><span class="lv">Hard</span>30. Three bugs</h3><div class="run" data-check="[&quot;^Average: 20\\.0$&quot;]"><div class="task">This program should print <code>Average: 20.0</code>. It has three bugs. Find and fix them all.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:208px">values = [&quot;10&quot;, &quot;20&quot;, &quot;30&quot;]
+total = 0
+for v in values
+    total += v
+print(&quot;Average:&quot;, total / len(value))
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>values = [<span class="st">&quot;10&quot;</span>, <span class="st">&quot;20&quot;</span>, <span class="st">&quot;30&quot;</span>]
+total = <span class="nu">0</span>
+<span class="kw">for</span> v <span class="kw">in</span> values:              <span class="cm"># 1. missing colon</span>
+    total += <span class="fn">float</span>(v)          <span class="cm"># 2. text must become a number</span>
+<span class="fn">print</span>(<span class="st">&quot;Average:&quot;</span>, total / <span class="fn">len</span>(values))   <span class="cm"># 3. value -&gt; values</span></code></pre></details>
+</div></details>
+</section><!-- /more -->
 <nav class="navl"><a href="lesson-2.5.html">← 2.5 Lists and Dictionaries</a><a href="lesson-2.7.html">2.7 Mini-Project and Summary →</a></nav>
 </main>
 <button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
@@ -249,6 +326,7 @@ def __m2_run(src):
         exec(code, ns)
     finally:
         sys.settrace(None)
+        sys.stdout.flush()
 `);res(py);},rej);
     s.onerror=()=>rej(new Error('Could not download Python'));document.head.appendChild(s);});
   return pyP;
@@ -326,4 +404,10 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body></html>

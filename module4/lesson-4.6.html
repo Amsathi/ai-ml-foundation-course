@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 7 min · Activities: 12 min</p>
   <p class="hook">10,000 homes, smart-meter readings, and no labels. Can ML find groups of similar users, and spot the readings that look wrong?</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain the K-means steps</li><li>Choose K with the elbow method</li><li>Explain anomaly detection and where it's used</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-4-6a">Lab: Group customers with K-means</a> (1 hour)</li><li><a href="#lab-4-6b">Project: Compare 4 models on one dataset</a> (2 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Finding Groups and Weird Stuff</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_4.6_Finding_Groups_and_Weird_Stuff.jpg"><source src="videos/Lesson_4.6_Finding_Groups_and_Weird_Stuff.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_4.6_Finding_Groups_and_Weird_Stuff.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_4.6_Finding_Groups_and_Weird_Stuff.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -122,6 +158,153 @@ groups = km.<span class="fn">fit_predict</span>(X)        <span class="cm"># a g
 <div class="grid"><div class="tile"><span class="e">🏭</span><b>Factory</b><span>Unusual motor vibration pattern</span></div><div class="tile"><span class="e">🏦</span><b>Banking</b><span>Unusual transaction: possible fraud</span></div><div class="tile"><span class="e">🛡️</span><b>Cybersecurity</b><span>Unexpected network traffic</span></div></div>
 <p>Algorithms like <b>Isolation Forest</b> learn what normal looks like across many features and flag the unusual.</p>
 <div class="remember"><b>Remember:</b> an anomaly is not automatically a problem. It's a signal to investigate.</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-4-6a"><summary><span class="tg"><b>Lab</b>1 hour<i></i></span><span class="ttl">Group customers with K-means</span><span class="gl">Find natural groups among 200 shop customers, and turn each group into a decision the shop can act on.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-4.6a.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>Data file: <a href="../data/customers.csv" download>customers.csv</a>. The notebook loads it for you.</p><p class="callout">The customer data is simulated.</p><pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;customers.csv&quot;</span>)
+<span class="fn">print</span>(df.<span class="fn">describe</span>().<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">       customer_id  income_thousand  spending_score  visits_per_month
+count        200.0            200.0           200.0             200.0
+mean          99.5             59.9            50.5               5.1
+std           57.9             25.1            27.8               3.1
+min            0.0             18.0             1.0               1.0
+25%           49.8             37.0            24.0               2.0
+50%           99.5             61.5            63.5               4.5
+75%          149.2             83.0            74.2               8.0
+max          199.0            103.0            98.0              12.0</pre>
+<p><strong>Step 1: Scale.</strong> K-means measures distance. Without scaling, the column with the biggest numbers would decide everything. We leave out <code>customer_id</code>, because an ID number has no meaning.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+
+features = [<span class="st">&quot;income_thousand&quot;</span>, <span class="st">&quot;spending_score&quot;</span>, <span class="st">&quot;visits_per_month&quot;</span>]
+X = <span class="fn">StandardScaler</span>().<span class="fn">fit_transform</span>(df[features])</code></pre>
+<p><strong>Step 2: Choose K with the elbow.</strong></p>
+<pre class="py"><code><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+
+ks = <span class="fn">range</span>(<span class="nu">1</span>, <span class="nu">9</span>)
+scores = [<span class="fn">KMeans</span>(n_clusters=k, n_init=<span class="nu">10</span>, random_state=<span class="nu">42</span>).<span class="fn">fit</span>(X).inertia_ <span class="kw">for</span> k <span class="kw">in</span> ks]
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">7</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">plot</span>(ks, scores, <span class="st">&quot;o-&quot;</span>)
+plt.<span class="fn">xlabel</span>(<span class="st">&quot;Number of groups (K)&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Total distance to centres&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Elbow chart&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-4.6a-1.png" alt="Chart: Elbow chart">
+<p>The line drops fast until <strong>K = 4</strong>, then becomes almost flat. Four groups it is.</p>
+<p><strong>Step 3: Make the groups and describe them.</strong></p>
+<pre class="py"><code>df[<span class="st">&quot;group&quot;</span>] = <span class="fn">KMeans</span>(n_clusters=<span class="nu">4</span>, n_init=<span class="nu">10</span>, random_state=<span class="nu">42</span>).<span class="fn">fit_predict</span>(X)
+<span class="fn">print</span>(df.<span class="fn">groupby</span>(<span class="st">&quot;group&quot;</span>)[features].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">0</span>))
+<span class="fn">print</span>(df[<span class="st">&quot;group&quot;</span>].<span class="fn">value_counts</span>().<span class="fn">sort_index</span>())</code></pre><pre class="out">       income_thousand  spending_score  visits_per_month
+group                                                   
+0                 34.0            73.0               9.0
+1                 83.0            22.0               2.0
+2                 39.0            23.0               3.0
+3                 84.0            79.0               6.0
+group
+0    55
+1    50
+2    45
+3    50
+Name: count, dtype: int64</pre>
+<pre class="py"><code>plt.<span class="fn">figure</span>(figsize=(<span class="nu">7</span>, <span class="nu">4.5</span>))
+<span class="kw">for</span> g <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">4</span>):
+    d = df[df[<span class="st">&quot;group&quot;</span>] == g]
+    plt.<span class="fn">scatter</span>(d[<span class="st">&quot;income_thousand&quot;</span>], d[<span class="st">&quot;spending_score&quot;</span>], label=<span class="st">f&quot;</span><span class="st">Group </span>{g}<span class="st">&quot;</span>)
+plt.<span class="fn">xlabel</span>(<span class="st">&quot;Income (thousand per month)&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Spending score&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Four kinds of customer&quot;</span>)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-4.6a-2.png" alt="Chart: Four kinds of customer">
+<div class="turn"><b>Your turn 1</b><p>Give each group a name, such as "high income, low spending", and suggest one offer for each group.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>avg = df.<span class="fn">groupby</span>(<span class="st">&quot;group&quot;</span>)[features].<span class="fn">mean</span>()
+<span class="kw">for</span> g, r <span class="kw">in</span> avg.<span class="fn">iterrows</span>():
+    inc = <span class="st">&quot;high income&quot;</span> <span class="kw">if</span> r[<span class="st">&quot;income_thousand&quot;</span>] &gt; <span class="nu">60</span> <span class="kw">else</span> <span class="st">&quot;low income&quot;</span>
+    sp = <span class="st">&quot;high spending&quot;</span> <span class="kw">if</span> r[<span class="st">&quot;spending_score&quot;</span>] &gt; <span class="nu">50</span> <span class="kw">else</span> <span class="st">&quot;low spending&quot;</span>
+    <span class="fn">print</span>(g, inc + <span class="st">&quot;,&quot;</span>, sp)
+<span class="fn">print</span>(<span class="st">&quot;Ideas: loyalty rewards for high spenders, a welcome offer for high income + low spending, value packs for low income + low spending.&quot;</span>)</code></pre><pre class="out">0 low income, high spending
+1 high income, low spending
+2 low income, low spending
+3 high income, high spending
+Ideas: loyalty rewards for high spenders, a welcome offer for high income + low spending, value packs for low income + low spending.</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Run K-means again <strong>without</strong> scaling. Do the groups change?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>raw = <span class="fn">KMeans</span>(n_clusters=<span class="nu">4</span>, n_init=<span class="nu">10</span>, random_state=<span class="nu">42</span>).<span class="fn">fit_predict</span>(df[features])
+<span class="fn">print</span>(pd.<span class="fn">crosstab</span>(df[<span class="st">&quot;group&quot;</span>], raw))
+<span class="fn">print</span>(<span class="st">&quot;The groups are the same here, because all three columns have clear gaps. Only the group numbers changed, and those are just labels.&quot;</span>)
+<span class="fn">print</span>(<span class="st">&quot;Try income in rupees (df[&#x27;income_thousand&#x27;] * 1000) to see how one big column takes over.&quot;</span>)</code></pre><pre class="out">col_0   0   1   2   3
+group                
+0       0  55   0   0
+1      50   0   0   0
+2       0   0  45   0
+3       0   0   0  50
+The groups are the same here, because all three columns have clear gaps. Only the group numbers changed, and those are just labels.
+Try income in rupees (df[&#x27;income_thousand&#x27;] * 1000) to see how one big column takes over.</pre></details></div>
+</div></details>
+<details class="add" id="lab-4-6b"><summary><span class="tg"><b>Project</b>2 hours<i></i></span><span class="ttl">Compare 4 models on one dataset</span><span class="gl">Run a fair contest between four classifiers, pick a winner, and defend your choice with evidence.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-4.6b.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p class="callout">Real data: measurements from 569 breast tumours (Wisconsin dataset, built into scikit-learn). Use it for learning only, never for medical decisions.</p><p><strong>The task:</strong> from 30 measurements of cell images, predict whether a tumour is malignant (cancer) or benign (harmless). Missing a cancer is the worst mistake, so <strong>recall for malignant</strong> matters most.</p>
+<pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_breast_cancer
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+
+data = <span class="fn">load_breast_cancer</span>(as_frame=<span class="kw">True</span>)
+X = data.data
+y = (data.target == <span class="nu">0</span>).<span class="fn">astype</span>(int)      <span class="cm"># 1 = malignant</span>
+<span class="fn">print</span>(X.shape)
+<span class="fn">print</span>(<span class="st">&quot;Malignant:&quot;</span>, y.<span class="fn">sum</span>(), <span class="st">&quot; Benign:&quot;</span>, (y == <span class="nu">0</span>).<span class="fn">sum</span>())
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="nu">0.25</span>, random_state=<span class="nu">42</span>, stratify=y)</code></pre><pre class="out">(569, 30)
+Malignant: 212  Benign: 357</pre>
+<p><strong>Step 1: Line up the models.</strong> Scaling goes inside the pipeline for the models that need it.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.svm <span class="kw">import</span> SVC
+
+models = {
+    <span class="st">&quot;Logistic Regression&quot;</span>: <span class="fn">make_pipeline</span>(<span class="fn">StandardScaler</span>(), <span class="fn">LogisticRegression</span>()),
+    <span class="st">&quot;KNN&quot;</span>: <span class="fn">make_pipeline</span>(<span class="fn">StandardScaler</span>(), <span class="fn">KNeighborsClassifier</span>()),
+    <span class="st">&quot;Random Forest&quot;</span>: <span class="fn">RandomForestClassifier</span>(random_state=<span class="nu">42</span>),
+    <span class="st">&quot;SVM&quot;</span>: <span class="fn">make_pipeline</span>(<span class="fn">StandardScaler</span>(), <span class="fn">SVC</span>()),
+}</code></pre>
+<p><strong>Step 2: Fair contest.</strong> Score every model with 5-fold cross-validation on the <em>training</em> data. The test set stays locked away.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_validate
+
+rows = []
+<span class="kw">for</span> name, m <span class="kw">in</span> models.<span class="fn">items</span>():
+    s = <span class="fn">cross_validate</span>(m, X_train, y_train, cv=<span class="nu">5</span>, scoring=[<span class="st">&quot;accuracy&quot;</span>, <span class="st">&quot;recall&quot;</span>, <span class="st">&quot;precision&quot;</span>])
+    rows.<span class="fn">append</span>([name, s[<span class="st">&quot;test_accuracy&quot;</span>].<span class="fn">mean</span>(), s[<span class="st">&quot;test_recall&quot;</span>].<span class="fn">mean</span>(),
+                 s[<span class="st">&quot;test_precision&quot;</span>].<span class="fn">mean</span>(), s[<span class="st">&quot;test_recall&quot;</span>].<span class="fn">std</span>()])
+result = pd.<span class="fn">DataFrame</span>(rows, columns=[<span class="st">&quot;model&quot;</span>, <span class="st">&quot;accuracy&quot;</span>, <span class="st">&quot;recall&quot;</span>, <span class="st">&quot;precision&quot;</span>, <span class="st">&quot;recall_spread&quot;</span>])
+<span class="fn">print</span>(result.<span class="fn">sort_values</span>(<span class="st">&quot;recall&quot;</span>, ascending=<span class="kw">False</span>).<span class="fn">round</span>(<span class="nu">3</span>).<span class="fn">to_string</span>(index=<span class="kw">False</span>))</code></pre><pre class="out">              model  accuracy  recall  precision  recall_spread
+Logistic Regression     0.977   0.956      0.981          0.025
+                SVM     0.977   0.956      0.981          0.025
+      Random Forest     0.965   0.937      0.968          0.020
+                KNN     0.962   0.912      0.986          0.041</pre>
+<p><strong>Step 3: Open the test set once.</strong> Take only the model you chose. If you try every model on the test set and pick the best, the test result is no longer honest.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> confusion_matrix, recall_score
+
+best = result.<span class="fn">sort_values</span>(<span class="st">&quot;recall&quot;</span>, ascending=<span class="kw">False</span>)[<span class="st">&quot;model&quot;</span>].iloc[<span class="nu">0</span>]
+final = models[best].<span class="fn">fit</span>(X_train, y_train)
+pred = final.<span class="fn">predict</span>(X_test)
+<span class="fn">print</span>(<span class="st">&quot;Chosen model:&quot;</span>, best)
+<span class="fn">print</span>(<span class="fn">confusion_matrix</span>(y_test, pred))
+<span class="fn">print</span>(<span class="st">&quot;Recall on the test set:&quot;</span>, <span class="fn">round</span>(<span class="fn">recall_score</span>(y_test, pred), <span class="nu">3</span>))</code></pre><pre class="out">Chosen model: Logistic Regression
+[[89  1]
+ [ 4 49]]
+Recall on the test set: 0.925</pre>
+<div class="turn"><b>Your turn 1</b><p>Add a fifth model: Gaussian Naive Bayes (<code>from sklearn.naive_bayes import GaussianNB</code>). Where does it rank on recall?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> GaussianNB
+s = <span class="fn">cross_validate</span>(<span class="fn">GaussianNB</span>(), X_train, y_train, cv=<span class="nu">5</span>, scoring=[<span class="st">&quot;accuracy&quot;</span>, <span class="st">&quot;recall&quot;</span>])
+<span class="fn">print</span>(<span class="st">&quot;Accuracy:&quot;</span>, s[<span class="st">&quot;test_accuracy&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">3</span>), <span class="st">&quot; Recall:&quot;</span>, s[<span class="st">&quot;test_recall&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">3</span>))</code></pre><pre class="out">Accuracy: 0.944  Recall: 0.899</pre></details></div>
+<p><strong>What to submit</strong></p>
+<ol>
+<li>The results table with at least four models.</li>
+<li>One paragraph: which model you chose and why. Mention recall, precision <strong>and</strong> the spread.</li>
+<li>The confusion matrix from the test set, explained in plain words.</li>
+<li>One situation where you would choose a different model, for example when the answer must be easy to explain.</li>
+</ol>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">In K-means, what happens right after every home is assigned to its nearest centre?</div><div class="opts"><button type="button">Choose K</button><button type="button">The centres move to the middle of their groups</button><button type="button">The model is deployed</button><button type="button">Labels are added</button></div><div class="ex" hidden> Assign, then move, then repeat.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">K-means is which type of learning?</div><div class="opts"><button type="button">Supervised</button><button type="button">Unsupervised</button><button type="button">Reinforcement</button><button type="button">Regression</button></div><div class="ex" hidden> No labels needed.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">TP = 30, FN = 10, FP = 20, TN = 140. What is the accuracy?</div><div class="opts"><button type="button">75%</button><button type="button">60%</button><button type="button">85%</button><button type="button">70%</button></div><div class="ex" hidden> (30 + 140) / 200 = 85%. Precision is 60% and recall is 75%.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">A bank sees a ₹4 lakh transfer at 3 AM from a student account that usually spends ₹500. Best response?</div><div class="opts"><button type="button">Delete it from the data</button><button type="button">Flag it as an anomaly and investigate</button><button type="button">Ignore it</button><button type="button">Use it as the new normal</button></div><div class="ex" hidden> Anomalies are signals to check, not automatic problems.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;elbow&quot;]"><span class="lab">Fill in the blank</span><div class="q">Choosing K by finding the bend in a curve is the ______ method.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> Look for where improvement suddenly slows.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: the Module 4 quiz.</p>
 <nav class="navl"><a href="lesson-4.5.html">← 4.5 Is Your Model Lying?</a><a href="quiz-4.html">Module 4 Quiz →</a></nav>
 </main>
@@ -190,5 +373,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
 })();
 const kp=document.getElementById('kPick'),eo=document.getElementById('eOut');kp.onchange=()=>{if(!kp.value)return;const ok=kp.value==='3';eo.className='fbk show '+(ok?'r':'w');eo.innerHTML=ok?'<b>Yes, K = 3.</b> After 3 the curve flattens: extra groups barely help.':'<b>Not quite.</b> Look for where the steep drop suddenly flattens.';document.getElementById('eMark').setAttribute('visibility',ok?'visible':'hidden');};
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

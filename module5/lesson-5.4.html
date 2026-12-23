@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 8 min · Activities: 12 min</p>
   <p class="hook">To a computer, a photo is just a grid of numbers. Convolutional Neural Networks slide small filters across that grid to find edges, then shapes, then whole objects.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain how an image is stored as numbers</li><li>Describe what a CNN filter does</li><li>Give everyday examples of CNNs</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-5-4">Lab: Recognise handwritten digits with a CNN</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>CNNs: How AI Sees</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_5.4_CNNs_How_AI_Sees.jpg"><source src="videos/Lesson_5.4_CNNs_How_AI_Sees.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_5.4_CNNs_How_AI_Sees.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_5.4_CNNs_How_AI_Sees.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -126,6 +162,93 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 <div class="tile"><span class="e">🏥</span><b>Healthcare</b><span>Spotting signs of disease in X-rays and eye scans.</span></div>
 <div class="tile"><span class="e">🏭</span><b>Factories</b><span>Inspecting every product on a line for defects in milliseconds.</span></div>
 <div class="tile"><span class="e">🚗</span><b>Roads</b><span>Lane and pedestrian detection in driver-assistance systems.</span></div></div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-5-4"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">Recognise handwritten digits with a CNN</span><span class="gl">Train a CNN on 60,000 handwritten digits, test it honestly, and study the digits it gets wrong.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-5.4.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p class="callout">In Colab, choose Runtime &gt; Change runtime type &gt; T4 GPU to make training faster. Your numbers will differ slightly from these, because training starts from random weights.</p><p><strong>Step 1: Load the images.</strong> MNIST comes with Keras. Each image is 28 × 28 pixels, from 0 (black) to 255 (white). We divide by 255 to get numbers from 0 to 1.</p>
+<pre class="py"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">from</span> tensorflow <span class="kw">import</span> keras
+
+keras.utils.<span class="fn">set_random_seed</span>(<span class="nu">42</span>)
+(X_train, y_train), (X_test, y_test) = keras.datasets.mnist.<span class="fn">load_data</span>()
+X_train = X_train[..., <span class="kw">None</span>] / <span class="nu">255.0</span>
+X_test = X_test[..., <span class="kw">None</span>] / <span class="nu">255.0</span>
+<span class="fn">print</span>(X_train.shape, X_test.shape)
+
+fig, ax = plt.<span class="fn">subplots</span>(<span class="nu">1</span>, <span class="nu">8</span>, figsize=(<span class="nu">9</span>, <span class="nu">1.6</span>))
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">8</span>):
+    ax[i].<span class="fn">imshow</span>(X_train[i, :, :, <span class="nu">0</span>], cmap=<span class="st">&quot;gray&quot;</span>)
+    ax[i].<span class="fn">set_title</span>(y_train[i])
+    ax[i].<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><pre class="out">(60000, 28, 28, 1) (10000, 28, 28, 1)</pre><img class="plot" loading="lazy" src="images/lab-5.4-1.png" alt="Chart: 5; 0; 4; 1; 9; 2; 1; 3">
+<p><strong>Step 2: Build the CNN.</strong> Two rounds of "find patterns, then shrink", followed by a decision layer with 10 outputs, one for each digit.</p>
+<pre class="py"><code>model = keras.<span class="fn">Sequential</span>([
+    keras.<span class="fn">Input</span>(shape=(<span class="nu">28</span>, <span class="nu">28</span>, <span class="nu">1</span>)),
+    keras.layers.<span class="fn">Conv2D</span>(<span class="nu">16</span>, <span class="nu">3</span>, activation=<span class="st">&quot;relu&quot;</span>),
+    keras.layers.<span class="fn">MaxPooling2D</span>(),
+    keras.layers.<span class="fn">Conv2D</span>(<span class="nu">32</span>, <span class="nu">3</span>, activation=<span class="st">&quot;relu&quot;</span>),
+    keras.layers.<span class="fn">MaxPooling2D</span>(),
+    keras.layers.<span class="fn">Flatten</span>(),
+    keras.layers.<span class="fn">Dropout</span>(<span class="nu">0.3</span>),
+    keras.layers.<span class="fn">Dense</span>(<span class="nu">10</span>, activation=<span class="st">&quot;softmax&quot;</span>),
+])
+model.<span class="fn">compile</span>(optimizer=<span class="st">&quot;adam&quot;</span>, loss=<span class="st">&quot;sparse_categorical_crossentropy&quot;</span>, metrics=[<span class="st">&quot;accuracy&quot;</span>])
+<span class="fn">print</span>(<span class="st">&quot;Numbers to learn:&quot;</span>, model.<span class="fn">count_params</span>())</code></pre><pre class="out">Numbers to learn: 12810</pre>
+<p><strong>Step 3: Train.</strong> We hold back 10% of the training images as a validation set. If validation accuracy stops rising while training accuracy keeps climbing, the model is overfitting.</p>
+<pre class="py"><code>h = model.<span class="fn">fit</span>(X_train, y_train, epochs=<span class="nu">4</span>, batch_size=<span class="nu">128</span>, validation_split=<span class="nu">0.1</span>, verbose=<span class="nu">0</span>)
+<span class="kw">for</span> e <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">4</span>):
+    <span class="fn">print</span>(<span class="st">f&quot;</span><span class="st">epoch </span>{e+<span class="nu">1</span>}<span class="st">: train </span>{h.history[<span class="st">&#x27;accuracy&#x27;</span>][e]:<span class="st">.3f</span>}<span class="st">  validation </span>{h.history[<span class="st">&#x27;val_accuracy&#x27;</span>][e]:<span class="st">.3f</span>}<span class="st">&quot;</span>)</code></pre><pre class="out">epoch 1: train 0.864  validation 0.973
+epoch 2: train 0.961  validation 0.984
+epoch 3: train 0.970  validation 0.988
+epoch 4: train 0.976  validation 0.989</pre>
+<p><strong>Step 4: Test on 10,000 new images.</strong></p>
+<pre class="py"><code>loss, acc = model.<span class="fn">evaluate</span>(X_test, y_test, verbose=<span class="nu">0</span>)
+prob = model.<span class="fn">predict</span>(X_test, verbose=<span class="nu">0</span>)
+pred = prob.<span class="fn">argmax</span>(axis=<span class="nu">1</span>)
+wrong = np.<span class="fn">where</span>(pred != y_test)[<span class="nu">0</span>]
+<span class="fn">print</span>(<span class="st">&quot;Test accuracy:&quot;</span>, <span class="fn">round</span>(acc, <span class="nu">4</span>))
+<span class="fn">print</span>(<span class="st">&quot;Wrong:&quot;</span>, <span class="fn">len</span>(wrong), <span class="st">&quot;out of&quot;</span>, <span class="fn">len</span>(y_test))</code></pre><pre class="out">Test accuracy: 0.985
+Wrong: 150 out of 10000</pre>
+<pre class="py"><code>fig, ax = plt.<span class="fn">subplots</span>(<span class="nu">1</span>, <span class="nu">8</span>, figsize=(<span class="nu">9</span>, <span class="nu">1.8</span>))
+<span class="kw">for</span> a, i <span class="kw">in</span> <span class="fn">zip</span>(ax, wrong[:<span class="nu">8</span>]):
+    a.<span class="fn">imshow</span>(X_test[i, :, :, <span class="nu">0</span>], cmap=<span class="st">&quot;gray&quot;</span>)
+    a.<span class="fn">set_title</span>(<span class="st">f&quot;</span><span class="st">real </span>{y_test[i]}<span class="st">\nsaid </span>{pred[i]}<span class="st">&quot;</span>, fontsize=<span class="nu">9</span>)
+    a.<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-5.4-2.png" alt="Chart: real 9
+said 1; real 2
+said 7; real 2
+said 1; real 6
+said 0; real 3
+said 5; real 8
+said 2; real 2
+said 1; real 7
+said 3">
+<p>Would <em>you</em> read all of these correctly? Looking at mistakes teaches you more than the accuracy number.</p>
+<div class="turn"><b>Your turn 1</b><p>Which digit does the model get wrong most often? Count the mistakes for each real digit with <code>np.bincount(y_test[wrong], minlength=10)</code>.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>count = np.<span class="fn">bincount</span>(y_test[wrong], minlength=<span class="nu">10</span>)
+<span class="kw">for</span> d <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">10</span>):
+    <span class="fn">print</span>(d, count[d])</code></pre><pre class="out">0 5
+1 1
+2 19
+3 17
+4 10
+5 12
+6 18
+7 15
+8 23
+9 30</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>How sure is the model when it is wrong? Compare the average of <code>prob.max(axis=1)</code> for right and wrong answers.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>sure = prob.<span class="fn">max</span>(axis=<span class="nu">1</span>)
+<span class="fn">print</span>(<span class="st">&quot;When right:&quot;</span>, sure[pred == y_test].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">3</span>))
+<span class="fn">print</span>(<span class="st">&quot;When wrong:&quot;</span>, sure[pred != y_test].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">3</span>))</code></pre><pre class="out">When right: 0.987
+When wrong: 0.706</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p>Turn the test images upside down with <code>X_test[:, ::-1]</code> and measure the accuracy again. What does this tell you about training data?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>_, flipped = model.<span class="fn">evaluate</span>(X_test[:, ::-<span class="nu">1</span>], y_test, verbose=<span class="nu">0</span>)
+<span class="fn">print</span>(<span class="st">&quot;Accuracy on upside-down digits:&quot;</span>, <span class="fn">round</span>(flipped, <span class="nu">3</span>))
+<span class="fn">print</span>(<span class="st">&quot;The model only knows what it was shown. It never saw upside-down digits.&quot;</span>)</code></pre><pre class="out">Accuracy on upside-down digits: 0.383
+The model only knows what it was shown. It never saw upside-down digits.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each CNN layer to what it finds.</div><div class="mkey"><div><b>A</b> &nbsp;Edges, lines and corners</div><div><b>B</b> &nbsp;Textures and shapes</div><div><b>C</b> &nbsp;Whole objects</div></div><div class="mrow"><b>1. Early layers</b><select data-a="A" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Edges, lines and corners</option><option value="B">B: Textures and shapes</option><option value="C">C: Whole objects</option></select></div><div class="mrow"><b>2. Middle layers</b><select data-a="B" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Edges, lines and corners</option><option value="B">B: Textures and shapes</option><option value="C">C: Whole objects</option></select></div><div class="mrow"><b>3. Final layers</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Edges, lines and corners</option><option value="B">B: Textures and shapes</option><option value="C">C: Whole objects</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> Edges → shapes → objects.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">A colour photo is stored as…</div><div class="opts"><button type="button">One grid of numbers</button><button type="button">Three grids: red, green and blue</button><button type="button">A list of words</button><button type="button">784 colours</button></div><div class="ex" hidden> One grid per colour channel.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Why can a CNN find a crack at the top or the bottom of a photo?</div><div class="opts"><button type="button">It memorises every position</button><button type="button">The same filter slides over the whole image</button><button type="button">It only looks at the middle</button><button type="button">It needs a separate model for each corner</button></div><div class="ex" hidden> One filter, used everywhere.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">Which of these is NOT a typical CNN job?</div><div class="opts"><button type="button">Face unlock</button><button type="button">Spotting defects on a production line</button><button type="button">Predicting tomorrow's electricity bill from a table of numbers</button><button type="button">Lane detection</button></div><div class="ex" hidden> CNNs are for images; a table of numbers suits regression.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;black&quot;, &quot;dark&quot;]"><span class="lab">Fill in the blank</span><div class="q">A black-and-white pixel value of 0 means ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> 0 is black and 255 is white.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: transfer learning, a crack detector and transformers.</p>
 <nav class="navl"><a href="lesson-5.3.html">← 5.3 Your First Neural Network</a><a href="lesson-5.5.html">5.5 Shortcuts and Transformers →</a></nav>
 </main>
@@ -201,5 +324,11 @@ co.insertAdjacentHTML('beforeend','<span style="display:grid;place-items:center;
 const m=document.getElementById('cMsg');m.innerHTML=last>0?'<b>Edge found! Output = '+last+'.</b> The filter sees dark on the left and bright on the right.':'<b>No edge here. Output = '+last+'.</b> The patch is all the same brightness.';}
 document.getElementById('cPos').addEventListener('input',cdraw);cdraw();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

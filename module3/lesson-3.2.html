@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 10 min · Activities: 15 min</p>
   <p class="hook">Eight power readings, one line of code each. NumPy does maths on a whole list at once, and pandas turns tables into something you can control with Python.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Use NumPy to find the mean, max and position of the max in an array</li><li>Create a pandas DataFrame and read a CSV file</li><li>Take a first look at any dataset with <code>head()</code>, <code>shape</code>, <code>info()</code> and <code>describe()</code></li><li>Select columns and filter rows</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-3-2">Lab: NumPy with sensor readings</a> (1 hour)</li></ul></div><!-- /more -->
 <h2>Part 1: NumPy, maths on a whole list at once</h2><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>NumPy: Maths on a Whole List at Once</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.jpg"><source src="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.2a_NumPy_Maths_on_a_Whole_List.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><p>NumPy stands for <b>Numerical Python</b>. Its superpower: one operation works on the <i>entire</i> array, so you don't write loops.</p><pre class="py"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
@@ -136,6 +172,59 @@ df = pd.<span class="fn">read_csv</span>(<span class="st">&quot;buildings.csv&qu
 df[df[<span class="st">&quot;type&quot;</span>] == <span class="st">&quot;Office&quot;</span>]            <span class="cm"># only offices: A, D, G</span>
 df[df[<span class="st">&quot;energy_kwh&quot;</span>] &gt; <span class="nu">15000</span>]          <span class="cm"># A, C, F, G</span>
 df.<span class="fn">sort_values</span>(<span class="st">&quot;energy_kwh&quot;</span>, ascending=<span class="kw">False</span>).<span class="fn">head</span>(<span class="nu">3</span>)   <span class="cm"># C, A, G</span></code></pre><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">What does <code>df.shape</code> tell us?</div><div class="opts"><button type="button">The first five rows</button><button type="button">The number of rows and columns</button><button type="button">The average value</button><button type="button">The column names</button></div><div class="ex" hidden> For our campus data it's (8, 5): 8 buildings, 5 columns.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">Which command shows how many values are present in each column, so you can spot missing ones?</div><div class="opts"><button type="button"><code>df.head()</code></button><button type="button"><code>df.shape</code></button><button type="button"><code>df.info()</code></button><button type="button"><code>df.sort_values()</code></button></div><div class="ex" hidden> info() lists the non-null count for each column. floor_area shows 7 of 8.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Predict the output</span><div class="q">Which buildings does <code>df[df["type"] == "Lab"]</code> return?</div><div class="opts"><button type="button">A and G</button><button type="button">C and F</button><button type="button">B, E and H</button><button type="button">Only C</button></div><div class="ex" hidden> C and F are the two labs.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Predict the output</span><div class="q"><code>df.sort_values("energy_kwh").head(1)</code> sorts lowest first. Which building appears?</div><div class="opts"><button type="button">C</button><button type="button">A</button><button type="button">D</button><button type="button">H</button></div><div class="ex" hidden> D uses the least: 9,000 kWh. Without <code>ascending=False</code>, sorting goes lowest to highest.</div><div class="fbk" role="status"></div></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each command to what it does.</div><div class="mkey"><div><b>A</b> &nbsp;Number of rows and columns</div><div><b>B</b> &nbsp;Loads a CSV file into a DataFrame</div><div><b>C</b> &nbsp;Shows the first five rows</div><div><b>D</b> &nbsp;Statistics: count, mean, min, max</div></div><div class="mrow"><b>1. <code>df.head()</code></b><select data-a="C" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="mrow"><b>2. <code>df.shape</code></b><select data-a="A" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="mrow"><b>3. <code>df.describe()</code></b><select data-a="D" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="mrow"><b>4. <code>pd.read_csv()</code></b><select data-a="B" aria-label="Match for item 4"><option value="">Choose…</option><option value="A">A: Number of rows and columns</option><option value="B">B: Loads a CSV file into a DataFrame</option><option value="C">C: Shows the first five rows</option><option value="D">D: Statistics: count, mean, min, max</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> </div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: cleaning messy data.</p>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-3-2"><summary><span class="tg"><b>Lab</b>1 hour<i></i></span><span class="ttl">NumPy with sensor readings</span><span class="gl">Turn 24 hours of raw temperature readings into averages, peaks and alarms, without writing a single loop.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-3.2.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>A temperature sensor on a motor sends one reading every hour. First make the readings. <code>seed(1)</code> makes the "random" numbers the same for everyone, so your output should match the output shown here.</p>
+<pre class="py"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+rng = np.random.<span class="fn">default_rng</span>(<span class="nu">1</span>)
+hours = np.<span class="fn">arange</span>(<span class="nu">24</span>)
+temp = <span class="nu">60</span> + <span class="nu">12</span> * np.<span class="fn">sin</span>((hours - <span class="nu">8</span>) / <span class="nu">24</span> * <span class="nu">2</span> * np.pi) + rng.<span class="fn">normal</span>(<span class="nu">0</span>, <span class="nu">1.5</span>, <span class="nu">24</span>)
+temp = temp.<span class="fn">round</span>(<span class="nu">1</span>)
+<span class="fn">print</span>(temp)
+<span class="fn">print</span>(<span class="st">&quot;How many readings:&quot;</span>, temp.size)</code></pre><pre class="out">[50.1 49.6 48.5 46.5 51.  52.2 53.2 57.8 60.5 63.5 66.  69.3 69.3 71.3
+ 71.3 72.5 70.5 68.  64.8 62.7 60.  56.5 55.9 53. ]
+How many readings: 24</pre>
+<p><strong>Step 1: Summarise the day.</strong> Four functions give you the story of the whole day.</p>
+<pre class="py"><code><span class="fn">print</span>(<span class="st">&quot;Average:&quot;</span>, temp.<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">2</span>))
+<span class="fn">print</span>(<span class="st">&quot;Highest:&quot;</span>, temp.<span class="fn">max</span>(), <span class="st">&quot;at hour&quot;</span>, temp.<span class="fn">argmax</span>())
+<span class="fn">print</span>(<span class="st">&quot;Lowest :&quot;</span>, temp.<span class="fn">min</span>(), <span class="st">&quot;at hour&quot;</span>, temp.<span class="fn">argmin</span>())
+<span class="fn">print</span>(<span class="st">&quot;Spread (standard deviation):&quot;</span>, temp.<span class="fn">std</span>().<span class="fn">round</span>(<span class="nu">2</span>))</code></pre><pre class="out">Average: 60.17
+Highest: 72.5 at hour 15
+Lowest : 46.5 at hour 3
+Spread (standard deviation): 8.24</pre>
+<p><strong>Step 2: Find the alarms.</strong> <code>temp &gt; 70</code> checks all 24 readings at once and gives True or False for each. Use that to pick only the hot readings.</p>
+<pre class="py"><code>hot = temp &gt; <span class="nu">70</span>
+<span class="fn">print</span>(<span class="st">&quot;Hours above 70 °C:&quot;</span>, hours[hot])
+<span class="fn">print</span>(<span class="st">&quot;Readings:&quot;</span>, temp[hot])
+<span class="fn">print</span>(<span class="st">&quot;Number of alarms:&quot;</span>, hot.<span class="fn">sum</span>())</code></pre><pre class="out">Hours above 70 °C: [13 14 15 16]
+Readings: [71.3 71.3 72.5 70.5]
+Number of alarms: 4</pre>
+<p><strong>Step 3: Three machines at once.</strong> A 2D array is a table. <code>axis=1</code> works along each row (each machine) and <code>axis=0</code> works down each column (each hour).</p>
+<pre class="py"><code>machines = np.<span class="fn">array</span>([[<span class="nu">61</span>, <span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">66</span>],
+                     [<span class="nu">55</span>, <span class="nu">58</span>, <span class="nu">59</span>, <span class="nu">57</span>],
+                     [<span class="nu">72</span>, <span class="nu">78</span>, <span class="nu">81</span>, <span class="nu">77</span>]])
+<span class="fn">print</span>(<span class="st">&quot;Average of each machine:&quot;</span>, machines.<span class="fn">mean</span>(axis=<span class="nu">1</span>))
+<span class="fn">print</span>(<span class="st">&quot;Hottest machine at each hour:&quot;</span>, machines.<span class="fn">argmax</span>(axis=<span class="nu">0</span>))</code></pre><pre class="out">Average of each machine: [65.25 57.25 77.  ]
+Hottest machine at each hour: [2 2 2 2]</pre>
+<div class="turn"><b>Your turn 1</b><p>Convert all 24 readings to Fahrenheit with one line of code, then print the highest value rounded to 1 decimal. Formula: F = C × 9 / 5 + 32.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>temp_f = temp * <span class="nu">9</span> / <span class="nu">5</span> + <span class="nu">32</span>
+<span class="fn">print</span>(temp_f.<span class="fn">max</span>().<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">162.5</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Split the day into 4 shifts of 6 hours with <code>temp.reshape(4, 6)</code>. Print the average of each shift. Which shift is the hottest?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>shifts = temp.<span class="fn">reshape</span>(<span class="nu">4</span>, <span class="nu">6</span>)
+<span class="fn">print</span>(shifts.<span class="fn">mean</span>(axis=<span class="nu">1</span>).<span class="fn">round</span>(<span class="nu">2</span>))
+<span class="fn">print</span>(<span class="st">&quot;Hottest shift:&quot;</span>, shifts.<span class="fn">mean</span>(axis=<span class="nu">1</span>).<span class="fn">argmax</span>() + <span class="nu">1</span>)</code></pre><pre class="out">[49.65 61.72 70.48 58.82]
+Hottest shift: 3</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p>A sensor glitch: set <code>bad = temp.copy()</code> and <code>bad[5] = 999</code>. Compare the mean and the median of <code>bad</code> with the originals. Which one is safer when a sensor can fail?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>bad = temp.<span class="fn">copy</span>()
+bad[<span class="nu">5</span>] = <span class="nu">999</span>
+<span class="fn">print</span>(<span class="st">&quot;Mean  :&quot;</span>, temp.<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">1</span>), <span class="st">&quot;-&gt;&quot;</span>, bad.<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">1</span>))
+<span class="fn">print</span>(<span class="st">&quot;Median:&quot;</span>, np.<span class="fn">median</span>(temp).<span class="fn">round</span>(<span class="nu">1</span>), <span class="st">&quot;-&gt;&quot;</span>, np.<span class="fn">median</span>(bad).<span class="fn">round</span>(<span class="nu">1</span>))
+<span class="fn">print</span>(<span class="st">&quot;The median is safer: one broken reading hardly moves it.&quot;</span>)</code></pre><pre class="out">Mean  : 60.2 -&gt; 99.6
+Median: 60.2 -&gt; 61.6
+The median is safer: one broken reading hardly moves it.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <nav class="navl"><a href="lesson-3.1.html">← 3.1 Data Is Everywhere</a><a href="lesson-3.3.html">3.3 Cleaning Data →</a></nav>
 </main>
 <button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
@@ -201,5 +290,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

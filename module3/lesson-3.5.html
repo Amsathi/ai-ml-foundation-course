@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 6 min · Activities: 12 min</p>
   <p class="hook">A good chart shows in two seconds what a table hides. Pick the right chart, label it properly and let the title say the finding.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Choose the right chart: line, bar, histogram, scatter, box plot or heatmap</li><li>Make a scatter plot with matplotlib</li><li>Apply three rules for professional charts</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-3-5">Lab: Draw 6 charts and explain each one</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Charts That Actually Say Something</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_3.5_Charts_That_Actually_Say_Something.jpg"><source src="videos/Lesson_3.5_Charts_That_Actually_Say_Something.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.5_Charts_That_Actually_Say_Something.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.5_Charts_That_Actually_Say_Something.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h2>Which chart, when?</h2><div class="tscroll"><table><thead><tr><th>Chart</th><th>Use it to show</th><th>Example</th></tr></thead><tbody><tr><td><b>Line chart</b></td><td>Change over time</td><td>Hourly electricity use through a day</td></tr><tr><td><b>Bar chart</b></td><td>Compare categories</td><td>Average energy of offices, hostels and labs</td></tr><tr><td><b>Histogram</b></td><td>Distribution of one variable</td><td>How student marks are spread</td></tr><tr><td><b>Scatter plot</b></td><td>Relationship between two numbers</td><td>Floor area vs energy use</td></tr><tr><td><b>Box plot</b></td><td>Spread and outliers across groups</td><td>Energy spread for each building type</td></tr><tr><td><b>Heatmap</b></td><td>Many correlations at once, as colours</td><td>Correlations among all numeric columns</td></tr></tbody></table></div><h2>A scatter plot in Python</h2><pre class="py"><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
@@ -112,6 +148,97 @@ plt.<span class="fn">xlabel</span>(<span class="st">&quot;Floor area (m²)&quot;
 plt.<span class="fn">ylabel</span>(<span class="st">&quot;Monthly energy (kWh)&quot;</span>)
 plt.<span class="fn">title</span>(<span class="st">&quot;Bigger buildings tend to use more energy&quot;</span>)
 plt.<span class="fn">show</span>()</code></pre><div class="remember"><b>Three rules:</b> 1. The title says the main finding. 2. Both axes have labels and units. 3. No unnecessary decoration. And avoid misleading visuals like 3D pie charts.</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-3-5"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">Draw 6 charts and explain each one</span><span class="gl">Draw the six most useful charts from one campus energy dataset, and write one sentence about what each chart says.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-3.5.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>Data file: <a href="../data/campus_energy.csv" download>campus_energy.csv</a>. The notebook loads it for you.</p><p class="callout">The campus data is simulated: 4 buildings, 90 days.</p><pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;campus_energy.csv&quot;</span>, parse_dates=[<span class="st">&quot;date&quot;</span>])
+<span class="fn">print</span>(df.<span class="fn">head</span>())</code></pre><pre class="out">        date  day building  temp_c  energy_kwh
+0 2026-02-01  Sun  Library    23.5       324.7
+1 2026-02-02  Mon  Library    25.6       459.9
+2 2026-02-03  Tue  Library    24.4       453.2
+3 2026-02-04  Wed  Library    22.8       415.5
+4 2026-02-05  Thu  Library    24.5       433.6</pre>
+<p><strong>Chart 1: Line, for change over time.</strong> What is the total campus energy doing from February to May?</p>
+<pre class="py"><code>daily = df.<span class="fn">groupby</span>(<span class="st">&quot;date&quot;</span>)[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">sum</span>()
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">plot</span>(daily.index, daily.values)
+plt.<span class="fn">title</span>(<span class="st">&quot;Total campus energy per day&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Energy (kWh)&quot;</span>)
+plt.<span class="fn">xticks</span>(rotation=<span class="nu">30</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-3.5-1.png" alt="Chart: Total campus energy per day">
+<p><em>What it says:</em> energy climbs as the weather gets hotter, and it drops every weekend.</p>
+<p><strong>Chart 2: Bar, for comparing groups.</strong> Start the axis at zero, or small differences look huge.</p>
+<pre class="py"><code>avg = df.<span class="fn">groupby</span>(<span class="st">&quot;building&quot;</span>)[<span class="st">&quot;energy_kwh&quot;</span>].<span class="fn">mean</span>().<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">bar</span>(avg.index, avg.values)
+plt.<span class="fn">title</span>(<span class="st">&quot;Average daily energy by building&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Energy (kWh)&quot;</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(avg.<span class="fn">round</span>(<span class="nu">0</span>))</code></pre><pre class="out">building
+Hostel     654.0
+Labs       570.0
+Library    442.0
+Admin      237.0
+Name: energy_kwh, dtype: float64</pre><img class="plot" loading="lazy" src="images/lab-3.5-2.png" alt="Chart: Average daily energy by building">
+<p><strong>Chart 3: Histogram, for the shape of one number.</strong> Are the Labs always busy?</p>
+<pre class="py"><code>labs = df[df[<span class="st">&quot;building&quot;</span>] == <span class="st">&quot;Labs&quot;</span>]
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">hist</span>(labs[<span class="st">&quot;energy_kwh&quot;</span>], bins=<span class="nu">20</span>, edgecolor=<span class="st">&quot;white&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Labs: how often each energy level happens&quot;</span>)
+plt.<span class="fn">xlabel</span>(<span class="st">&quot;Energy (kWh)&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Number of days&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-3.5-3.png" alt="Chart: Labs: how often each energy level happens">
+<p><em>What it says:</em> there are two separate humps, weekends on the left and working days on the right. An average alone would hide this.</p>
+<p><strong>Chart 4: Scatter, for the link between two numbers.</strong></p>
+<pre class="py"><code>hostel = df[df[<span class="st">&quot;building&quot;</span>] == <span class="st">&quot;Hostel&quot;</span>]
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">scatter</span>(hostel[<span class="st">&quot;temp_c&quot;</span>], hostel[<span class="st">&quot;energy_kwh&quot;</span>], alpha=<span class="nu">0.6</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Hostel: hotter days need more energy&quot;</span>)
+plt.<span class="fn">xlabel</span>(<span class="st">&quot;Temperature (°C)&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Energy (kWh)&quot;</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="st">&quot;Correlation:&quot;</span>, hostel[<span class="st">&quot;temp_c&quot;</span>].<span class="fn">corr</span>(hostel[<span class="st">&quot;energy_kwh&quot;</span>]).<span class="fn">round</span>(<span class="nu">2</span>))</code></pre><pre class="out">Correlation: 0.84</pre><img class="plot" loading="lazy" src="images/lab-3.5-4.png" alt="Chart: Hostel: hotter days need more energy">
+<p><strong>Chart 5: Box plot, for comparing spreads.</strong> The box holds the middle half of the days. The line inside is the median.</p>
+<pre class="py"><code>names = [<span class="st">&quot;Library&quot;</span>, <span class="st">&quot;Labs&quot;</span>, <span class="st">&quot;Hostel&quot;</span>, <span class="st">&quot;Admin&quot;</span>]
+groups = [df.loc[df[<span class="st">&quot;building&quot;</span>] == n, <span class="st">&quot;energy_kwh&quot;</span>] <span class="kw">for</span> n <span class="kw">in</span> names]
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">boxplot</span>(groups)
+plt.<span class="fn">xticks</span>([<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span>], names)
+plt.<span class="fn">title</span>(<span class="st">&quot;Daily energy: typical value and spread&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Energy (kWh)&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-3.5-5.png" alt="Chart: Daily energy: typical value and spread">
+<p><strong>Chart 6: Heatmap, for a pattern across two groups.</strong></p>
+<pre class="py"><code>order = [<span class="st">&quot;Mon&quot;</span>, <span class="st">&quot;Tue&quot;</span>, <span class="st">&quot;Wed&quot;</span>, <span class="st">&quot;Thu&quot;</span>, <span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>, <span class="st">&quot;Sun&quot;</span>]
+table = df.<span class="fn">pivot_table</span>(index=<span class="st">&quot;building&quot;</span>, columns=<span class="st">&quot;day&quot;</span>, values=<span class="st">&quot;energy_kwh&quot;</span>)[order]
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+plt.<span class="fn">imshow</span>(table, cmap=<span class="st">&quot;Blues&quot;</span>, aspect=<span class="st">&quot;auto&quot;</span>)
+plt.<span class="fn">xticks</span>(<span class="fn">range</span>(<span class="nu">7</span>), order)
+plt.<span class="fn">yticks</span>(<span class="fn">range</span>(<span class="nu">4</span>), table.index)
+plt.<span class="fn">colorbar</span>(label=<span class="st">&quot;Average kWh&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Which building is busy on which day?&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-3.5-6.png" alt="Chart: Which building is busy on which day?">
+<div class="turn"><b>Your turn 1</b><p>Write one sentence for each of charts 2, 4, 5 and 6. Use this pattern: "The chart shows ___, which means ___."</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(<span class="st">&quot;&quot;&quot;2 Bar: Hostel uses the most and Admin the least, which means savings should start at the Hostel.
+4 Scatter: energy rises with temperature, which means cooling drives the bill.
+5 Box: Labs have the widest spread, which means their use changes most from day to day.
+6 Heatmap: Labs and Admin go pale on Sat and Sun while the Hostel stays dark, which means weekends empty the offices but not the hostel.&quot;&quot;&quot;</span>)</code></pre><pre class="out">2 Bar: Hostel uses the most and Admin the least, which means savings should start at the Hostel.
+4 Scatter: energy rises with temperature, which means cooling drives the bill.
+5 Box: Labs have the widest spread, which means their use changes most from day to day.
+6 Heatmap: Labs and Admin go pale on Sat and Sun while the Hostel stays dark, which means weekends empty the offices but not the hostel.</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Draw one line chart with a separate line for each building, with a legend. Is it easier or harder to read than chart 1?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>plt.<span class="fn">figure</span>(figsize=(<span class="nu">8</span>, <span class="nu">3.5</span>))
+<span class="kw">for</span> n <span class="kw">in</span> names:
+    b = df[df[<span class="st">&quot;building&quot;</span>] == n]
+    plt.<span class="fn">plot</span>(b[<span class="st">&quot;date&quot;</span>], b[<span class="st">&quot;energy_kwh&quot;</span>], label=n)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">title</span>(<span class="st">&quot;Daily energy by building&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Energy (kWh)&quot;</span>)
+plt.<span class="fn">xticks</span>(rotation=<span class="nu">30</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-3.5-7.png" alt="Chart: Daily energy by building"></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Pick the chart</span><div class="q">You want to show how campus electricity use changes hour by hour. Which chart?</div><div class="opts"><button type="button">Pie chart</button><button type="button">Line chart</button><button type="button">Histogram</button><button type="button">Heatmap</button></div><div class="ex" hidden> Change over time: line chart.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="0"><span class="lab">Pick the chart</span><div class="q">You want to compare the average energy of offices, hostels and labs.</div><div class="opts"><button type="button">Bar chart</button><button type="button">Scatter plot</button><button type="button">Line chart</button><button type="button">Histogram</button></div><div class="ex" hidden> Comparing categories: bar chart.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Pick the chart</span><div class="q">You want to see if bigger buildings use more energy.</div><div class="opts"><button type="button">Histogram</button><button type="button">Box plot</button><button type="button">Scatter plot</button><button type="button">Bar chart</button></div><div class="ex" hidden> Relationship between two numbers: scatter plot.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="0"><span class="lab">Pick the chart</span><div class="q">You want to see how 300 students' marks are spread across score ranges.</div><div class="opts"><button type="button">Histogram</button><button type="button">Line chart</button><button type="button">Heatmap</button><button type="button">Scatter plot</button></div><div class="ex" hidden> Distribution of one variable: histogram.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Pick the chart</span><div class="q">You want to spot unusual values in energy use for each building type.</div><div class="opts"><button type="button">Pie chart</button><button type="button">Box plot</button><button type="button">Line chart</button><button type="button">Bar chart</button></div><div class="ex" hidden> A box plot shows spread and outliers across groups.</div><div class="fbk" role="status"></div></div><h3>Spot the mistakes</h3><svg class="fig" viewBox="0 0 360 200" role="img" aria-label="A bar chart titled Chart 1 with no axis labels and a y-axis starting at 11,000" style="max-width:420px;color:var(--ink)">
 <text x="180" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Chart 1</text>
 <path d="M40 170H340M40 170V36" stroke="var(--soft)"/>
@@ -189,5 +316,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>
