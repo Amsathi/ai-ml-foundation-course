@@ -125,7 +125,7 @@ function mount(form) {
         const nb = a.notebook && !a.notebook.error ? a.notebook : null, answers = {}; F.forEach(i => answers[i.id] = i.value.trim());
         const facts = kind === 'capstone' ? {demoSeconds: Math.round(a.demo || 0), ...(nb && {chartsInNotebook: nb.charts, codeCells: nb.code, codeCellsRun: nb.ran, cellsWithErrors: nb.errors, separateTestData: nb.fair, modelsFound: nb.models, notebookShortened: nb.cut})} : {};
         const work = {work: kind, answers, facts, notebook: nb ? nb.text : '', check: {score: r.score, max: r.max}}, sig = JSON.stringify(work), old = get(KEY + '-sending'), rid = old && old.sig === sig ? old.rid : c.newId();
-        put(KEY + '-sending', {sig, rid}); btn.textContent = 'AI is marking…'; box.hidden = false; box.replaceChildren(el('p', '', 'The AI is reading your work. This can take up to a minute. Please keep this page open.'));
+        put(KEY + '-sending', {sig, rid}); btn.textContent = 'AI is marking…'; box.hidden = false; box.replaceChildren(el('p', '', 'The AI is reading your work. This usually takes a few seconds, but it can take two minutes when many students submit. Please keep this page open.'));
         let s = null; sending = true;
         try { s = await c.submit({...work, rid}); } catch (x) { r.lead = 'We could not reach the course server, so this is only the quick check. Your answers are safe on this device. Check your internet and submit again.'; }
         sending = false;
