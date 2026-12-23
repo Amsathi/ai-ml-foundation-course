@@ -127,6 +127,7 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 .lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
 .cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
 .cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.cs .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;cursor:pointer}.cs .ck input{width:22px;height:22px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:#151515}
 .newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
 @media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
 </style><!-- /more -->
@@ -296,7 +297,7 @@ Recall on the test set: 0.925</pre>
 <details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> GaussianNB
 s = <span class="fn">cross_validate</span>(<span class="fn">GaussianNB</span>(), X_train, y_train, cv=<span class="nu">5</span>, scoring=[<span class="st">&quot;accuracy&quot;</span>, <span class="st">&quot;recall&quot;</span>])
 <span class="fn">print</span>(<span class="st">&quot;Accuracy:&quot;</span>, s[<span class="st">&quot;test_accuracy&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">3</span>), <span class="st">&quot; Recall:&quot;</span>, s[<span class="st">&quot;test_recall&quot;</span>].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="nu">3</span>))</code></pre><pre class="out">Accuracy: 0.944  Recall: 0.899</pre></details></div>
-<p><strong>What to submit</strong></p>
+<p><strong>You are finished when you have</strong></p>
 <ol>
 <li>The results table with at least four models.</li>
 <li>One paragraph: which model you chose and why. Mention recall, precision <strong>and</strong> the spread.</li>

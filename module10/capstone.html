@@ -127,6 +127,7 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 .lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
 .cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
 .cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.cs .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;cursor:pointer}.cs .ck input{width:22px;height:22px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:#151515}
 .newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
 @media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
 </style><style>main a{color:inherit}</style>
@@ -135,9 +136,9 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 <main class="wrap">
   <p class="kicker">Module 10: Capstone Project</p>
   <h1>Capstone Project: From Problem to Demo</h1>
-  <p class="meta">5 hours of your own work · 3 hours of project studio with mentors</p>
-  <p class="hook">Pick one real engineering problem. Build a model, test it honestly, and show it to people in five minutes.</p>
-  <div class="obj"><h2>By the end of this project you can</h2><ul><li>Turn an engineering question into an AI task</li><li>Take a dataset through cleaning, modelling and testing on your own</li><li>Explain your results and their limits honestly</li><li>Present your work clearly to an audience</li></ul></div>
+  <p class="meta">About 5 hours · Work on your own, at your own pace</p>
+  <p class="hook">Pick one real engineering problem. Build a model, test it honestly, and explain it in five minutes.</p>
+  <div class="obj"><h2>By the end of this project you can</h2><ul><li>Turn an engineering question into an AI task</li><li>Take a dataset through cleaning, modelling and testing on your own</li><li>Explain your results and their limits honestly</li><li>Explain your work clearly in a short report and a recorded demo</li></ul></div>
 <a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/capstone-starter.ipynb" target="_blank" rel="noopener">Open the starter notebook in Google Colab</a>
 <p>The starter notebook has a section for every step below, with working example code. Save your own copy first: <b>File &gt; Save a copy in Drive</b>.</p>
 
@@ -161,7 +162,7 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 <div class="cs"><h3 style="margin-top:0">Step 2: Clean and explore (1 hour)</h3><label class="ck"><input type="checkbox"> <span>Missing values, duplicates and impossible values are handled, and I wrote down how</span></label><label class="ck"><input type="checkbox"> <span>I have at least four charts, each with a one-sentence caption</span></label></div>
 <div class="cs"><h3 style="margin-top:0">Step 3: Build and compare (1.5 hours)</h3><label class="ck"><input type="checkbox"> <span>I have a simple baseline to beat</span></label><label class="ck"><input type="checkbox"> <span>I compared at least two models with cross-validation, or in time order for time series</span></label><label class="ck"><input type="checkbox"> <span>I can explain why I chose the winner</span></label></div>
 <div class="cs"><h3 style="margin-top:0">Step 4: Evaluate (1 hour)</h3><label class="ck"><input type="checkbox"> <span>I used the test set once, at the end</span></label><label class="ck"><input type="checkbox"> <span>I wrote three insights with numbers, two limitations and one recommendation</span></label><label class="ck"><input type="checkbox"> <span>I listed where I used AI tools and how I checked their work</span></label></div>
-<div class="cs"><h3 style="margin-top:0">Step 5: Present (30 minutes)</h3><label class="ck"><input type="checkbox"> <span>My slides or notebook are ready</span></label><label class="ck"><input type="checkbox"> <span>I practised aloud with a timer, and it takes five minutes or less</span></label></div>
+<div class="cs"><h3 style="margin-top:0">Step 5: Report and record (30 minutes)</h3><label class="ck"><input type="checkbox"> <span>My notebook runs from top to bottom, and my report is written</span></label><label class="ck"><input type="checkbox"> <span>I recorded my demo, and it is five minutes or less</span></label></div>
 </div>
 <p id="capP" role="status"></p>
 
@@ -169,26 +170,32 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 <img class="plot" loading="lazy" src="images/capstone-starter-1.png" alt="Histogram comparing the vibration of healthy and failed machines">
 <p><b>Caption:</b> failed machines vibrate more than healthy ones, which means vibration is a useful early warning.</p>
 
-<h2>3. Meet your mentors</h2>
-<div class="grid"><div class="tile"><b>Clinic 1 (1.5 hours)</b><span>After step 2. Bring your problem statement, your cleaned data and your charts. Ask: is my question small enough?</span></div><div class="tile"><b>Clinic 2 (1.5 hours)</b><span>After step 4. Bring your model comparison, your results and a draft of your talk. Ask: what would you not believe?</span></div></div>
+<h2>3. Stop and check, twice</h2>
+<p>Nobody is watching over your shoulder, so be your own reviewer. Take a break first, then answer these questions honestly.</p>
+<div class="grid"><div class="tile"><b>Check 1: after step 2</b><span>Is my question small enough? Can this data answer it? Does each chart tell me something I didn't know?</span></div><div class="tile"><b>Check 2: after step 4</b><span>Did the model see any test data by mistake? Does it beat the baseline? Which result would I not believe if a stranger showed it to me?</span></div></div>
+<p>You can also ask an AI assistant to act as a strict reviewer: paste your problem, results table and limits, and ask for the three weakest points. Decide for yourself which points are right.</p>
 
 <h2>4. Write the report</h2>
 <p>Two to four pages, in this order:</p>
 <ol><li><b>Summary:</b> the problem, the result and the recommendation, in five lines</li><li><b>Problem:</b> who has it, and what it costs them</li><li><b>Data:</b> where it came from, its size, and what you cleaned</li><li><b>What the charts show:</b> four charts with captions</li><li><b>Models:</b> a table comparing at least two, and why you chose the winner</li><li><b>Results:</b> the test score, and one example the model got wrong</li><li><b>Limits and risks:</b> bias, privacy, and where the model should not be used</li><li><b>Recommendation</b> and <b>AI tools used</b></li></ol>
 
-<h2>5. Give the 5-minute demo</h2>
+<h2>5. Record a 5-minute demo</h2>
+<p>Record it on your phone or with a screen recorder. You don't need an audience. Explaining your work aloud shows you what you don't understand yet, and the video is useful for your portfolio or a job interview. Follow this plan:</p>
 <div class="tscroll"><table><thead><tr><th>Time</th><th>Show</th></tr></thead><tbody><tr><td>0:00 to 0:45</td><td>The problem, and the person who has it</td></tr><tr><td>0:45 to 1:45</td><td>The data, and one surprising chart</td></tr><tr><td>1:45 to 2:45</td><td>The models you compared, and the winner</td></tr><tr><td>2:45 to 3:45</td><td>Live demo: give the model one new example</td></tr><tr><td>3:45 to 5:00</td><td>Limits, and your recommendation</td></tr></tbody></table></div>
-<p>Keep a screenshot or a short recording of your demo, in case the internet fails.</p>
 
-<h2>How it is marked</h2>
-<p>This is a suggested rubric. Your mentor may adjust the marks.</p>
-<div class="tscroll"><table><thead><tr><th>What</th><th>Marks</th><th>Full marks means</th></tr></thead><tbody><tr><td>Problem</td><td>15</td><td>Clear, small enough, with a real user and a success number</td></tr><tr><td>Data work</td><td>20</td><td>Problems found and fixed, with four useful charts</td></tr><tr><td>Models</td><td>25</td><td>A baseline and at least two models, compared fairly</td></tr><tr><td>Honest results</td><td>20</td><td>Right measure, untouched test set, limits stated</td></tr><tr><td>Demo and report</td><td>20</td><td>Clear to someone from another branch, within five minutes</td></tr></tbody></table></div>
+<h2>6. Score your own project</h2>
+<p>Watch your recording and read your report once more. Then tick only what is really true.</p>
+<div class="cs" id="capR"><label class="ck"><input type="checkbox" data-m="15"> <span><b>Problem (15 marks):</b> My problem is clear and small, with a real user and a success number</span></label><label class="ck"><input type="checkbox" data-m="20"> <span><b>Data work (20 marks):</b> I found and fixed the data problems, and made four useful charts with captions</span></label><label class="ck"><input type="checkbox" data-m="25"> <span><b>Models (25 marks):</b> I compared a baseline and at least two models fairly</span></label><label class="ck"><input type="checkbox" data-m="20"> <span><b>Honest results (20 marks):</b> I used the right measure, kept the test set untouched, and stated the limits</span></label><label class="ck"><input type="checkbox" data-m="20"> <span><b>Report and demo (20 marks):</b> Someone from another branch could follow my report, and my recording is five minutes or less</span></label><p id="capT" role="status"></p></div>
+<p><b>75 or more:</b> your project is ready to share. <b>Below 75:</b> improve the parts you could not tick, then score again.</p>
+<div class="callout"><b>Taking this course at a college?</b> Your college may also hold project clinics or a Showcase Day. Your report and recording are all you need to bring.</div>
 <div class="remember">A simple model you can explain <b>beats</b> a complex one you can't.</div>
 <nav class="navl"><a href="../index.html">← All modules</a><a href="#top">Back to top ↑</a></nav>
 </main>
 <script>(()=>{const K='mentric-capstone',c=[...document.querySelectorAll('#capL input')],p=document.getElementById('capP');let d=[];try{d=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
-const s=()=>{const n=c.filter(x=>x.checked).length;p.innerHTML='<b>'+n+' of '+c.length+'</b> done.'+(n===c.length?' You are ready to present.':'');};
-c.forEach((x,i)=>{x.checked=!!d[i];x.addEventListener('change',()=>{try{localStorage.setItem(K,JSON.stringify(c.map(y=>y.checked)))}catch(e){}s();});});s();})()</script>
+const s=()=>{const n=c.filter(x=>x.checked).length;p.innerHTML='<b>'+n+' of '+c.length+'</b> done.'+(n===c.length?' Now score your project below.':'');};
+c.forEach((x,i)=>{x.checked=!!d[i];x.addEventListener('change',()=>{try{localStorage.setItem(K,JSON.stringify(c.map(y=>y.checked)))}catch(e){}s();});});s();
+const r=[...document.querySelectorAll('#capR input')],T=document.getElementById('capT'),Q=K+'-score';let g=[];try{g=JSON.parse(localStorage.getItem(Q))||[]}catch(e){}
+const z=()=>{T.innerHTML='Your score: <b>'+r.reduce((a,x)=>a+(x.checked?+x.dataset.m:0),0)+' / 100</b>';};r.forEach((x,i)=>{x.checked=!!g[i];x.addEventListener('change',()=>{try{localStorage.setItem(Q,JSON.stringify(r.map(y=>y.checked)))}catch(e){}z();});});z();})()</script>
 
 </body>
 </html>
