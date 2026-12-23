@@ -128,6 +128,10 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 .cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
 .cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
 .cs .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;cursor:pointer}.cs .ck input{width:22px;height:22px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:#151515}
+.sub{background:var(--ink);color:var(--bg);padding:12px 24px}.result2{border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin:18px 0;scroll-margin-top:16px}.result2[hidden]{display:none}
+.rtop{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.rsc{font-size:34px}.rtop span,.rnote{font-size:15px;color:var(--soft)}
+.rlead{font-weight:700;border-left:5px solid var(--yel);padding-left:12px}.rpart{border-top:1px solid var(--line);padding:10px 0}.rpart summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-weight:700}.rpart ul{list-style:none;padding:0;margin:8px 0 0}.rpart li{margin:6px 0;padding-left:26px;position:relative}
+.rpart li::before{position:absolute;left:0;font-weight:700}.rpart li.yes::before{content:"✓";color:var(--ok)}.rpart li.fix::before{content:"✗";color:var(--no)}.cs input[type=file]{padding:8px}
 .newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
 @media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
 </style><style>main a{color:inherit}</style>
@@ -140,6 +144,7 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
   <p class="hook">Pick one real engineering problem. Build a model, test it honestly, and explain it in five minutes.</p>
   <div class="obj"><h2>By the end of this project you can</h2><ul><li>Turn an engineering question into an AI task</li><li>Take a dataset through cleaning, modelling and testing on your own</li><li>Explain your results and their limits honestly</li><li>Explain your work clearly in a short report and a recorded demo</li></ul></div>
 <a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/capstone-starter.ipynb" target="_blank" rel="noopener">Open the starter notebook in Google Colab</a>
+<p>Already finished? <a href="#submit">Submit your project</a>.</p>
 <p>The starter notebook has a section for every step below, with working example code. Save your own copy first: <b>File &gt; Save a copy in Drive</b>.</p>
 
 <h2>1. Choose your problem</h2>
@@ -183,19 +188,26 @@ details.add>summary:hover{background:var(--plane)}details.add summary:focus-visi
 <p>Record it on your phone or with a screen recorder. You don't need an audience. Explaining your work aloud shows you what you don't understand yet, and the video is useful for your portfolio or a job interview. Follow this plan:</p>
 <div class="tscroll"><table><thead><tr><th>Time</th><th>Show</th></tr></thead><tbody><tr><td>0:00 to 0:45</td><td>The problem, and the person who has it</td></tr><tr><td>0:45 to 1:45</td><td>The data, and one surprising chart</td></tr><tr><td>1:45 to 2:45</td><td>The models you compared, and the winner</td></tr><tr><td>2:45 to 3:45</td><td>Live demo: give the model one new example</td></tr><tr><td>3:45 to 5:00</td><td>Limits, and your recommendation</td></tr></tbody></table></div>
 
-<h2>6. Score your own project</h2>
-<p>Watch your recording and read your report once more. Then tick only what is really true.</p>
-<div class="cs" id="capR"><label class="ck"><input type="checkbox" data-m="15"> <span><b>Problem (15 marks):</b> My problem is clear and small, with a real user and a success number</span></label><label class="ck"><input type="checkbox" data-m="20"> <span><b>Data work (20 marks):</b> I found and fixed the data problems, and made four useful charts with captions</span></label><label class="ck"><input type="checkbox" data-m="25"> <span><b>Models (25 marks):</b> I compared a baseline and at least two models fairly</span></label><label class="ck"><input type="checkbox" data-m="20"> <span><b>Honest results (20 marks):</b> I used the right measure, kept the test set untouched, and stated the limits</span></label><label class="ck"><input type="checkbox" data-m="20"> <span><b>Report and demo (20 marks):</b> Someone from another branch could follow my report, and my recording is five minutes or less</span></label><p id="capT" role="status"></p></div>
-<p><b>75 or more:</b> your project is ready to share. <b>Below 75:</b> improve the parts you could not tick, then score again.</p>
+<h2 id="submit">6. Submit and get your result</h2>
+<p>Fill in the form and add two files. You get your score and feedback straight away. Improve your work and submit again.</p>
+<p data-local><b>Your files stay on your device.</b> The page only reads them to check your work. Nothing is uploaded.</p><p data-server hidden>When you are signed in, your answers and the code and text from your notebook go to your teacher's private records, and an AI marks them. Your charts and your recording stay on your device. You can submit a few times each day. Do not write personal details in your answers.</p>
+<form data-assess="capstone" data-key="mentric-capstone-form" data-title="Module 10 capstone project">
+<fieldset class="cs"><legend><b>Problem (15 marks)</b></legend><label for="problem">What problem are you solving?</label><textarea id="problem" rows="2"></textarea><label for="user">Who has this problem?</label><input type="text" id="user"><label for="success">How will you know it works? Include a number.</label><input type="text" id="success"></fieldset>
+<fieldset class="cs"><legend><b>Data work (20 marks)</b></legend><label for="source">Where did the data come from, and how many rows does it have?</label><textarea id="source" rows="2"></textarea><label for="cleaning">What did you check and clean?</label><textarea id="cleaning" rows="3"></textarea><label for="cap1">Chart 1: what it shows and what it means</label><textarea id="cap1" rows="2"></textarea><label for="cap2">Chart 2: what it shows and what it means</label><textarea id="cap2" rows="2"></textarea><label for="cap3">Chart 3: what it shows and what it means</label><textarea id="cap3" rows="2"></textarea><label for="cap4">Chart 4: what it shows and what it means</label><textarea id="cap4" rows="2"></textarea></fieldset>
+<fieldset class="cs"><legend><b>Models (25 marks)</b></legend><label for="base">Baseline score</label><input type="text" id="base"><label for="m1">Model 1 score</label><input type="text" id="m1"><label for="m2">Model 2 score</label><input type="text" id="m2"><label for="why">Which model won, and why did you choose it?</label><textarea id="why" rows="3"></textarea></fieldset>
+<fieldset class="cs"><legend><b>Honest results (20 marks)</b></legend><label for="test">Final score on the test set</label><input type="text" id="test"><label for="ins1">Insight 1, with a number</label><textarea id="ins1" rows="2"></textarea><label for="ins2">Insight 2, with a number</label><textarea id="ins2" rows="2"></textarea><label for="ins3">Insight 3, with a number</label><textarea id="ins3" rows="2"></textarea><label for="lim1">Limit 1: where could it go wrong?</label><textarea id="lim1" rows="2"></textarea><label for="lim2">Limit 2: where could it go wrong?</label><textarea id="lim2" rows="2"></textarea></fieldset>
+<fieldset class="cs"><legend><b>Report and demo (20 marks)</b></legend><label for="summary">Summary of your report, in 80 to 200 words</label><textarea id="summary" rows="7"></textarea><p data-count="summary"></p><label for="rec">Your recommendation: what should someone do next?</label><textarea id="rec" rows="3"></textarea><label for="ai">Which AI tools did you use, and how did you check them?</label><textarea id="ai" rows="2"></textarea></fieldset>
+<fieldset class="cs"><legend><b>Your files</b></legend><label for="fnb">Your notebook, after running every cell. In Colab: File &gt; Download &gt; Download .ipynb</label><input type="file" id="fnb" data-as="notebook" accept=".ipynb,application/json"><label for="fdemo">Your demo recording, 2 to 5 minutes</label><input type="file" id="fdemo" data-as="demo" accept="video/*,audio/*"><p>If you reload this page, choose the files again before you submit.</p></fieldset>
+<button type="submit" class="sub">Submit and see my result</button><div class="result2" tabindex="-1" hidden></div></form>
 <div class="callout"><b>Taking this course at a college?</b> Your college may also hold project clinics or a Showcase Day. Your report and recording are all you need to bring.</div>
 <div class="remember">A simple model you can explain <b>beats</b> a complex one you can't.</div>
 <nav class="navl"><a href="../index.html">← All modules</a><a href="#top">Back to top ↑</a></nav>
 </main>
 <script>(()=>{const K='mentric-capstone',c=[...document.querySelectorAll('#capL input')],p=document.getElementById('capP');let d=[];try{d=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
-const s=()=>{const n=c.filter(x=>x.checked).length;p.innerHTML='<b>'+n+' of '+c.length+'</b> done.'+(n===c.length?' Now score your project below.':'');};
-c.forEach((x,i)=>{x.checked=!!d[i];x.addEventListener('change',()=>{try{localStorage.setItem(K,JSON.stringify(c.map(y=>y.checked)))}catch(e){}s();});});s();
-const r=[...document.querySelectorAll('#capR input')],T=document.getElementById('capT'),Q=K+'-score';let g=[];try{g=JSON.parse(localStorage.getItem(Q))||[]}catch(e){}
-const z=()=>{T.innerHTML='Your score: <b>'+r.reduce((a,x)=>a+(x.checked?+x.dataset.m:0),0)+' / 100</b>';};r.forEach((x,i)=>{x.checked=!!g[i];x.addEventListener('change',()=>{try{localStorage.setItem(Q,JSON.stringify(r.map(y=>y.checked)))}catch(e){}z();});});z();})()</script>
+const s=()=>{const n=c.filter(x=>x.checked).length;p.innerHTML='<b>'+n+' of '+c.length+'</b> done.'+(n===c.length?' Now submit your project below.':'');};
+c.forEach((x,i)=>{x.checked=!!d[i];x.addEventListener('change',()=>{try{localStorage.setItem(K,JSON.stringify(c.map(y=>y.checked)))}catch(e){}s();});});s();})()</script>
 
+<script src="../assets/assess.js"></script>
+<!-- more:course --><script src="../assets/config.js"></script><script src="../assets/course.js"></script><!-- /more -->
 </body>
 </html>

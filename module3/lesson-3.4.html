@@ -191,5 +191,6 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
 const xs=document.getElementById('xs');const upd2=()=>{const x=+xs.value,a=[2,9,4,7,x],m=a.reduce((p,c)=>p+c,0)/5,s=[...a].sort((p,q)=>p-q)[2];
 document.getElementById('xv').textContent=x;document.getElementById('mn').textContent=m.toFixed(1);document.getElementById('md').textContent=s;document.getElementById('gap').textContent=Math.abs(m-s).toFixed(1);};xs.addEventListener('input',upd2);upd2();
 </script>
+<!-- more:course --><script src="../assets/config.js"></script><script src="../assets/course.js"></script><!-- /more -->
 </body>
 </html>
