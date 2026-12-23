@@ -116,6 +116,41 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
 .colab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:6px 0}
 #best{font-size:16px;margin-top:6px}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -124,6 +159,7 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
   <p class="meta">Project: 1 hour · 2 videos · live Python</p>
   <p class="hook">Read a factory's CSV file, survive broken readings and label every machine OK, WATCH or CRITICAL: the kind of logic real factories use.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Combine files, functions, loops, dictionaries and try / except in one program</li><li>Predict the health label for any reading</li><li>Extend the program with new machines and sensors</li><li>Recap all of Module 2 in 60 seconds</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#project-2">Project: Mini-project 2: marks and attendance analyser</a> (2 hours)</li></ul></div><!-- /more -->
 <div class="callout"><b>Live Python on this page.</b> The dark boxes marked <i>Try it live</i> run real Python in your browser. Edit the code and press <b>Run</b> (or Shift + Enter). The first run downloads Python once (about 13 MB), so give it a few seconds. You can also practise everything in <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>.</div>
 <h2>Mini-Project: Machine Health Checker</h2>
 <p class="meta">Time: 1 hour · Uses everything from this module</p>
@@ -210,6 +246,86 @@ with open(&quot;machines.csv&quot;) as f:
 print(report)</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div>
 <div class="callout"><b>Real talk:</b> right now you wrote the rule ("above 85 °C is critical"). In Module 4, you'll let the computer <b>learn the rule from data</b>. That's the jump from programming to AI.</div>
 <h3>In your IICT online lab (2 hours)</h3><p>You'll run Python on a connected remote device: read live sensor values, store them in a list, calculate the average and flag abnormal readings. Same skills, real hardware.</p>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="project-2"><summary><span class="tg"><b>Project</b>2 hours<i></i></span><span class="ttl">Mini-project 2: marks and attendance analyser</span><span class="gl">Use everything from Module 2 again, this time with less help.</span></summary><div class="in">
+<p><b>The mission:</b> your college sends a CSV file with marks and attendance. Write a program that prints each student's average, attendance percentage and result, then names the class topper.</p>
+<h3>The rules</h3><ul><li>There were 90 working days. Below 75% attendance means <b>DETAINED</b>, whatever the marks.</li><li>Any subject below 40 means <b>FAIL</b>.</li><li>Some marks say "absent". Count those as 0. Your program must not crash.</li></ul><h3>Your program should print</h3><pre class="out">Asha: average 83.7, attendance 94%, PASS
+Ravi: average 45.0, attendance 67%, DETAINED
+Meena: average 91.7, attendance 98%, PASS
+Kiran: average 43.7, attendance 80%, FAIL
+Divya: average 52.3, attendance 89%, FAIL
+Arun: average 73.0, attendance 61%, DETAINED
+Topper: Meena
+Passed: 2 of 6</pre><p><b>Hint:</b> use <code>:.1f</code> and <code>:.0f</code> inside f-strings to round the numbers.</p><div class="run" data-check="[&quot;^Asha: average 83\\.7, attendance 94%, PASS$&quot;, &quot;^Ravi: average 45\\.0, attendance 67%, DETAINED$&quot;, &quot;^Meena: average 91\\.7, attendance 98%, PASS$&quot;, &quot;^Kiran: average 43\\.7, attendance 80%, FAIL$&quot;, &quot;^Divya: average 52\\.3, attendance 89%, FAIL$&quot;, &quot;^Arun: average 73\\.0, attendance 61%, DETAINED$&quot;, &quot;^Topper: Meena$&quot;, &quot;^Passed: 2 of 6$&quot;]"><div class="task">Follow the four comments in the code. Build one part at a time and press Run after each.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:640px">import csv
+
+# The college sends one CSV file. Some marks are missing.
+rows = [[&quot;name&quot;, &quot;maths&quot;, &quot;physics&quot;, &quot;python&quot;, &quot;days_present&quot;],
+        [&quot;Asha&quot;, 78, 82, 91, 85], [&quot;Ravi&quot;, 35, 48, 52, 60],
+        [&quot;Meena&quot;, 92, 88, 95, 88], [&quot;Kiran&quot;, 61, &quot;absent&quot;, 70, 72],
+        [&quot;Divya&quot;, 55, 38, 64, 80], [&quot;Arun&quot;, 73, 69, 77, 55]]
+with open(&quot;students.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    csv.writer(f).writerows(rows)
+
+SUBJECTS = [&quot;maths&quot;, &quot;physics&quot;, &quot;python&quot;]
+WORKING_DAYS = 90
+
+# 1. Write a function to_mark(text): return a number, or 0 if it is not a number
+
+# 2. Write a function result(marks, attendance) that returns:
+#    &quot;DETAINED&quot; if attendance is below 75
+#    &quot;FAIL&quot;     if any mark is below 40
+#    &quot;PASS&quot;     otherwise
+
+# 3. Read students.csv. For each student print:
+#    Asha: average 83.7, attendance 94%, PASS
+
+# 4. At the end print the class topper and how many passed:
+#    Topper: Meena
+#    Passed: 2 of 6
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">import</span> csv
+
+<span class="cm"># The college sends one CSV file. Some marks are missing.</span>
+rows = [[<span class="st">&quot;name&quot;</span>, <span class="st">&quot;maths&quot;</span>, <span class="st">&quot;physics&quot;</span>, <span class="st">&quot;python&quot;</span>, <span class="st">&quot;days_present&quot;</span>],
+        [<span class="st">&quot;Asha&quot;</span>, <span class="nu">78</span>, <span class="nu">82</span>, <span class="nu">91</span>, <span class="nu">85</span>], [<span class="st">&quot;Ravi&quot;</span>, <span class="nu">35</span>, <span class="nu">48</span>, <span class="nu">52</span>, <span class="nu">60</span>],
+        [<span class="st">&quot;Meena&quot;</span>, <span class="nu">92</span>, <span class="nu">88</span>, <span class="nu">95</span>, <span class="nu">88</span>], [<span class="st">&quot;Kiran&quot;</span>, <span class="nu">61</span>, <span class="st">&quot;absent&quot;</span>, <span class="nu">70</span>, <span class="nu">72</span>],
+        [<span class="st">&quot;Divya&quot;</span>, <span class="nu">55</span>, <span class="nu">38</span>, <span class="nu">64</span>, <span class="nu">80</span>], [<span class="st">&quot;Arun&quot;</span>, <span class="nu">73</span>, <span class="nu">69</span>, <span class="nu">77</span>, <span class="nu">55</span>]]
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">&quot;students.csv&quot;</span>, <span class="st">&quot;w&quot;</span>, newline=<span class="st">&quot;&quot;</span>) <span class="kw">as</span> f:
+    csv.<span class="fn">writer</span>(f).<span class="fn">writerows</span>(rows)
+
+SUBJECTS = [<span class="st">&quot;maths&quot;</span>, <span class="st">&quot;physics&quot;</span>, <span class="st">&quot;python&quot;</span>]
+WORKING_DAYS = <span class="nu">90</span>
+
+<span class="kw">def</span> <span class="fn">to_mark</span>(text):
+    <span class="kw">try</span>:
+        <span class="kw">return</span> <span class="fn">float</span>(text)
+    <span class="kw">except</span> ValueError:
+        <span class="kw">return</span> <span class="nu">0</span>
+
+<span class="kw">def</span> <span class="fn">result</span>(marks, attendance):
+    <span class="kw">if</span> attendance &lt; <span class="nu">75</span>:
+        <span class="kw">return</span> <span class="st">&quot;DETAINED&quot;</span>
+    <span class="kw">if</span> <span class="fn">min</span>(marks) &lt; <span class="nu">40</span>:
+        <span class="kw">return</span> <span class="st">&quot;FAIL&quot;</span>
+    <span class="kw">return</span> <span class="st">&quot;PASS&quot;</span>
+
+topper, best, passed, count = <span class="st">&quot;&quot;</span>, <span class="nu">0</span>, <span class="nu">0</span>, <span class="nu">0</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">&quot;students.csv&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> row <span class="kw">in</span> csv.<span class="fn">DictReader</span>(f):
+        marks = [<span class="fn">to_mark</span>(row[s]) <span class="kw">for</span> s <span class="kw">in</span> SUBJECTS]
+        average = <span class="fn">sum</span>(marks) / <span class="fn">len</span>(marks)
+        attendance = <span class="fn">int</span>(row[<span class="st">&quot;days_present&quot;</span>]) / WORKING_DAYS * <span class="nu">100</span>
+        status = <span class="fn">result</span>(marks, attendance)
+        <span class="fn">print</span>(<span class="st">f&quot;</span>{row[<span class="st">&#x27;name&#x27;</span>]}<span class="st">: average </span>{average:<span class="st">.1f</span>}<span class="st">, attendance </span>{attendance:<span class="st">.0f</span>}<span class="st">%, </span>{status}<span class="st">&quot;</span>)
+        count += <span class="nu">1</span>
+        <span class="kw">if</span> status == <span class="st">&quot;PASS&quot;</span>:
+            passed += <span class="nu">1</span>
+        <span class="kw">if</span> average &gt; best:
+            topper, best = row[<span class="st">&quot;name&quot;</span>], average
+
+<span class="fn">print</span>(<span class="st">&quot;Topper:&quot;</span>, topper)
+<span class="fn">print</span>(<span class="st">f&quot;</span><span class="st">Passed: </span>{passed}<span class="st"> of </span>{count}<span class="st">&quot;</span>)</code></pre></details><h3>Level up</h3><ul><li>Print the class average for each subject. Which subject needs extra classes?</li><li>Print how many more days each detained student needed to reach 75%.</li><li>Write the results to a new file, <code>results.csv</code>.</li></ul>
+</div></details>
+</section><!-- /more -->
 <h2>Module 2 in 60 seconds</h2><figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>Module 2 in 60 Seconds</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_2.8_Module_2_Summary_in_60_Seconds.jpg"><source src="videos/Lesson_2.8_Module_2_Summary_in_60_Seconds.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_2.8_Module_2_Summary_in_60_Seconds.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_2.8_Module_2_Summary_in_60_Seconds.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -299,6 +415,7 @@ def __m2_run(src):
         exec(code, ns)
     finally:
         sys.settrace(None)
+        sys.stdout.flush()
 `);res(py);},rej);
     s.onerror=()=>rej(new Error('Could not download Python'));document.head.appendChild(s);});
   return pyP;
@@ -376,4 +493,10 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body></html>

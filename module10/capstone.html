@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10: Capstone Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#f1f1ee);--soft:light-dark(#5b5b57,#b3b3ad);--plane:light-dark(#ededea,#262624);--line:light-dark(#d8d8d4,#3a3a37);--yel:#ffe600;--ok:light-dark(#0f7a3d,#5fd08f);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b);--code:#0d1117}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 90px}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 6px}
+h1{font-weight:700;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+p{max-width:68ch}
+.meta{font-size:15px;color:var(--soft);margin:0 0 4px}
+.hook{font-size:21px;font-weight:500;margin:18px 0 0;max-width:50ch;text-wrap:balance}
+.obj{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:20px 0 8px}
+.obj h2{margin:0 0 8px;font-size:20px}.obj ul{margin:0;padding-left:1.2em}.obj li{margin:4px 0}
+.vid{margin:24px 0 8px}
+.vid video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid figcaption{font-size:15px;color:var(--soft);margin:8px 0 0}
+.vid .vt{font-weight:700;font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.vid .vt span{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px;font-size:14px}
+.callout{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}
+.remember{margin:22px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:19px;font-weight:500}
+.remember b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--ink);color:var(--bg);font-weight:700}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+tbody tr:nth-child(even){background:var(--plane)}
+td.miss{color:var(--no);font-weight:700}
+.tscroll{overflow-x:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
+p code,li code,td code,.q code,.fbk code,label code,span code{background:var(--plane);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+pre.py{background:var(--code);color:#e6edf3;border-radius:12px;padding:14px 18px;overflow-x:auto;font-size:15px;line-height:1.6;margin:12px 0}
+pre.py .kw{color:#ff7b72}pre.py .st{color:#a5d6ff}pre.py .nu{color:#79c0ff}pre.py .fn{color:#d2a8ff}pre.py .cm{color:#8b949e}
+pre.out{background:light-dark(#eef7f1,#10241a);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;overflow-x:auto;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--plane);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile .e{font-size:30px;line-height:1}.tile b{display:block;font-size:17px;margin-top:6px}.tile span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+/* activities */
+.act{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin:18px 0}
+.act>.lab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 10px;margin-bottom:8px}
+.q{font-weight:700;font-size:18px;line-height:1.35;margin:6px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--yel);color:#151515;border-color:#151515}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink);opacity:1}
+button.bad{background:var(--nobg);border-color:var(--no);color:var(--ink);opacity:1}
+.opts.code button{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:15px}
+.fbk{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:16px}
+.fbk.show{display:block;animation:pop .25s ease-out}
+.fbk.r{background:var(--okbg);border-left:5px solid var(--ok)}.fbk.w{background:var(--nobg);border-left:5px solid var(--no)}
+.fbk b:first-child{display:block}.fbk.r b:first-child{color:var(--ok)}.fbk.w b:first-child{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+input[type=text]{min-width:180px;flex:1;max-width:320px}
+input.ok,select.ok{border-color:var(--ok);background:var(--okbg)}input.bad,select.bad{border-color:var(--no);background:var(--nobg)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mrow b{font-size:17px}
+.mkey{display:grid;gap:6px;margin:10px 0;background:var(--plane);border-radius:12px;padding:12px 14px;font-size:15px}
+.board{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;position:sticky;top:8px;z-index:3;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+.board .sc{font-size:26px;font-weight:700}.board .sc b{color:var(--yel)}
+.board button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:36px;padding:4px 14px;font-size:14px}
+.pbar{flex:1 1 160px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.flip button{min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--plane);border:1.5px solid var(--line);border-radius:14px;font-weight:400}
+.flip button b{font-size:18px}.flip button small{font-size:13px;color:var(--soft)}
+.flip button.on{background:var(--ink);color:var(--bg)}.flip button.on small{color:var(--yel)}
+.slider{display:grid;gap:8px;margin:12px 0}
+input[type=range]{width:100%;accent-color:#151515}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{background:var(--plane);border-radius:12px;padding:10px 12px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:14px;color:var(--soft)}
+svg.fig{width:100%;height:auto;display:block;background:var(--plane);border-radius:14px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.music:hover:not(:disabled){background:var(--yel);color:#151515}
+.music svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music.on .bars{display:flex}.music .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.navl{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.navl a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
+</style>
+<style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><style>main a{color:inherit}</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Module 10: Capstone Project</p>
+  <h1>Capstone Project: From Problem to Demo</h1>
+  <p class="meta">5 hours of your own work · 3 hours of project studio with mentors</p>
+  <p class="hook">Pick one real engineering problem. Build a model, test it honestly, and show it to people in five minutes.</p>
+  <div class="obj"><h2>By the end of this project you can</h2><ul><li>Turn an engineering question into an AI task</li><li>Take a dataset through cleaning, modelling and testing on your own</li><li>Explain your results and their limits honestly</li><li>Present your work clearly to an audience</li></ul></div>
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/capstone-starter.ipynb" target="_blank" rel="noopener">Open the starter notebook in Google Colab</a>
+<p>The starter notebook has a section for every step below, with working example code. Save your own copy first: <b>File &gt; Save a copy in Drive</b>.</p>
+
+<h2>1. Choose your problem</h2>
+<p>Choose a problem you understand. Your branch knowledge is your advantage. Did you write down an idea in Module 1 or Module 8? Start there.</p>
+<div class="tscroll"><table><thead><tr><th>Project</th><th>Branch</th><th>Type of AI</th><th>Data to start with</th></tr></thead><tbody>
+<tr><td><b>Predictive maintenance:</b> which machine will fail soon?</td><td>Mechanical</td><td>Classification (Module 4)</td><td><a href="../data/machine_failure.csv" download>machine_failure.csv</a> (simulated), or <a href="https://archive.ics.uci.edu/dataset/601" target="_blank" rel="noopener">AI4I 2020</a></td></tr>
+<tr><td><b>Energy forecasting:</b> how much power is needed in the next half hour?</td><td>Electrical</td><td>Time series (Module 5)</td><td><a href="../data/electricity_demand.csv" download>electricity_demand.csv</a> (real)</td></tr>
+<tr><td><b>Concrete strength:</b> how strong will this mix be?</td><td>Civil</td><td>Regression (Module 4)</td><td><a href="https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength" target="_blank" rel="noopener">UCI Concrete Compressive Strength</a></td></tr>
+<tr><td><b>Crop disease:</b> is this leaf healthy?</td><td>Any</td><td>CNN, transfer learning (Module 5)</td><td><a href="https://www.tensorflow.org/datasets/catalog/plant_village" target="_blank" rel="noopener">PlantVillage leaf photos</a>. Start with one crop and two classes.</td></tr>
+<tr><td><b>Spam filter:</b> is this message spam?</td><td>Computer Science</td><td>Text classification (Module 4)</td><td><a href="https://archive.ics.uci.edu/dataset/228/" target="_blank" rel="noopener">UCI SMS Spam Collection</a></td></tr>
+<tr><td><b>Air quality:</b> will tomorrow be a bad-air day?</td><td>Any</td><td>Regression or classification</td><td><a href="../data/airquality.csv" download>airquality.csv</a> (real)</td></tr>
+<tr><td><b>Customer groups:</b> who are a shop's customers?</td><td>Any</td><td>Clustering (Module 4)</td><td><a href="../data/customers.csv" download>customers.csv</a> (simulated)</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Too big or just right?</b> "Use AI to improve farming" is too big. "Tell a healthy tomato leaf from a sick one in a phone photo" is just right.</div>
+
+<h2>2. Work through the five steps</h2>
+<p>Tick each item when it is done. Your ticks are saved on this device.</p>
+<div id="capL">
+<div class="cs"><h3 style="margin-top:0">Step 1: Define (1 hour)</h3><label class="ck"><input type="checkbox"> <span>I can say the problem in one line, and who has it</span></label><label class="ck"><input type="checkbox"> <span>I have one number that shows success, such as "finds at least 80% of failures"</span></label><label class="ck"><input type="checkbox"> <span>The data is loaded, and I know what every column means</span></label></div>
+<div class="cs"><h3 style="margin-top:0">Step 2: Clean and explore (1 hour)</h3><label class="ck"><input type="checkbox"> <span>Missing values, duplicates and impossible values are handled, and I wrote down how</span></label><label class="ck"><input type="checkbox"> <span>I have at least four charts, each with a one-sentence caption</span></label></div>
+<div class="cs"><h3 style="margin-top:0">Step 3: Build and compare (1.5 hours)</h3><label class="ck"><input type="checkbox"> <span>I have a simple baseline to beat</span></label><label class="ck"><input type="checkbox"> <span>I compared at least two models with cross-validation, or in time order for time series</span></label><label class="ck"><input type="checkbox"> <span>I can explain why I chose the winner</span></label></div>
+<div class="cs"><h3 style="margin-top:0">Step 4: Evaluate (1 hour)</h3><label class="ck"><input type="checkbox"> <span>I used the test set once, at the end</span></label><label class="ck"><input type="checkbox"> <span>I wrote three insights with numbers, two limitations and one recommendation</span></label><label class="ck"><input type="checkbox"> <span>I listed where I used AI tools and how I checked their work</span></label></div>
+<div class="cs"><h3 style="margin-top:0">Step 5: Present (30 minutes)</h3><label class="ck"><input type="checkbox"> <span>My slides or notebook are ready</span></label><label class="ck"><input type="checkbox"> <span>I practised aloud with a timer, and it takes five minutes or less</span></label></div>
+</div>
+<p id="capP" role="status"></p>
+
+<h2>3. Meet your mentors</h2>
+<div class="grid"><div class="tile"><b>Clinic 1 (1.5 hours)</b><span>After step 2. Bring your problem statement, your cleaned data and your charts. Ask: is my question small enough?</span></div><div class="tile"><b>Clinic 2 (1.5 hours)</b><span>After step 4. Bring your model comparison, your results and a draft of your talk. Ask: what would you not believe?</span></div></div>
+
+<h2>4. Write the report</h2>
+<p>Two to four pages, in this order:</p>
+<ol><li><b>Summary:</b> the problem, the result and the recommendation, in five lines</li><li><b>Problem:</b> who has it, and what it costs them</li><li><b>Data:</b> where it came from, its size, and what you cleaned</li><li><b>What the charts show:</b> four charts with captions</li><li><b>Models:</b> a table comparing at least two, and why you chose the winner</li><li><b>Results:</b> the test score, and one example the model got wrong</li><li><b>Limits and risks:</b> bias, privacy, and where the model should not be used</li><li><b>Recommendation</b> and <b>AI tools used</b></li></ol>
+
+<h2>5. Give the 5-minute demo</h2>
+<div class="tscroll"><table><thead><tr><th>Time</th><th>Show</th></tr></thead><tbody><tr><td>0:00 to 0:45</td><td>The problem, and the person who has it</td></tr><tr><td>0:45 to 1:45</td><td>The data, and one surprising chart</td></tr><tr><td>1:45 to 2:45</td><td>The models you compared, and the winner</td></tr><tr><td>2:45 to 3:45</td><td>Live demo: give the model one new example</td></tr><tr><td>3:45 to 5:00</td><td>Limits, and your recommendation</td></tr></tbody></table></div>
+<p>Keep a screenshot or a short recording of your demo, in case the internet fails.</p>
+
+<h2>How it is marked</h2>
+<p>This is a suggested rubric. Your mentor may adjust the marks.</p>
+<div class="tscroll"><table><thead><tr><th>What</th><th>Marks</th><th>Full marks means</th></tr></thead><tbody><tr><td>Problem</td><td>15</td><td>Clear, small enough, with a real user and a success number</td></tr><tr><td>Data work</td><td>20</td><td>Problems found and fixed, with four useful charts</td></tr><tr><td>Models</td><td>25</td><td>A baseline and at least two models, compared fairly</td></tr><tr><td>Honest results</td><td>20</td><td>Right measure, untouched test set, limits stated</td></tr><tr><td>Demo and report</td><td>20</td><td>Clear to someone from another branch, within five minutes</td></tr></tbody></table></div>
+<div class="remember">A simple model you can explain <b>beats</b> a complex one you can't.</div>
+<nav class="navl"><a href="../index.html">← All modules</a><a href="#top">Back to top ↑</a></nav>
+</main>
+<script>(()=>{const K='mentric-capstone',c=[...document.querySelectorAll('#capL input')],p=document.getElementById('capP');let d=[];try{d=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const s=()=>{const n=c.filter(x=>x.checked).length;p.innerHTML='<b>'+n+' of '+c.length+'</b> done.'+(n===c.length?' You are ready to present.':'');};
+c.forEach((x,i)=>{x.checked=!!d[i];x.addEventListener('change',()=>{try{localStorage.setItem(K,JSON.stringify(c.map(y=>y.checked)))}catch(e){}s();});});s();})()</script>
+
+</body>
+</html>

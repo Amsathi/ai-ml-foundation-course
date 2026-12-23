@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read: 1 hour · Activities: 15 min</p>
   <p class="hook">A construction-site camera spots workers, checks for helmets and alerts supervisors. How does it find objects, and how do we know its predictions are correct?</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain bounding boxes, labels and confidence scores</li><li>Calculate Intersection over Union (IoU)</li><li>Choose between precision and recall for a real problem</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-7-3">Lab: Detect vehicles with YOLO</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Detecting Objects and Judging Vision Models</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_7.3_Detecting_Objects_and_Judging_Vision_Models.jpg"><source src="videos/Lesson_7.3_Detecting_Objects_and_Judging_Vision_Models.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_7.3_Detecting_Objects_and_Judging_Vision_Models.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_7.3_Detecting_Objects_and_Judging_Vision_Models.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -133,6 +169,65 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 <div class="stat" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b id="prP">0</b><span>Precision = TP ÷ (TP + FP)</span></div><div><b id="prR">0</b><span>Recall = TP ÷ (TP + FN)</span></div></div>
 <div class="fbk show r" id="prMsg" role="status"></div></div>
 <div class="callout"><b>Construction site safety:</b> high <b>recall</b> matters most here, because missing an unprotected worker can create a serious safety risk.</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-7-3"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">Detect vehicles with YOLO</span><span class="gl">Run a trained object detector on a street photo, change its confidence threshold, and judge its mistakes.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-7.3.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p class="callout">YOLO11n is trained on 80 everyday objects, such as people, cars and buses. Helmets are not on that list. The last task shows how helmet detection is done.</p><p><strong>Step 1: Load the model and run it on a photo.</strong> The model file is only about 5 MB.</p>
+<pre class="py"><code><span class="kw">from</span> ultralytics <span class="kw">import</span> YOLO
+<span class="kw">from</span> ultralytics.utils <span class="kw">import</span> ASSETS
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+model = <span class="fn">YOLO</span>(<span class="st">&quot;yolo11n.pt&quot;</span>)
+photo = <span class="fn">str</span>(ASSETS / <span class="st">&quot;bus.jpg&quot;</span>)
+result = <span class="fn">model</span>(photo, verbose=<span class="kw">False</span>)[<span class="nu">0</span>]
+<span class="kw">for</span> box <span class="kw">in</span> result.boxes:
+    <span class="fn">print</span>(result.names[<span class="fn">int</span>(box.cls)], <span class="fn">round</span>(<span class="fn">float</span>(box.conf), <span class="nu">2</span>))</code></pre><pre class="out">bus 0.94
+person 0.89
+person 0.88
+person 0.86
+person 0.62</pre>
+<p>Each line is one detection: a label and a confidence score from 0 to 1. Now draw them.</p>
+<pre class="py"><code>plt.<span class="fn">figure</span>(figsize=(<span class="nu">5</span>, <span class="nu">6.5</span>))
+plt.<span class="fn">imshow</span>(result.<span class="fn">plot</span>()[:, :, ::-<span class="nu">1</span>])
+plt.<span class="fn">title</span>(<span class="st">&quot;What YOLO found&quot;</span>)
+plt.<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-7.3-1.png" alt="Chart: What YOLO found">
+<p><strong>Step 2: Change the confidence threshold.</strong> A low threshold finds more objects but adds false alarms. A high one is careful but misses things. This is the precision and recall trade-off from this lesson.</p>
+<pre class="py"><code><span class="kw">for</span> c <span class="kw">in</span> [<span class="nu">0.1</span>, <span class="nu">0.25</span>, <span class="nu">0.5</span>, <span class="nu">0.8</span>]:
+    r = <span class="fn">model</span>(photo, conf=c, verbose=<span class="kw">False</span>)[<span class="nu">0</span>]
+    names = [r.names[<span class="fn">int</span>(b.cls)] <span class="kw">for</span> b <span class="kw">in</span> r.boxes]
+    <span class="fn">print</span>(c, <span class="fn">len</span>(names), names)</code></pre><pre class="out">0.1 6 [&#x27;bus&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;skateboard&#x27;]
+0.25 5 [&#x27;bus&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;]
+0.5 5 [&#x27;bus&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;]
+0.8 4 [&#x27;bus&#x27;, &#x27;person&#x27;, &#x27;person&#x27;, &#x27;person&#x27;]</pre>
+<p><strong>Step 3: Count only vehicles.</strong> Tell the model which classes you want.</p>
+<pre class="py"><code>vehicles = {k: v <span class="kw">for</span> k, v <span class="kw">in</span> model.names.<span class="fn">items</span>() <span class="kw">if</span> v <span class="kw">in</span> [<span class="st">&quot;bicycle&quot;</span>, <span class="st">&quot;car&quot;</span>, <span class="st">&quot;motorcycle&quot;</span>, <span class="st">&quot;bus&quot;</span>, <span class="st">&quot;truck&quot;</span>]}
+<span class="fn">print</span>(vehicles)
+r = <span class="fn">model</span>(photo, classes=<span class="fn">list</span>(vehicles), verbose=<span class="kw">False</span>)[<span class="nu">0</span>]
+<span class="fn">print</span>(<span class="st">&quot;Vehicles in the photo:&quot;</span>, <span class="fn">len</span>(r.boxes))</code></pre><pre class="out">{1: &#x27;bicycle&#x27;, 2: &#x27;car&#x27;, 3: &#x27;motorcycle&#x27;, 5: &#x27;bus&#x27;, 7: &#x27;truck&#x27;}
+Vehicles in the photo: 1</pre>
+<div class="turn"><b>Your turn 1</b><p>Print the box of the bus as x1, y1, x2, y2 (<code>box.xyxy[0]</code>), and work out what percentage of the photo it covers.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>b = r.boxes[<span class="nu">0</span>].xyxy[<span class="nu">0</span>].<span class="fn">tolist</span>()
+h, w = r.orig_shape
+<span class="fn">print</span>([<span class="fn">round</span>(v) <span class="kw">for</span> v <span class="kw">in</span> b])
+<span class="fn">print</span>(<span class="st">&quot;Covers&quot;</span>, <span class="fn">round</span>(<span class="nu">100</span> * (b[<span class="nu">2</span>] - b[<span class="nu">0</span>]) * (b[<span class="nu">3</span>] - b[<span class="nu">1</span>]) / (w * h)), <span class="st">&quot;% of the photo&quot;</span>)</code></pre><pre class="out">[4, 229, 796, 728]
+Covers 45 % of the photo</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Upload your own photo of a road or parking area. Count the vehicles yourself first, then run YOLO. Write down the true positives, false positives and misses, and work out precision and recall.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>tp, fp, missed = <span class="nu">8</span>, <span class="nu">1</span>, <span class="nu">2</span>      <span class="cm"># example: put your own numbers here</span>
+<span class="fn">print</span>(<span class="st">&quot;Precision:&quot;</span>, <span class="fn">round</span>(tp / (tp + fp), <span class="nu">2</span>))
+<span class="fn">print</span>(<span class="st">&quot;Recall   :&quot;</span>, <span class="fn">round</span>(tp / (tp + missed), <span class="nu">2</span>))</code></pre><pre class="out">Precision: 0.89
+Recall   : 0.8</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p><strong>Plan a helmet detector.</strong> YOLO doesn't know helmets, so it must be trained on labelled photos. Write down: which classes you need, how many photos, which situations they must cover, and which mistake is worse on a building site.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(<span class="st">&quot;&quot;&quot;Classes : helmet, no_helmet (two classes, so the alarm is direct)
+Photos  : start with a few hundred per class, from the real site cameras
+Cover   : day, night, rain, far away, crowds, caps that look like helmets
+Worse   : missing a person without a helmet, so tune for high recall on no_helmet
+Train   : model.train(data=&quot;helmet.yaml&quot;, epochs=50) after labelling the photos&quot;&quot;&quot;</span>)</code></pre><pre class="out">Classes : helmet, no_helmet (two classes, so the alarm is direct)
+Photos  : start with a few hundred per class, from the real site cameras
+Cover   : day, night, rain, far away, crowds, caps that look like helmets
+Worse   : missing a person without a helmet, so tune for high recall on no_helmet
+Train   : model.train(data=&quot;helmet.yaml&quot;, epochs=50) after labelling the photos</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">The predicted box and the correct box overlap by 6,000 px², and their union is 10,000 px². The IoU is…</div><div class="opts"><button type="button">0.4</button><button type="button">0.6</button><button type="button">1.67</button><button type="button">6,000</button></div><div class="ex" hidden> 6,000 ÷ 10,000 = 0.6, which passes a 0.5 threshold.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">A detector shows “Helmet – 94%”. What is the 94%?</div><div class="opts"><button type="button">The IoU</button><button type="button">The confidence score</button><button type="button">The recall</button><button type="button">The image size</button></div><div class="ex" hidden> Each detection has a label and a confidence score.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="0"><span class="lab">Quick check</span><div class="q">A defect camera rejects lots of good products. Which measure is low?</div><div class="opts"><button type="button">Precision</button><button type="button">Recall</button><button type="button">IoU</button><button type="button">Frame rate</button></div><div class="ex" hidden> Many false alarms means low precision.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">For a helmet-safety camera, which matters most?</div><div class="opts"><button type="button">High precision</button><button type="button">High recall</button><button type="button">A small file size</button><button type="button">Colour images</button></div><div class="ex" hidden> Missing an unprotected worker is the dangerous mistake.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;look&quot;]"><span class="lab">Fill in the blank</span><div class="q">YOLO stands for You Only ______ Once.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> YOLO detectors are built for fast, real-time detection.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: Edge AI, shrink the brain onto a chip.</p>
 <nav class="navl"><a href="lesson-7.2.html">← 7.2 Garbage In, Garbage Out</a><a href="lesson-7.4.html">7.4 Edge AI →</a></nav>
 </main>
@@ -216,5 +311,11 @@ const P=tp+fp?tp/(tp+fp):0,R=tp+fn?tp/(tp+fn):0;g('prP').textContent=Math.round(
 g('prMsg').innerHTML=fn>0?'<b>'+fn+' unprotected worker'+(fn>1?'s':'')+' missed.</b> On a construction site, push recall up, even if it means a few more false alarms.':'<b>Recall is 100%:</b> no unprotected worker was missed. '+(fp?fp+' false alarm'+(fp>1?'s':'')+' is an acceptable price.':'');}
 ['prTP','prFN','prFP'].forEach(i=>g(i).addEventListener('input',p));p();})();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

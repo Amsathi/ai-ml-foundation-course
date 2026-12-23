@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read: 1 hour · Activities: 15 min</p>
   <p class="hook">How does a computer recognise a face, spot a defective product or read a number plate? Computer Vision lets computers understand and analyse images and videos.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Tell image classification, object detection and segmentation apart</li><li>Name everyday and industrial uses of computer vision</li><li>Use OpenCV to read, convert and find edges in an image</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-7-1">Lab: OpenCV filters, edges and shape counting</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Three Ways AI Sees</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_7.1_Three_Ways_AI_Sees.jpg"><source src="videos/Lesson_7.1_Three_Ways_AI_Sees.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_7.1_Three_Ways_AI_Sees.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_7.1_Three_Ways_AI_Sees.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -138,6 +174,97 @@ cv2_imshow(edges)</code></pre>
 <div class="fbk show r" id="edMsg" role="status"></div>
 <p style="font-size:.9em;margin-bottom:0">This demo uses a simple gradient filter in your browser. Canny adds smoothing and edge thinning on top of the same idea.</p></div>
 <div class="remember">Edge detection is a <b>traditional</b> computer vision technique. Modern systems often use <b>Convolutional Neural Networks (CNNs)</b> for advanced image analysis. OpenCV is still the go-to tool for preparing images before AI models process them.</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-7-1"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">OpenCV filters, edges and shape counting</span><span class="gl">Count and name the parts in a noisy photo using classic image processing, with no training data at all.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-7.1.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p class="callout">The picture is drawn by code, so everyone starts from the same image. OpenCV is already installed in Colab.</p><p><strong>Step 1: Make a noisy photo of factory parts.</strong></p>
+<pre class="py"><code><span class="kw">import</span> cv2
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+img = np.<span class="fn">full</span>((<span class="nu">300</span>, <span class="nu">480</span>), <span class="nu">40</span>, np.uint8)
+<span class="kw">for</span> x, y <span class="kw">in</span> [(<span class="nu">70</span>, <span class="nu">70</span>), (<span class="nu">190</span>, <span class="nu">90</span>), (<span class="nu">410</span>, <span class="nu">220</span>)]:
+    cv2.<span class="fn">circle</span>(img, (x, y), <span class="nu">32</span>, <span class="nu">200</span>, -<span class="nu">1</span>)
+<span class="kw">for</span> x, y <span class="kw">in</span> [(<span class="nu">280</span>, <span class="nu">50</span>), (<span class="nu">60</span>, <span class="nu">190</span>)]:
+    cv2.<span class="fn">rectangle</span>(img, (x, y), (x + <span class="nu">70</span>, y + <span class="nu">55</span>), <span class="nu">170</span>, -<span class="nu">1</span>)
+<span class="kw">for</span> x, y <span class="kw">in</span> [(<span class="nu">230</span>, <span class="nu">250</span>), (<span class="nu">410</span>, <span class="nu">100</span>)]:
+    cv2.<span class="fn">fillPoly</span>(img, [np.<span class="fn">array</span>([[x - <span class="nu">38</span>, y], [x + <span class="nu">38</span>, y], [x, y - <span class="nu">66</span>]])], <span class="nu">220</span>)
+
+rng = np.random.<span class="fn">default_rng</span>(<span class="nu">3</span>)
+noisy = np.<span class="fn">clip</span>(img + rng.<span class="fn">normal</span>(<span class="nu">0</span>, <span class="nu">28</span>, img.shape), <span class="nu">0</span>, <span class="nu">255</span>).<span class="fn">astype</span>(np.uint8)
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">6</span>, <span class="nu">3.8</span>))
+plt.<span class="fn">imshow</span>(noisy, cmap=<span class="st">&quot;gray&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Noisy camera image&quot;</span>)
+plt.<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-7.1-1.png" alt="Chart: Noisy camera image">
+<p><strong>Step 2: Filters.</strong> A blur replaces each pixel with an average of its neighbours, so random noise cancels out. A median filter takes the middle value, which keeps edges sharper.</p>
+<pre class="py"><code>blur = cv2.<span class="fn">GaussianBlur</span>(noisy, (<span class="nu">7</span>, <span class="nu">7</span>), <span class="nu">0</span>)
+median = cv2.<span class="fn">medianBlur</span>(noisy, <span class="nu">7</span>)
+fig, ax = plt.<span class="fn">subplots</span>(<span class="nu">1</span>, <span class="nu">3</span>, figsize=(<span class="nu">10</span>, <span class="nu">2.6</span>))
+<span class="kw">for</span> a, im, name <span class="kw">in</span> <span class="fn">zip</span>(ax, [noisy, blur, median], [<span class="st">&quot;Original&quot;</span>, <span class="st">&quot;Gaussian blur&quot;</span>, <span class="st">&quot;Median filter&quot;</span>]):
+    a.<span class="fn">imshow</span>(im, cmap=<span class="st">&quot;gray&quot;</span>)
+    a.<span class="fn">set_title</span>(name)
+    a.<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-7.1-2.png" alt="Chart: Original; Gaussian blur; Median filter">
+<p><strong>Step 3: Edges, with and without the filter.</strong></p>
+<pre class="py"><code>e1 = cv2.<span class="fn">Canny</span>(noisy, <span class="nu">80</span>, <span class="nu">160</span>)
+e2 = cv2.<span class="fn">Canny</span>(blur, <span class="nu">80</span>, <span class="nu">160</span>)
+fig, ax = plt.<span class="fn">subplots</span>(<span class="nu">1</span>, <span class="nu">2</span>, figsize=(<span class="nu">9</span>, <span class="nu">3</span>))
+<span class="kw">for</span> a, im, name <span class="kw">in</span> <span class="fn">zip</span>(ax, [e1, e2], [<span class="st">&quot;Edges of the noisy image&quot;</span>, <span class="st">&quot;Edges after the blur&quot;</span>]):
+    a.<span class="fn">imshow</span>(im, cmap=<span class="st">&quot;gray&quot;</span>)
+    a.<span class="fn">set_title</span>(name)
+    a.<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="st">&quot;Edge pixels before:&quot;</span>, (e1 &gt; <span class="nu">0</span>).<span class="fn">sum</span>(), <span class="st">&quot; after:&quot;</span>, (e2 &gt; <span class="nu">0</span>).<span class="fn">sum</span>())</code></pre><pre class="out">Edge pixels before: 51135  after: 1768</pre><img class="plot" loading="lazy" src="images/lab-7.1-3.png" alt="Chart: Edges of the noisy image; Edges after the blur">
+<p><strong>Step 4: Separate parts from background.</strong> Otsu's method finds the best cut-off brightness by itself.</p>
+<pre class="py"><code>level, mask = cv2.<span class="fn">threshold</span>(blur, <span class="nu">0</span>, <span class="nu">255</span>, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+<span class="fn">print</span>(<span class="st">&quot;Cut-off brightness:&quot;</span>, level)
+contours, _ = cv2.<span class="fn">findContours</span>(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+parts = [c <span class="kw">for</span> c <span class="kw">in</span> contours <span class="kw">if</span> cv2.<span class="fn">contourArea</span>(c) &gt; <span class="nu">300</span>]
+<span class="fn">print</span>(<span class="st">&quot;Parts found:&quot;</span>, <span class="fn">len</span>(parts))</code></pre><pre class="out">Cut-off brightness: 114.0
+Parts found: 7</pre>
+<p><strong>Step 5: Name each shape by counting corners.</strong> 3 corners is a triangle, 4 is a rectangle, and more than that is a circle.</p>
+<pre class="py"><code><span class="kw">def</span> <span class="fn">name_of</span>(c):
+    corners = <span class="fn">len</span>(cv2.<span class="fn">approxPolyDP</span>(c, <span class="nu">0.04</span> * cv2.<span class="fn">arcLength</span>(c, <span class="kw">True</span>), <span class="kw">True</span>))
+    <span class="kw">return</span> {<span class="nu">3</span>: <span class="st">&quot;triangle&quot;</span>, <span class="nu">4</span>: <span class="st">&quot;rectangle&quot;</span>}.<span class="fn">get</span>(corners, <span class="st">&quot;circle&quot;</span>)
+
+show = cv2.<span class="fn">cvtColor</span>(blur, cv2.COLOR_GRAY2RGB)
+total = {}
+<span class="kw">for</span> c <span class="kw">in</span> parts:
+    n = <span class="fn">name_of</span>(c)
+    total[n] = total.<span class="fn">get</span>(n, <span class="nu">0</span>) + <span class="nu">1</span>
+    x, y, w, h = cv2.<span class="fn">boundingRect</span>(c)
+    cv2.<span class="fn">rectangle</span>(show, (x, y), (x + w, y + h), (<span class="nu">255</span>, <span class="nu">230</span>, <span class="nu">0</span>), <span class="nu">2</span>)
+    cv2.<span class="fn">putText</span>(show, n, (x, y - <span class="nu">6</span>), cv2.FONT_HERSHEY_SIMPLEX, <span class="nu">0.45</span>, (<span class="nu">255</span>, <span class="nu">230</span>, <span class="nu">0</span>), <span class="nu">1</span>)
+<span class="fn">print</span>(total)
+plt.<span class="fn">figure</span>(figsize=(<span class="nu">6</span>, <span class="nu">3.8</span>))
+plt.<span class="fn">imshow</span>(show)
+plt.<span class="fn">title</span>(<span class="st">&quot;Every part found and named&quot;</span>)
+plt.<span class="fn">axis</span>(<span class="st">&quot;off&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><pre class="out">{&#x27;rectangle&#x27;: 2, &#x27;circle&#x27;: 3, &#x27;triangle&#x27;: 2}</pre><img class="plot" loading="lazy" src="images/lab-7.1-4.png" alt="Chart: Every part found and named">
+<div class="turn"><b>Your turn 1</b><p>Print the area in pixels of every part, sorted from biggest to smallest. How could a factory use this to find broken parts?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">for</span> a, n <span class="kw">in</span> <span class="fn">sorted</span>([(cv2.<span class="fn">contourArea</span>(c), <span class="fn">name_of</span>(c)) <span class="kw">for</span> c <span class="kw">in</span> parts], reverse=<span class="kw">True</span>):
+    <span class="fn">print</span>(n, <span class="fn">round</span>(a))
+<span class="fn">print</span>(<span class="st">&quot;A part with a much smaller area than others of its kind may be chipped.&quot;</span>)</code></pre><pre class="out">rectangle 3835
+rectangle 3834
+circle 3132
+circle 3127
+circle 3121
+triangle 2562
+triangle 2561
+A part with a much smaller area than others of its kind may be chipped.</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Move two circles so that they overlap, for example (70, 70) and (120, 70), and run everything again. How many parts are found, and why?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>test = np.<span class="fn">full</span>((<span class="nu">150</span>, <span class="nu">200</span>), <span class="nu">40</span>, np.uint8)
+cv2.<span class="fn">circle</span>(test, (<span class="nu">70</span>, <span class="nu">70</span>), <span class="nu">32</span>, <span class="nu">200</span>, -<span class="nu">1</span>)
+cv2.<span class="fn">circle</span>(test, (<span class="nu">120</span>, <span class="nu">70</span>), <span class="nu">32</span>, <span class="nu">200</span>, -<span class="nu">1</span>)
+_, m = cv2.<span class="fn">threshold</span>(test, <span class="nu">100</span>, <span class="nu">255</span>, cv2.THRESH_BINARY)
+c, _ = cv2.<span class="fn">findContours</span>(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+<span class="fn">print</span>(<span class="st">&quot;Parts found:&quot;</span>, <span class="fn">len</span>(c))
+<span class="fn">print</span>(<span class="st">&quot;Touching parts become one blob. This is where trained detectors like YOLO do better.&quot;</span>)</code></pre><pre class="out">Parts found: 1
+Touching parts become one blob. This is where trained detectors like YOLO do better.</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p>Take a phone photo of coins on a dark cloth, upload it to Colab, and count the coins with the same steps. Read it with <code>cv2.imread("coins.jpg", cv2.IMREAD_GRAYSCALE)</code>. You may need a stronger blur.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="fn">print</span>(<span class="st">&quot;Start with blur = cv2.GaussianBlur(photo, (21, 21), 0) and keep contours with an area above 1% of the photo.&quot;</span>)</code></pre><pre class="out">Start with blur = cv2.GaussianBlur(photo, (21, 21), 0) and keep contours with an area above 1% of the photo.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each task to its output.</div><div class="mkey"><div><b>A</b> &nbsp;One label for the whole image</div><div><b>B</b> &nbsp;Boxes around objects, with labels</div><div><b>C</b> &nbsp;The exact pixels of each object or region</div></div><div class="mrow"><b>1. Image classification</b><select data-a="A" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: One label for the whole image</option><option value="B">B: Boxes around objects, with labels</option><option value="C">C: The exact pixels of each object or region</option></select></div><div class="mrow"><b>2. Object detection</b><select data-a="B" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: One label for the whole image</option><option value="B">B: Boxes around objects, with labels</option><option value="C">C: The exact pixels of each object or region</option></select></div><div class="mrow"><b>3. Image segmentation</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: One label for the whole image</option><option value="B">B: Boxes around objects, with labels</option><option value="C">C: The exact pixels of each object or region</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> Label, boxes, pixels.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">A toll plaza camera finds the number plate in each frame and draws a box around it. This is…</div><div class="opts"><button type="button">Classification</button><button type="button">Object detection</button><button type="button">Segmentation</button><button type="button">Augmentation</button></div><div class="ex" hidden> It finds what and where, with a bounding box.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">A doctor needs the precise outline of a tumour in a scan. Which task fits?</div><div class="opts"><button type="button">Classification</button><button type="button">Object detection</button><button type="button">Image segmentation</button><button type="button">Grayscale conversion</button></div><div class="ex" hidden> Segmentation marks the exact pixels.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Which OpenCV function converts a colour image to grayscale?</div><div class="opts"><button type="button">cv2.Canny</button><button type="button">cv2.cvtColor</button><button type="button">cv2.resize</button><button type="button">cv2_imshow</button></div><div class="ex" hidden> <code>cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)</code>.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;canny&quot;, &quot;cv2.canny&quot;]"><span class="lab">Fill in the blank</span><div class="q">The OpenCV method that finds sharp edges is ______ edge detection.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> <code>cv2.Canny(gray, 50, 150)</code>.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: garbage in, garbage out, build a great image dataset.</p>
 <nav class="navl"><span></span><a href="lesson-7.2.html">7.2 Garbage In, Garbage Out →</a></nav>
 </main>
@@ -218,5 +345,11 @@ document.getElementById('edV').textContent=t;const pct=100*n/(W*H);const m=docum
 m.innerHTML=pct>1.4?'<b>Too noisy:</b> '+pct.toFixed(1)+'% of pixels are “edges”. The surface texture is drowning out the crack.':pct>0.9?'<b>Clean!</b> '+pct.toFixed(1)+'% of pixels are edges: mostly the crack outline.':'<b>Too strict:</b> parts of the crack outline are disappearing.';}
 sl.addEventListener('input',draw);draw();})();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 8 min · Activities: 12 min</p>
   <p class="hook">Your college wants to cut its electricity bill by 10%. Where should it start? Let's be data detectives, then wrap up Module 3 in 60 seconds.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Follow the steps of a data investigation</li><li>Turn analysis into evidence-based recommendations</li><li>Recall every big idea from Module 3</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-3-6">Project: What makes city air bad?</a> (3 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Case File: The Campus Energy Audit</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_3.6_Case_File_Campus_Energy_Audit.jpg"><source src="videos/Lesson_3.6_Case_File_Campus_Energy_Audit.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.6_Case_File_Campus_Energy_Audit.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.6_Case_File_Campus_Energy_Audit.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -120,7 +156,112 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 <div class="callout"><b>In your SMC AIT-400 lab:</b> operate the industrial AI trainer, observe live sensor values, record actuator speed and force data, export it and analyse it with these same skills. It's the approach you'll use in your capstone project too.</div>
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 2</span>Module 3: Summary in 60 Seconds</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_3.7_Module_3_Summary_in_60_Seconds.jpg"><source src="videos/Lesson_3.7_Module_3_Summary_in_60_Seconds.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_3.7_Module_3_Summary_in_60_Seconds.mp4">Download it</a>.</video>
-<figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.7_Module_3_Summary_in_60_Seconds.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h3>Flash cards: Module 3 in 60 seconds</h3><p>Say the answer out loud, then tap the card to check.</p><div class="flip"><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Tabular, time series, image, text, sensor/signal"><b>5 types of data</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="head(), shape, info(), describe()"><b>First look in pandas</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Missing values, duplicates, wrong types, outliers"><b>4 cleaning checks</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Mean, median, correlation, groupby"><b>Finding the story</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="A new column from old ones, e.g. kWh per m²"><b>Feature engineering</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Finding in the title, labelled axes, no clutter"><b>Good charts</b><small>Tap to reveal</small></button></div><h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Order the steps</span><div class="q">Put the detective steps in order. Which step is each?</div><div class="mkey"><div><b>A</b> &nbsp;Step 1</div><div><b>B</b> &nbsp;Step 2</div><div><b>C</b> &nbsp;Step 3</div><div><b>D</b> &nbsp;Step 4</div></div><div class="mrow"><b>1. Visualise with a bar chart and scatter plot</b><select data-a="D" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="mrow"><b>2. Load the CSV and run <code>info()</code></b><select data-a="A" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="mrow"><b>3. Calculate kWh per m²</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="mrow"><b>4. Fill the missing floor area with the median</b><select data-a="B" aria-label="Match for item 4"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> </div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Why compare energy <i>per square metre</i> instead of total energy?</div><div class="opts"><button type="button">It's easier to type</button><button type="button">Big buildings naturally use more, so per m² is fairer</button><button type="button">Totals are always wrong</button><button type="button">pandas can't add totals</button></div><div class="ex" hidden> Per m² removes the size effect, so buildings of different sizes can be compared fairly.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">Which building should the detailed audit start with, based on total use?</div><div class="opts"><button type="button">Building A</button><button type="button">Building D</button><button type="button">Building C</button><button type="button">Building H</button></div><div class="ex" hidden> Building C uses 22,000 kWh, the highest total.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Floor area correlates 0.69 with energy, occupancy only 0.37. What should we examine?</div><div class="opts"><button type="button">Number of students only</button><button type="button">Lighting and air-conditioning across building areas</button><button type="button">Nothing, the correlation is too low</button><button type="button">Delete the occupancy column</button></div><div class="ex" hidden> Area relates more strongly to energy, so area-driven loads like lighting and AC are good suspects.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. You are ready for the Module 3 Quiz!</p>
+<figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_3.7_Module_3_Summary_in_60_Seconds.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure><h3>Flash cards: Module 3 in 60 seconds</h3><p>Say the answer out loud, then tap the card to check.</p><div class="flip"><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Tabular, time series, image, text, sensor/signal"><b>5 types of data</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="head(), shape, info(), describe()"><b>First look in pandas</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Missing values, duplicates, wrong types, outliers"><b>4 cleaning checks</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Mean, median, correlation, groupby"><b>Finding the story</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="A new column from old ones, e.g. kWh per m²"><b>Feature engineering</b><small>Tap to reveal</small></button><button type="button" aria-pressed="false" data-hint="Tap to reveal" data-back="Finding in the title, labelled axes, no clutter"><b>Good charts</b><small>Tap to reveal</small></button></div><!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-3-6"><summary><span class="tg"><b>Project</b>3 hours<i></i></span><span class="ttl">What makes city air bad?</span><span class="gl">Investigate a real air quality dataset from start to finish: question, cleaning, charts, findings, recommendation.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-3.6.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>Data file: <a href="../data/airquality.csv" download>airquality.csv</a>. The notebook loads it for you.</p><p class="callout">Real data: daily ozone, sunshine, wind and temperature in New York, May to September 1973 (153 days). It is a classic teaching dataset that comes with the R language.</p><p><strong>Your question:</strong> on which kind of day is ozone pollution high, and could a city warn people one day ahead?</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ozone_ppb</td>
+<td>Ozone in the air, parts per billion</td>
+</tr>
+<tr>
+<td>solar</td>
+<td>Sunshine energy (langleys)</td>
+</tr>
+<tr>
+<td>wind_mph</td>
+<td>Average wind speed</td>
+</tr>
+<tr>
+<td>temp_f</td>
+<td>Highest temperature, °F</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 1: Load and check.</strong></p>
+<pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;airquality.csv&quot;</span>)
+<span class="fn">print</span>(df.shape)
+<span class="fn">print</span>(df.<span class="fn">isnull</span>().<span class="fn">sum</span>())
+<span class="fn">print</span>(df.<span class="fn">describe</span>().<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">(153, 6)
+ozone_ppb    37
+solar         7
+wind_mph      0
+temp_f        0
+month         0
+day           0
+dtype: int64
+       ozone_ppb  solar  wind_mph  temp_f  month    day
+count      116.0  146.0     153.0   153.0  153.0  153.0
+mean        42.1  185.9      10.0    77.9    7.0   15.8
+std         33.0   90.1       3.5     9.5    1.4    8.9
+min          1.0    7.0       1.7    56.0    5.0    1.0
+25%         18.0  115.8       7.4    72.0    6.0    8.0
+50%         31.5  205.0       9.7    79.0    7.0   16.0
+75%         63.2  258.8      11.5    85.0    8.0   23.0
+max        168.0  334.0      20.7    97.0    9.0   31.0</pre>
+<p><strong>Step 2: Decide what to do with missing ozone.</strong> Ozone is the thing we are studying. If we fill 37 gaps with a guess, we invent results. So here we <strong>drop</strong> the days without ozone, and fill only the few missing <code>solar</code> values.</p>
+<pre class="py"><code>df = df.<span class="fn">dropna</span>(subset=[<span class="st">&quot;ozone_ppb&quot;</span>]).<span class="fn">copy</span>()
+df[<span class="st">&quot;solar&quot;</span>] = df[<span class="st">&quot;solar&quot;</span>].<span class="fn">fillna</span>(df[<span class="st">&quot;solar&quot;</span>].<span class="fn">median</span>())
+df[<span class="st">&quot;temp_c&quot;</span>] = ((df[<span class="st">&quot;temp_f&quot;</span>] - <span class="nu">32</span>) * <span class="nu">5</span> / <span class="nu">9</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+<span class="fn">print</span>(<span class="fn">len</span>(df), <span class="st">&quot;days left&quot;</span>)</code></pre><pre class="out">116 days left</pre>
+<p><strong>Step 3: Which months are worst?</strong></p>
+<pre class="py"><code><span class="fn">print</span>(df.<span class="fn">groupby</span>(<span class="st">&quot;month&quot;</span>)[<span class="st">&quot;ozone_ppb&quot;</span>].<span class="fn">agg</span>([<span class="st">&quot;count&quot;</span>, <span class="st">&quot;mean&quot;</span>, <span class="st">&quot;max&quot;</span>]).<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">       count  mean    max
+month                    
+5         26  23.6  115.0
+6          9  29.4   71.0
+7         26  59.1  135.0
+8         26  60.0  168.0
+9         29  31.4   96.0</pre>
+<p><strong>Step 4: What moves together with ozone?</strong></p>
+<pre class="py"><code><span class="fn">print</span>(df[[<span class="st">&quot;solar&quot;</span>, <span class="st">&quot;wind_mph&quot;</span>, <span class="st">&quot;temp_c&quot;</span>]].<span class="fn">corrwith</span>(df[<span class="st">&quot;ozone_ppb&quot;</span>]).<span class="fn">round</span>(<span class="nu">2</span>))</code></pre><pre class="out">solar       0.34
+wind_mph   -0.60
+temp_c      0.70
+dtype: float64</pre>
+<pre class="py"><code>fig, ax = plt.<span class="fn">subplots</span>(<span class="nu">1</span>, <span class="nu">2</span>, figsize=(<span class="nu">9</span>, <span class="nu">3.6</span>), sharey=<span class="kw">True</span>)
+ax[<span class="nu">0</span>].<span class="fn">scatter</span>(df[<span class="st">&quot;temp_c&quot;</span>], df[<span class="st">&quot;ozone_ppb&quot;</span>], alpha=<span class="nu">0.6</span>)
+ax[<span class="nu">0</span>].<span class="fn">set_xlabel</span>(<span class="st">&quot;Temperature (°C)&quot;</span>)
+ax[<span class="nu">0</span>].<span class="fn">set_ylabel</span>(<span class="st">&quot;Ozone (ppb)&quot;</span>)
+ax[<span class="nu">0</span>].<span class="fn">set_title</span>(<span class="st">&quot;Hot days: more ozone&quot;</span>)
+ax[<span class="nu">1</span>].<span class="fn">scatter</span>(df[<span class="st">&quot;wind_mph&quot;</span>], df[<span class="st">&quot;ozone_ppb&quot;</span>], alpha=<span class="nu">0.6</span>)
+ax[<span class="nu">1</span>].<span class="fn">set_xlabel</span>(<span class="st">&quot;Wind (mph)&quot;</span>)
+ax[<span class="nu">1</span>].<span class="fn">set_title</span>(<span class="st">&quot;Windy days: less ozone&quot;</span>)
+plt.<span class="fn">show</span>()</code></pre><img class="plot" loading="lazy" src="images/lab-3.6-1.png" alt="Chart: Hot days: more ozone; Windy days: less ozone">
+<p><strong>Careful:</strong> correlation is not proof of cause. Here chemistry supports the link: sunlight and heat help form ozone, and wind blows it away.</p>
+<div class="turn"><b>Your turn 1</b><p>Create a column <code>kind</code>: "hot and still" when <code>temp_c</code> is above 27 <strong>and</strong> <code>wind_mph</code> is below 10, otherwise "other". Compare the average ozone of the two groups.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>hot_still = (df[<span class="st">&quot;temp_c&quot;</span>] &gt; <span class="nu">27</span>) &amp; (df[<span class="st">&quot;wind_mph&quot;</span>] &lt; <span class="nu">10</span>)
+df[<span class="st">&quot;kind&quot;</span>] = hot_still.<span class="fn">map</span>({<span class="kw">True</span>: <span class="st">&quot;hot and still&quot;</span>, <span class="kw">False</span>: <span class="st">&quot;other&quot;</span>})
+<span class="fn">print</span>(df.<span class="fn">groupby</span>(<span class="st">&quot;kind&quot;</span>)[<span class="st">&quot;ozone_ppb&quot;</span>].<span class="fn">agg</span>([<span class="st">&quot;count&quot;</span>, <span class="st">&quot;mean&quot;</span>]).<span class="fn">round</span>(<span class="nu">1</span>))</code></pre><pre class="out">               count  mean
+kind                      
+hot and still     39  72.1
+other             77  27.0</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Call a day "bad" when ozone is above 80 ppb. How many of the bad days were "hot and still"? Would this simple rule make a useful warning?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>bad = df[<span class="st">&quot;ozone_ppb&quot;</span>] &gt; <span class="nu">80</span>
+<span class="fn">print</span>(<span class="st">&quot;Bad days:&quot;</span>, bad.<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="st">&quot;Bad days that were hot and still:&quot;</span>, (bad &amp; hot_still).<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="st">&quot;Hot and still days in total:&quot;</span>, hot_still.<span class="fn">sum</span>())</code></pre><pre class="out">Bad days: 16
+Bad days that were hot and still: 14
+Hot and still days in total: 39</pre></details></div>
+<p><strong>What to submit</strong></p>
+<ol>
+<li>Your notebook, with every step run from top to bottom.</li>
+<li>At least four charts, each with a title, axis labels and a one-sentence caption.</li>
+<li>Three findings, each with a number as evidence.</li>
+<li>One recommendation for the city, and one limitation of your data.</li>
+</ol>
+<p><strong>Prefer electricity?</strong> Do the same project with <code>electricity_demand.csv</code>: real half-hourly electricity demand in England and Wales, June to August 2000. Ask: at what time does demand peak, and how different are weekends?</p>
+</div></details>
+</section><!-- /more -->
+<h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Order the steps</span><div class="q">Put the detective steps in order. Which step is each?</div><div class="mkey"><div><b>A</b> &nbsp;Step 1</div><div><b>B</b> &nbsp;Step 2</div><div><b>C</b> &nbsp;Step 3</div><div><b>D</b> &nbsp;Step 4</div></div><div class="mrow"><b>1. Visualise with a bar chart and scatter plot</b><select data-a="D" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="mrow"><b>2. Load the CSV and run <code>info()</code></b><select data-a="A" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="mrow"><b>3. Calculate kWh per m²</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="mrow"><b>4. Fill the missing floor area with the median</b><select data-a="B" aria-label="Match for item 4"><option value="">Choose…</option><option value="A">A: Step 1</option><option value="B">B: Step 2</option><option value="C">C: Step 3</option><option value="D">D: Step 4</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> </div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Why compare energy <i>per square metre</i> instead of total energy?</div><div class="opts"><button type="button">It's easier to type</button><button type="button">Big buildings naturally use more, so per m² is fairer</button><button type="button">Totals are always wrong</button><button type="button">pandas can't add totals</button></div><div class="ex" hidden> Per m² removes the size effect, so buildings of different sizes can be compared fairly.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="2"><span class="lab">Quick check</span><div class="q">Which building should the detailed audit start with, based on total use?</div><div class="opts"><button type="button">Building A</button><button type="button">Building D</button><button type="button">Building C</button><button type="button">Building H</button></div><div class="ex" hidden> Building C uses 22,000 kWh, the highest total.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Floor area correlates 0.69 with energy, occupancy only 0.37. What should we examine?</div><div class="opts"><button type="button">Number of students only</button><button type="button">Lighting and air-conditioning across building areas</button><button type="button">Nothing, the correlation is too low</button><button type="button">Delete the occupancy column</button></div><div class="ex" hidden> Area relates more strongly to energy, so area-driven loads like lighting and AC are good suspects.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. You are ready for the Module 3 Quiz!</p>
 <nav class="navl"><a href="lesson-3.5.html">← 3.5 Charts That Say Something</a><a href="quiz-3.html">Module 3 Quiz →</a></nav>
 </main>
 <button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
@@ -186,5 +327,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>

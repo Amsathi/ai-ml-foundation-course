@@ -116,6 +116,41 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
 .colab{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:6px 0}
 #best{font-size:16px;margin-top:6px}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -124,6 +159,7 @@ button,textarea,.built,.rout{font-variant-ligatures:none;font-feature-settings:"
   <p class="meta">Read + code: 1.5 hours · 1 video · live Python</p>
   <p class="hook">Strings, f-strings and if / elif / else: the tools that let your program choose what to do, from motor alarms to electricity bills.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Slice and format text with string methods and f-strings</li><li>Write <code>if / elif / else</code> decisions and trace which branch runs</li><li>Avoid the two classic mistakes: missing colons and wrong indentation</li><li>Build an electricity bill and a grade calculator</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#practice">Practice: Practice problems 6 to 10</a> (about 40 min)</li></ul></div><!-- /more -->
 <div class="callout"><b>Live Python on this page.</b> The dark boxes marked <i>Try it live</i> run real Python in your browser. Edit the code and press <b>Run</b> (or Shift + Enter). The first run downloads Python once (about 13 MB), so give it a few seconds. You can also practise everything in <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>.</div>
 <h2>Strings, f-strings and decisions</h2>
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Make Your Code Decide</p>
@@ -175,6 +211,39 @@ print(f&quot;Units: {units} | Bill: Rs {bill}&quot;)</textarea><div class="row">
 # write your if / elif / else here
 </textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div>
 <div id="final" hidden class="remember">You scored <b></b>. Your code can decide now. Next up: loops!</div>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="practice"><summary><span class="tg"><b>Practice</b>about 40 min<i></i></span><span class="ttl">Practice problems 6 to 10</span><span class="gl">5 problems on this lesson: 3 easy, 2 medium. There are 30 across Module 2.</span></summary><div class="in">
+<p>Write your code in the box and press <b>Run</b>. Your output is checked for you. Try for at least five minutes before you open a solution.</p><h3><span class="lv">Easy</span>6. Even or odd</h3><div class="run" data-check="[&quot;^odd$&quot;]"><div class="task">Print <code>even</code> if the number is even, otherwise print <code>odd</code>.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:110px">n = 47
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>n = <span class="nu">47</span>
+<span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span>:
+    <span class="fn">print</span>(<span class="st">&quot;even&quot;</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">&quot;odd&quot;</span>)</code></pre></details><h3><span class="lv">Easy</span>7. Pass or fail</h3><div class="run" data-check="[&quot;^Pass$&quot;]"><div class="task">Print <code>Pass</code> if the marks are 40 or more, otherwise <code>Fail</code>. Test it with exactly 40.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:110px">marks = 40
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>marks = <span class="nu">40</span>
+<span class="kw">if</span> marks &gt;= <span class="nu">40</span>:
+    <span class="fn">print</span>(<span class="st">&quot;Pass&quot;</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">&quot;Fail&quot;</span>)</code></pre></details><h3><span class="lv">Easy</span>8. Clean a name</h3><div class="run" data-check="[&quot;^Ravi Kumar$&quot;]"><div class="task">Print the name with no extra spaces and capital first letters: <code>Ravi Kumar</code>.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:110px">name = &quot;  ravi KUMAR &quot;
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>name = <span class="st">&quot;  ravi KUMAR &quot;</span>
+<span class="fn">print</span>(name.<span class="fn">strip</span>().<span class="fn">title</span>())</code></pre></details><h3><span class="lv">Medium</span>9. Grade calculator</h3><div class="run" data-check="[&quot;^(Grade:? ?)?B$&quot;]"><div class="task">Print the grade for 78 marks: A for 90 and above, B for 75 and above, C for 50 and above, otherwise D.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:110px">marks = 78
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>marks = <span class="nu">78</span>
+<span class="kw">if</span> marks &gt;= <span class="nu">90</span>:
+    <span class="fn">print</span>(<span class="st">&quot;A&quot;</span>)
+<span class="kw">elif</span> marks &gt;= <span class="nu">75</span>:
+    <span class="fn">print</span>(<span class="st">&quot;B&quot;</span>)
+<span class="kw">elif</span> marks &gt;= <span class="nu">50</span>:
+    <span class="fn">print</span>(<span class="st">&quot;C&quot;</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">&quot;D&quot;</span>)</code></pre></details><h3><span class="lv">Medium</span>10. Safe to start?</h3><div class="run" data-check="[&quot;^STOP$&quot;]"><div class="task">The motor may start only when the temperature is below 80 <b>and</b> the door is closed. Print <code>START</code> or <code>STOP</code>.</div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor" style="--h:130px">temp = 65
+door_closed = False
+</textarea><div class="row"><button type="button" class="go">▶ Run</button><button type="button" class="rs">Reset code</button><span class="rst" aria-live="polite"></span></div><pre class="rout" aria-live="polite"></pre></div><details class="sol"><summary>Show a solution</summary><pre class="py"><code>temp = <span class="nu">65</span>
+door_closed = <span class="kw">False</span>
+<span class="kw">if</span> temp &lt; <span class="nu">80</span> <span class="kw">and</span> door_closed:
+    <span class="fn">print</span>(<span class="st">&quot;START&quot;</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">&quot;STOP&quot;</span>)</code></pre></details>
+</div></details>
+</section><!-- /more -->
 <nav class="navl"><a href="lesson-2.1.html">← 2.1 Hello, Python</a><a href="lesson-2.3.html">2.3 Loops →</a></nav>
 </main>
 <button type="button" class="music" id="music" aria-pressed="false" title="Soft background music, made in your browser">
@@ -257,6 +326,7 @@ def __m2_run(src):
         exec(code, ns)
     finally:
         sys.settrace(None)
+        sys.stdout.flush()
 `);res(py);},rej);
     s.onerror=()=>rej(new Error('Could not download Python'));document.head.appendChild(s);});
   return pyP;
@@ -334,4 +404,10 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
   ['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>{if(want&&!playing())start();show()}));});
 })();
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body></html>

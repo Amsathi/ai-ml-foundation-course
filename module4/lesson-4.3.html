@@ -95,6 +95,41 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){.fbk.show{animation:none}.music .bars i{animation:none;height:10px}.tile{transition:none}}
 @media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.stat b{font-size:20px}table{font-size:14px}}
 </style>
+<!-- more:css --><style>
+.gofw{position:relative;z-index:4;background:var(--bg);padding:1px 0 8px}
+details.add{border:2px solid var(--ink);border-radius:16px;margin:16px 0;background:var(--bg);scroll-margin-top:16px}
+details.add>summary{cursor:pointer;list-style:none;padding:16px 20px;display:grid;gap:4px;border-radius:14px}
+details.add>summary::-webkit-details-marker{display:none}
+details.add>summary:hover{background:var(--plane)}details.add summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.add .tg{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+.add .tg b{background:var(--yel);color:#151515;border-radius:6px;padding:1px 9px}
+.add .tg i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}.add .tg i::before{content:"Open +"}details[open].add>summary .tg i::before{content:"Close −"}
+.add .ttl{font-size:21px;font-weight:700;line-height:1.25}.add .gl{font-size:16px;color:var(--soft)}
+.add .in{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.add h3{margin:30px 0 8px}.add .in>ul,.add .in>ol{padding-left:1.3em;max-width:68ch}.add .in li{margin:5px 0}
+.add pre.out{white-space:pre;overflow-x:auto}
+.nbk{display:inline-block;background:var(--yel);color:#151515;font-weight:700;border-radius:10px;padding:10px 18px;text-decoration:none;margin:12px 0 4px}
+.plot{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.turn{border-left:5px solid var(--yel);background:var(--plane);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.turn p{margin:6px 0}
+.sol{margin-top:10px}.sol>summary{cursor:pointer;font-weight:700;min-height:32px}
+.act2{border:1.5px solid var(--line);background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.lab2{display:inline-block;background:var(--yel);color:#151515;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
+.q2{font-weight:700;font-size:18px;margin:8px 0 10px}.act2 label{display:block;margin:8px 0}.act2 input[type=range]{display:block;width:100%;margin-top:6px}
+.act2 .ck{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.act2 small{color:var(--soft)}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.fig2{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;color:var(--ink)}
+.folds{display:grid;gap:6px;margin:10px 0}.fr{display:grid;grid-template-columns:repeat(5,1fr) 52px;gap:6px;align-items:center}.fr i{height:24px;border-radius:6px;background:var(--line)}.fr i.ex{background:var(--yel)}.fr b{text-align:right}
+.btns2{display:flex;flex-wrap:wrap;gap:8px}.btns2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.hit.on{border-color:var(--ok);background:var(--okbg)}
+.act2 pre.out{white-space:pre-wrap}.steps li{margin:6px 0}
+.qq{border-top:1px dashed var(--line);padding:12px 0}.qq button{display:block;width:100%;margin:8px 0;font-weight:500;opacity:1}
+.qq button.y{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.qq button.x{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ink);margin-right:6px}
+.cs{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--plane)}.cs label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.cs input,.cs textarea{width:100%;max-width:none;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.newc a{color:var(--ink);font-weight:700}.newc ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:600px){.add .in{padding-inline:14px}details.add>summary{padding:14px}}
+</style><!-- /more -->
 </head>
 <body>
 <main class="wrap">
@@ -103,6 +138,7 @@ svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
   <p class="meta">Read time: 7 min · Activities: 12 min</p>
   <p class="hook">How much energy will a campus building use each month? Regression draws the best-fitting line through the data and uses it to predict numbers.</p>
   <div class="obj"><h2>By the end of this lesson you can</h2><ul><li>Explain what linear regression does</li><li>Build a model with Create, Fit, Predict in Scikit-learn</li><li>Read MAE, RMSE and R²</li></ul></div>
+<!-- more:top --><div class="callout newc"><b>Go further on this page</b><ul><li><a href="#lab-4-3">Lab: Predict house prices</a> (1.5 hours)</li></ul></div><!-- /more -->
 <figure class="vid" style="margin-inline:0"><p class="vt"><span>Video 1</span>Regression: Predicting a Number</p>
 <video controls preload="metadata" playsinline poster="videos/Lesson_4.3_Regression_Predicting_a_Number.jpg"><source src="videos/Lesson_4.3_Regression_Predicting_a_Number.mp4" type="video/mp4">Your browser can't play this video. <a href="videos/Lesson_4.3_Regression_Predicting_a_Number.mp4">Download it</a>.</video>
 <figcaption>Captions are built into the video. Can't see it? <a href="videos/Lesson_4.3_Regression_Predicting_a_Number.mp4" target="_blank" rel="noopener">Open the video directly</a>.</figcaption></figure>
@@ -126,6 +162,93 @@ y_pred = model.<span class="fn">predict</span>(X_test)      <span class="cm"># 3
 <div class="callout">Campus example: R² ≈ 0.48. Floor area alone explains only part of energy use; lab equipment and operating hours matter too.</div>
 <h2>Real world: concrete strength</h2>
 <p>Engineers normally wait 28 days to measure concrete's design strength. A model can estimate 28-day strength from the mix (cement, water, fly ash, curing age), so you know which mixes need more testing. The relationship isn't a straight line, so tree-based models often beat basic linear regression here.</p>
+<!-- more:body --><section class="gofw"><h2>Go further</h2>
+<details class="add" id="lab-4-3"><summary><span class="tg"><b>Lab</b>1.5 hours<i></i></span><span class="ttl">Predict house prices</span><span class="gl">Train a linear regression on real house data, measure its error in money, and find what drives the price.</span></summary><div class="in">
+<a class="nbk" href="https://colab.research.google.com/github/amsathi/ai-ml-foundation-course/blob/main/notebooks/lab-4.3.ipynb" target="_blank" rel="noopener">Open the notebook in Google Colab</a><p>Run each step yourself in Colab, or read along here. The green boxes show what you should see.</p><p>Data file: <a href="../data/house_prices.csv" download>house_prices.csv</a>. The notebook loads it for you.</p><p class="callout">Real data: 5,000 neighbourhoods from the 1990 California census. Prices are in US dollars of that time.</p><p>Each row is one <strong>neighbourhood</strong>, not one house. <code>price</code> is the middle house price there, <code>income</code> is the middle yearly income, and <code>people_per_home</code> is the average family size.</p>
+<pre class="py"><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+df = pd.<span class="fn">read_csv</span>(URL + <span class="st">&quot;house_prices.csv&quot;</span>)
+<span class="fn">print</span>(df.shape)
+<span class="fn">print</span>(df.<span class="fn">head</span>())
+<span class="fn">print</span>(df.<span class="fn">corr</span>()[<span class="st">&quot;price&quot;</span>].<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>).<span class="fn">round</span>(<span class="nu">2</span>))</code></pre><pre class="out">(5000, 7)
+   income  house_age  avg_rooms  people_per_home  latitude  longitude   price
+0   32500         39       4.50             1.78     34.06    -118.36  355000
+1   19784         37       4.99             2.61     36.78    -119.78   70700
+2   40132         46       4.48             3.78     37.73    -122.42  229400
+3   15208         52       3.91             2.30     37.81    -122.28  112500
+4   51795         37       5.41             2.51     33.82    -118.13  225400
+price              1.00
+income             0.68
+avg_rooms          0.16
+house_age          0.11
+longitude         -0.03
+latitude          -0.16
+people_per_home   -0.19
+Name: price, dtype: float64</pre>
+<p><strong>Step 1: Start with a baseline.</strong> Before any AI, ask: how wrong would I be if I always guessed the average price? Your model must beat this.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_absolute_error, r2_score
+
+X = df.<span class="fn">drop</span>(columns=<span class="st">&quot;price&quot;</span>)
+y = df[<span class="st">&quot;price&quot;</span>]
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="nu">0.2</span>, random_state=<span class="nu">42</span>)
+
+guess = [y_train.<span class="fn">mean</span>()] * <span class="fn">len</span>(y_test)
+<span class="fn">print</span>(<span class="st">&quot;Baseline error: $&quot;</span>, <span class="fn">round</span>(<span class="fn">mean_absolute_error</span>(y_test, guess)))</code></pre><pre class="out">Baseline error: $ 87628</pre>
+<p><strong>Step 2: One feature.</strong> Predict the price from income alone.</p>
+<pre class="py"><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+
+one = <span class="fn">LinearRegression</span>()
+one.<span class="fn">fit</span>(X_train[[<span class="st">&quot;income&quot;</span>]], y_train)
+p1 = one.<span class="fn">predict</span>(X_test[[<span class="st">&quot;income&quot;</span>]])
+<span class="fn">print</span>(<span class="st">&quot;Error: $&quot;</span>, <span class="fn">round</span>(<span class="fn">mean_absolute_error</span>(y_test, p1)))
+<span class="fn">print</span>(<span class="st">&quot;R2:&quot;</span>, <span class="fn">round</span>(<span class="fn">r2_score</span>(y_test, p1), <span class="nu">2</span>))
+<span class="fn">print</span>(<span class="st">&quot;Each extra $1,000 of income adds about $&quot;</span>, <span class="fn">round</span>(one.coef_[<span class="nu">0</span>] * <span class="nu">1000</span>))</code></pre><pre class="out">Error: $ 60264
+R2: 0.48
+Each extra $1,000 of income adds about $ 4033</pre>
+<p><strong>Step 3: All features.</strong></p>
+<pre class="py"><code>model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X_train, y_train)
+pred = model.<span class="fn">predict</span>(X_test)
+<span class="fn">print</span>(<span class="st">&quot;Error: $&quot;</span>, <span class="fn">round</span>(<span class="fn">mean_absolute_error</span>(y_test, pred)))
+<span class="fn">print</span>(<span class="st">&quot;R2:&quot;</span>, <span class="fn">round</span>(<span class="fn">r2_score</span>(y_test, pred), <span class="nu">2</span>))</code></pre><pre class="out">Error: $ 49627
+R2: 0.53</pre>
+<p><strong>Step 4: Look at the mistakes.</strong> Perfect predictions would sit on the dashed line.</p>
+<pre class="py"><code>plt.<span class="fn">figure</span>(figsize=(<span class="nu">6</span>, <span class="nu">4.5</span>))
+plt.<span class="fn">scatter</span>(y_test, pred, alpha=<span class="nu">0.3</span>)
+plt.<span class="fn">plot</span>([<span class="nu">0</span>, <span class="nu">500000</span>], [<span class="nu">0</span>, <span class="nu">500000</span>], <span class="st">&quot;k--&quot;</span>)
+plt.<span class="fn">xlabel</span>(<span class="st">&quot;Real price ($)&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="st">&quot;Predicted price ($)&quot;</span>)
+plt.<span class="fn">title</span>(<span class="st">&quot;Real vs predicted&quot;</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="st">&quot;Highest price in the data:&quot;</span>, df[<span class="st">&quot;price&quot;</span>].<span class="fn">max</span>())
+<span class="fn">print</span>(<span class="st">&quot;Neighbourhoods at that top price:&quot;</span>, (df[<span class="st">&quot;price&quot;</span>] == df[<span class="st">&quot;price&quot;</span>].<span class="fn">max</span>()).<span class="fn">sum</span>())</code></pre><pre class="out">Highest price in the data: 500001
+Neighbourhoods at that top price: 223</pre><img class="plot" loading="lazy" src="images/lab-4.3-1.png" alt="Chart: Real vs predicted">
+<p>See the column of dots on the far right? The census <strong>capped</strong> prices at the top, so every expensive area has the same value. No model can fix that. Always look for limits like this in your data.</p>
+<p>One dot is far below zero. A house can't cost minus a million dollars, so find out what happened there.</p>
+<pre class="py"><code>odd = X_test[pred &lt; -<span class="nu">100000</span>]
+<span class="fn">print</span>(odd)
+<span class="fn">print</span>(<span class="st">&quot;Usual people per home:&quot;</span>, df[<span class="st">&quot;people_per_home&quot;</span>].<span class="fn">median</span>())</code></pre><pre class="out">      income  house_age  avg_rooms  people_per_home  latitude  longitude
+1934   57485         26       5.37             51.4     37.89    -121.29
+Usual people per home: 2.83</pre>
+<p>The census counted 51 people per home there, when 3 is normal. That can happen around a prison, a hostel or an army base. One strange row can break a straight-line model.</p>
+<div class="turn"><b>Your turn 1</b><p>Remove the capped neighbourhoods (keep only prices below the maximum), then train again. Does the error go down?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>d2 = df[df[<span class="st">&quot;price&quot;</span>] &lt; df[<span class="st">&quot;price&quot;</span>].<span class="fn">max</span>()]
+A, B, a, b = <span class="fn">train_test_split</span>(d2.<span class="fn">drop</span>(columns=<span class="st">&quot;price&quot;</span>), d2[<span class="st">&quot;price&quot;</span>], test_size=<span class="nu">0.2</span>, random_state=<span class="nu">42</span>)
+m2 = <span class="fn">LinearRegression</span>().<span class="fn">fit</span>(A, a)
+<span class="fn">print</span>(<span class="st">&quot;Error: $&quot;</span>, <span class="fn">round</span>(<span class="fn">mean_absolute_error</span>(b, m2.<span class="fn">predict</span>(B))))</code></pre><pre class="out">Error: $ 47775</pre></details></div>
+<div class="turn"><b>Your turn 2</b><p>Predict the price for a new neighbourhood: income 50000, house_age 20, avg_rooms 5.5, people_per_home 3, latitude 34.05, longitude -118.25.</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code>new = pd.<span class="fn">DataFrame</span>([[<span class="nu">50000</span>, <span class="nu">20</span>, <span class="nu">5.5</span>, <span class="nu">3</span>, <span class="nu">34.05</span>, -<span class="nu">118.25</span>]], columns=X.columns)
+<span class="fn">print</span>(<span class="st">&quot;Predicted price: $&quot;</span>, <span class="fn">round</span>(model.<span class="fn">predict</span>(new)[<span class="nu">0</span>]))</code></pre><pre class="out">Predicted price: $ 250079</pre></details></div>
+<div class="turn"><b>Your turn 3</b><p>Replace <code>LinearRegression()</code> with <code>RandomForestRegressor(random_state=42)</code> from <code>sklearn.ensemble</code>. How much smaller is the error? Why might a forest do better with latitude and longitude?</p>
+<details class="sol"><summary>Show a solution</summary><pre class="py"><code><span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestRegressor
+rf = <span class="fn">RandomForestRegressor</span>(random_state=<span class="nu">42</span>, n_jobs=-<span class="nu">1</span>).<span class="fn">fit</span>(X_train, y_train)
+<span class="fn">print</span>(<span class="st">&quot;Error: $&quot;</span>, <span class="fn">round</span>(<span class="fn">mean_absolute_error</span>(y_test, rf.<span class="fn">predict</span>(X_test))))
+<span class="fn">print</span>(<span class="st">&quot;A line can only say &#x27;further north is cheaper&#x27;. Trees can find separate expensive areas on the map.&quot;</span>)</code></pre><pre class="out">Error: $ 35951
+A line can only say &#x27;further north is cheaper&#x27;. Trees can find separate expensive areas on the map.</pre></details></div>
+</div></details>
+</section><!-- /more -->
 <h2>Practice</h2><div class="board" aria-live="polite"><span class="sc" id="score">Score: <b>0</b> / 0</span><span class="pbar"><i id="pbar"></i></span><button type="button" id="reset">Start over</button></div><div class="act" data-q="match"><span class="lab">Match the following</span><div class="q">Match each step to its code.</div><div class="mkey"><div><b>A</b> &nbsp;<code>LinearRegression()</code></div><div><b>B</b> &nbsp;<code>model.fit(X_train, y_train)</code></div><div><b>C</b> &nbsp;<code>model.predict(X_test)</code></div></div><div class="mrow"><b>1. Create the model</b><select data-a="A" aria-label="Match for item 1"><option value="">Choose…</option><option value="A">A: LinearRegression()</option><option value="B">B: model.fit(X_train, y_train)</option><option value="C">C: model.predict(X_test)</option></select></div><div class="mrow"><b>2. Train it on the training data</b><select data-a="B" aria-label="Match for item 2"><option value="">Choose…</option><option value="A">A: LinearRegression()</option><option value="B">B: model.fit(X_train, y_train)</option><option value="C">C: model.predict(X_test)</option></select></div><div class="mrow"><b>3. Estimate values for new data</b><select data-a="C" aria-label="Match for item 3"><option value="">Choose…</option><option value="A">A: LinearRegression()</option><option value="B">B: model.fit(X_train, y_train)</option><option value="C">C: model.predict(X_test)</option></select></div><div class="row" style="margin-top:12px"><button type="button" class="chk">Check answers</button></div><div class="ex" hidden> Create, Fit, Predict.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Which measure gives more importance to large errors?</div><div class="opts"><button type="button">MAE</button><button type="button">RMSE</button><button type="button">R²</button><button type="button">Accuracy</button></div><div class="ex" hidden> RMSE squares the errors before averaging, so big ones count more.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Errors of a model on 4 buildings are 2, −4, 1 and −3 (thousand kWh). What is the MAE?</div><div class="opts"><button type="button">0</button><button type="button">2.5</button><button type="button">10</button><button type="button">−1</button></div><div class="ex" hidden> Average of the sizes: (2 + 4 + 1 + 3) / 4 = 2.5.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">A model has R² = 0.48. What does that mean?</div><div class="opts"><button type="button">48% of predictions are exactly right</button><button type="button">It explains about 48% of the variation</button><button type="button">The error is 0.48 kWh</button><button type="button">It is overfitting</button></div><div class="ex" hidden> R² is the share of variation explained.</div><div class="fbk" role="status"></div></div><div class="act" data-q="mcq" data-a="1"><span class="lab">Quick check</span><div class="q">Why might a tree-based model beat linear regression for concrete strength?</div><div class="opts"><button type="button">Trees are always better</button><button type="button">The relationship is not a simple straight line</button><button type="button">Linear regression can't use numbers</button><button type="button">Trees need no data</button></div><div class="ex" hidden> Curved, non-linear patterns suit trees better.</div><div class="fbk" role="status"></div></div><div class="act" data-q="fib" data-a="[&quot;evaluate&quot;]"><span class="lab">Fill in the blank</span><div class="q">Remember the four words: Create, Fit, Predict and ______.</div><div class="row"><input type="text" placeholder="Type your answer" aria-label="Your answer" autocomplete="off" spellcheck="false"><button type="button" class="chk">Check</button></div><div class="ex" hidden> Always check the model after predicting.</div><div class="fbk" role="status"></div></div><p id="final" hidden class="remember">You scored <b></b>. Next: classification, predicting a category.</p>
 <nav class="navl"><a href="lesson-4.2.html">← 4.2 The ML Workflow</a><a href="lesson-4.4.html">4.4 Classification →</a></nav>
 </main>
@@ -194,5 +317,11 @@ vids.forEach(v=>{v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.paus
 })();
 const ar=document.getElementById('area');ar.oninput=()=>{const a=+ar.value;document.getElementById('aVal').textContent=a;document.getElementById('ePred').textContent=Math.round(780+14*a).toLocaleString('en-IN');};
 </script>
+<!-- more:js --><script>(()=>{
+const op=()=>{const h=decodeURIComponent(location.hash.slice(1)),d=h&&document.getElementById(h);if(d&&d.matches('details.add')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',op);op();
+document.querySelectorAll('.newc a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href').replace(/\./g,'\\.'));if(d)d.open=true;}));
+document.querySelectorAll('.qq').forEach(q=>{const b=[...q.querySelectorAll('button')],a=+q.dataset.a;b.forEach((x,i)=>x.addEventListener('click',()=>{b.forEach(y=>y.disabled=true);x.classList.add(i===a?'y':'x');b[a].classList.add('y');const w=q.querySelector('.why');w.hidden=false;w.insertAdjacentHTML('afterbegin',i===a?'<b>Correct.</b> ':'<b>Not quite. The right answer is marked.</b> ');}));});
+})()</script><!-- /more -->
 </body>
 </html>
