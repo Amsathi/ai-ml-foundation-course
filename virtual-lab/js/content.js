@@ -1,0 +1,229 @@
+/* content.js - all teaching text, in one place.
+   theory uses a tiny markup: "## heading", "- list item", blank line = new paragraph.
+   quiz answer = index of the correct option (0 = first). Options are shuffled on screen. */
+window.LAB_CONTENT = [
+  {
+    id: 'intro-ai', sim: 'intro-ai', icon: 'rings', title: 'Introduction to Artificial Intelligence', level: 'Beginner', minutes: 20,
+    summary: 'See how AI, machine learning and deep learning differ by giving all three the same job.',
+    objective: 'To understand the relationship between Artificial Intelligence, Machine Learning and Deep Learning, and to compare how each one solves the same problem.',
+    outcomes: ['Explain AI, ML and DL in your own words', 'Tell a rule-based system apart from a learning system', 'Place everyday applications in the right category'],
+    theory: `## Three words, one inside the other
+Artificial Intelligence (AI) is the widest idea: any computer system that does a task we normally connect with human thinking. A chess program that follows rules written by a person is AI, even though it learns nothing.
+
+Machine Learning (ML) is one way of building AI. We do not write the rules. We give the computer examples, and it finds the pattern.
+
+Deep Learning (DL) is one kind of ML. It uses neural networks with several layers. Each layer builds on the one before it, so the network can find useful patterns in raw data such as images, sound and text.
+
+## Rules or learning?
+- Rule-based AI: a person writes "if the message contains FREE, mark it as spam". It is easy to explain and easy to fool.
+- Machine learning: the computer counts which words appear in spam and in normal messages, then works out a probability.
+- Deep learning: words become numbers, the numbers pass through layers of neurons, and the network adjusts its weights until its answers improve.
+
+## Which one should you choose?
+Deep learning is not always best. It usually needs more data and more computing power. When a clear rule exists, a rule is cheaper and safer. When there is a modest amount of tidy data, classic machine learning often works very well.`,
+    steps: ['Tap each ring in the diagram and read its meaning.', 'Type a message, or pick an example, and compare the three verdicts.', 'Find a message where the three methods disagree. Press Record observation.', 'Sort the eight applications into the correct category and press Check.'],
+    conclusionHint: 'Which method was easiest to fool? Why did the learning methods sometimes disagree?',
+    quiz: [
+      { q: 'Which statement is correct?', o: ['Deep learning is a part of machine learning', 'Machine learning is a part of deep learning', 'AI is a part of deep learning', 'AI and machine learning are unrelated'], a: 0, why: 'AI is the widest field. ML sits inside AI, and DL sits inside ML.' },
+      { q: 'A thermostat turns on the AC when the room is above 26 °C, using a rule set by a person. What is it?', o: ['A rule-based system', 'A machine learning system', 'A deep learning system', 'A trained neural network'], a: 0, why: 'A person wrote the rule. Nothing was learned from data.' },
+      { q: 'What does a machine learning system need that a rule-based system does not?', o: ['Example data to learn from', 'A faster internet connection', 'A person to write every rule', 'A robot body to act with'], a: 0, why: 'ML finds patterns from examples in place of hand-written rules.' },
+      { q: 'What makes deep learning "deep"?', o: ['It uses several layers of neurons', 'It uses very difficult questions', 'It stores data deep in memory', 'It needs a very large screen'], a: 0, why: 'Depth refers to the number of layers in the network.' },
+      { q: 'You have a clear, fixed tax rule to apply. What is the best choice?', o: ['Write the rule directly in code', 'Train a deep neural network on it', 'Collect a million images first', 'Use clustering to find the rule'], a: 0, why: 'When an exact rule is known, coding it is simpler, cheaper and always correct.' }
+    ]
+  },
+  {
+    id: 'ml-simulator', sim: 'ml-simulator', icon: 'cluster', title: 'Machine Learning Simulator', level: 'Beginner', minutes: 25,
+    summary: 'Train a model with labels, then take the labels away and watch it find groups by itself.',
+    objective: 'To compare supervised learning (learning with labels) and unsupervised learning (finding groups without labels) on the same data.',
+    outcomes: ['Explain supervised and unsupervised learning', 'Explain why data is split into training and test sets', 'Read model accuracy and make a prediction for a new point'],
+    theory: `## Supervised learning: learning with answers
+Every training example comes with the correct answer, called a label. The model studies the examples and then predicts labels for new data. Spam detection and disease screening are common uses.
+
+This lab uses a nearest-centroid classifier. It finds the average point (the centroid) of each class. A new point gets the label of the closest centroid. That is the whole method.
+
+## Unsupervised learning: finding groups
+Here there are no labels. K-means clustering looks for K groups:
+- Place K centres.
+- Give each point to its nearest centre.
+- Move each centre to the average of its points.
+- Repeat until no point changes group.
+
+## Why we keep a test set
+A student who memorises the question bank may still fail a new question. A model is the same. We hide some data during training and use it only for testing. Test accuracy tells us how the model does on data it has not seen.
+
+Accuracy = correct predictions ÷ total predictions
+
+K-means has no accuracy of its own, because it never saw any labels. Its own score is inertia: the total squared distance from each point to its centre. Lower means tighter groups.`,
+    steps: ['Choose Supervised and pick a dataset.', 'Press Train model. Read the accuracy on the test set.', 'Tap anywhere on the plot to predict a new point.', 'Record the observation, then try a harder dataset.', 'Switch to Unsupervised, choose K, and press Step until the centres stop moving.', 'Record this result too and compare.'],
+    conclusionHint: 'Did K-means find the same groups as the real labels? On which dataset did it struggle?',
+    quiz: [
+      { q: 'What does supervised learning need?', o: ['Data with correct labels', 'Data with no labels at all', 'A person watching the screen', 'Only image data'], a: 0, why: 'The labels are the "supervision".' },
+      { q: 'Why do we test on data that was not used for training?', o: ['To check how the model does on new data', 'To make the training run faster', 'To give the model extra examples', 'To remove wrong labels from the data'], a: 0, why: 'Good results on training data alone can come from memorising.' },
+      { q: 'A shop wants to group customers by buying habits, with no groups known in advance. Which method fits?', o: ['Clustering', 'Classification', 'Linear regression', 'Spam filtering'], a: 0, why: 'There are no labels, so this is unsupervised learning.' },
+      { q: 'A model gets 36 of 45 test points right. What is its accuracy?', o: ['80%', '36%', '45%', '90%'], a: 0, why: '36 ÷ 45 = 0.80.' },
+      { q: 'What does the K in K-means stand for?', o: ['The number of groups to find', 'The number of data points', 'The number of features', 'The number of correct labels'], a: 0, why: 'You choose K before the method starts.' }
+    ]
+  },
+  {
+    id: 'linear-regression', sim: 'linear-regression', icon: 'line', title: 'Linear Regression', level: 'Beginner', minutes: 25,
+    summary: 'Enter your own data, fit a line by hand, then see how close you came to the best line.',
+    objective: 'To fit a straight line to data, use it for prediction, and measure its error.',
+    outcomes: ['Explain slope, intercept and residual', 'Calculate and interpret MSE and R²', 'Describe how gradient descent reduces error', 'See what happens when the learning rate is too large'],
+    theory: `## Predicting a number
+Classification predicts a category. Regression predicts a number, such as marks, price or current. Linear regression assumes the relationship is a straight line:
+
+y = m·x + b
+
+Here m is the slope (how much y changes when x goes up by 1) and b is the intercept (the value of y when x is 0).
+
+## Measuring error
+The gap between a real point and the line is called a residual. We square the residuals so that positive and negative gaps do not cancel, then take the average:
+
+MSE = average of (actual y − predicted y)²
+
+RMSE is the square root of MSE, so it has the same unit as y. R² compares your line with simply guessing the average: 1 is perfect, 0 is no better than the average, and a negative value is worse than the average.
+
+## Two ways to find the best line
+- Least squares: a formula gives the exact best line in one step.
+- Gradient descent: start with a poor line and improve it in small steps. The learning rate decides the size of each step.
+
+If the learning rate is too small, learning is slow. If it is too large, each step jumps past the answer and the error grows. For a single line we do not need gradient descent, but large models such as neural networks depend on it.
+
+This lab scales x and y before gradient descent so that one learning rate works for every dataset. The line is converted back to your units for display.`,
+    steps: ['Choose a dataset, or choose My own data and enter pairs such as 3, 42.', 'Move the slope and intercept sliders to make MSE as small as you can. Record it.', 'Press Best fit and compare it with your line. Record it.', 'Run gradient descent with learning rate 0.1, then try 1.05 and watch the error.', 'Enter an x value and read the prediction.', 'Load Marks with one outlier. See how one point pulls the line.'],
+    conclusionHint: 'How close was your hand-fitted line? What did a large learning rate do? What did one outlier do?',
+    quiz: [
+      { q: 'In y = m·x + b, what does m tell us?', o: ['How much y changes when x goes up by 1', 'The value of y when x is 0', 'The average error of the line', 'The number of data points'], a: 0, why: 'm is the slope. b is the value of y at x = 0.' },
+      { q: 'A line is y = 4x + 30. What does it predict for x = 10?', o: ['70', '44', '340', '40'], a: 0, why: '4 × 10 + 30 = 70.' },
+      { q: 'Why are residuals squared in MSE?', o: ['So positive and negative gaps do not cancel', 'So that the error is always below 1', 'So that the line becomes a curve', 'So that x and y have equal units'], a: 0, why: 'Squaring also gives large errors more weight.' },
+      { q: 'What usually happens when the learning rate is far too large?', o: ['The error can grow instead of shrinking', 'The line reaches the best fit instantly', 'The data points move to the line', 'The slope always becomes zero'], a: 0, why: 'Each step jumps past the lowest point, and may land further away.' },
+      { q: 'Which task is regression?', o: ['Predicting the price of a flat', 'Deciding if an email is spam', 'Naming the animal in a photo', 'Grouping songs without labels'], a: 0, why: 'A price is a number. The others are categories or groups.' }
+    ]
+  },
+  {
+    id: 'classification', sim: 'classification', icon: 'split', title: 'Classification Simulator', level: 'Intermediate', minutes: 30,
+    summary: 'Run Decision Tree, KNN and Logistic Regression on the same data and compare them fairly.',
+    objective: 'To train three classification algorithms, study their decision boundaries and compare them using accuracy and a confusion matrix.',
+    outcomes: ['Describe how KNN, Decision Tree and Logistic Regression decide', 'Read a confusion matrix', 'Recognise overfitting by comparing training and test accuracy', 'Choose a suitable algorithm for a dataset'],
+    theory: `## Three ways to decide
+- K-Nearest Neighbours (KNN) looks at the K closest training points and takes a vote. A small K follows every detail. A large K gives a smoother result.
+- A Decision Tree asks a chain of yes/no questions such as "Is petal width below 0.8?". Its boundary is made of straight steps. Maximum depth limits how many questions it may ask.
+- Logistic Regression turns a weighted sum of the features into a probability. Its boundary is always a straight line, so it cannot separate a ring from its centre.
+
+## Confusion matrix
+Accuracy hides which mistakes were made. In a confusion matrix, each row is the actual class and each column is the predicted class. The diagonal holds the correct answers. Everything else is a mistake.
+- Precision: of all points predicted as class A, how many really were A?
+- Recall: of all points that really were A, how many did we find?
+
+## Overfitting
+When training accuracy is very high but test accuracy is clearly lower, the model has memorised noise. Try KNN with K = 1: training accuracy is perfect because every point is its own nearest neighbour. That says nothing about new data.`,
+    steps: ['Choose a dataset and an algorithm.', 'Press Train and test. Look at the coloured decision regions.', 'Read the confusion matrix. Find which classes are mixed up.', 'Record the observation. Repeat with the other two algorithms on the same split.', 'Try KNN with K = 1 and compare training and test accuracy.', 'Press New split. See how much the accuracy changes by chance.'],
+    conclusionHint: 'Which algorithm suited which dataset, and why? How much did accuracy change with a new split?',
+    quiz: [
+      { q: 'In the confusion matrix used here, where are the correct predictions?', o: ['On the diagonal', 'In the first row only', 'In the last column only', 'Everywhere except the diagonal'], a: 0, why: 'On the diagonal the actual class equals the predicted class.' },
+      { q: 'Training accuracy is 100% and test accuracy is 71%. What is the most likely problem?', o: ['Overfitting', 'Underfitting', 'A perfect model', 'Too much test data'], a: 0, why: 'The model fits the training data far better than new data.' },
+      { q: 'Which algorithm always draws a straight boundary on two raw features?', o: ['Logistic Regression', 'KNN with K = 1', 'A deep Decision Tree', 'KNN with K = 5'], a: 0, why: 'It compares weighted sums, which gives a straight line.' },
+      { q: 'KNN with K = 5 finds neighbours A, A, B, A, B. What does it predict?', o: ['A', 'B', 'Neither, it is a tie', 'Both A and B'], a: 0, why: 'A has 3 votes and B has 2.' },
+      { q: '100 people are tested and 5 are ill. A model says everyone is healthy. Which is true?', o: ['Accuracy is 95% but it finds no ill person', 'Accuracy is 5% because it is useless', 'Accuracy is 100% as most are healthy', 'Recall for the ill class is 95%'], a: 0, why: 'This is why accuracy alone is not enough. Recall for the ill class is 0.' }
+    ]
+  },
+  {
+    id: 'neural-network', sim: 'neural-network', icon: 'network', title: 'Neural Network Playground', level: 'Intermediate', minutes: 35,
+    summary: 'Add neurons and layers, press Train, and watch the weights and the boundary change.',
+    objective: 'To build a small neural network, train it with backpropagation, and study the effect of layers, neurons, learning rate and epochs.',
+    outcomes: ['Name the parts of a neural network', 'Explain forward pass, loss and backpropagation', 'Explain why hidden layers are needed for problems such as XOR', 'Read a training curve'],
+    theory: `## One neuron
+A neuron multiplies each input by a weight, adds a bias, and passes the total through an activation function:
+
+output = f(w₁·x₁ + w₂·x₂ + b)
+
+The activation f (tanh, ReLU or sigmoid) adds a bend. Without it, any number of layers would still give only a straight boundary.
+
+## Layers
+- Input layer: the two features x1 and x2.
+- Hidden layers: neurons that build new features from the layer before.
+- Output layer: one neuron per class. Softmax turns the outputs into probabilities that add up to 1.
+
+## How it learns
+- Forward pass: data goes in, predictions come out.
+- Loss: a single number that says how wrong the predictions are.
+- Backpropagation: works out how much each weight added to the loss.
+- Update: each weight moves a small step in the direction that lowers the loss.
+
+One pass over all the training data is one epoch.
+
+## The XOR problem
+In XOR, opposite corners share a class. No single straight line can separate them. A network with no hidden layer fails, and a network with one small hidden layer can succeed. This is the simplest proof that hidden layers matter.`,
+    steps: ['Choose the XOR dataset and remove all hidden layers. Press Train. Note the poor accuracy and record it.', 'Add one hidden layer with 4 neurons and train again. Record it.', 'Change the learning rate to 0.01, then to 1, and compare the loss curves.', 'Tap the plot to send a point through the network and watch each neuron.', 'Try the Spiral dataset. Find the smallest network that reaches 90% test accuracy.'],
+    conclusionHint: 'What changed when you added a hidden layer? Which learning rate worked best? What was your smallest network for Spiral?',
+    quiz: [
+      { q: 'What does an activation function add to a network?', o: ['The ability to form curved boundaries', 'More training data for each class', 'A guarantee of full accuracy', 'Extra input features from outside'], a: 0, why: 'Without it, stacked layers behave like a single straight-line model.' },
+      { q: 'What is one epoch?', o: ['One pass over all the training data', 'One neuron in a hidden layer', 'One update of a single weight', 'One wrong prediction'], a: 0, why: 'A network usually needs many epochs.' },
+      { q: 'What does backpropagation calculate?', o: ['How much each weight contributed to the loss', 'How many layers the network should have', 'Which data points should be deleted', 'How fast the computer is running'], a: 0, why: 'These gradients tell each weight which way to move.' },
+      { q: 'Why does a network with no hidden layer fail on XOR?', o: ['One straight line cannot separate the classes', 'XOR has too many data points to read', 'The learning rate is always too small', 'XOR has no correct answers'], a: 0, why: 'Opposite corners share a class, so a single line is never enough.' },
+      { q: 'Training loss keeps falling but test loss starts rising. What does this suggest?', o: ['The network is starting to overfit', 'The network has stopped learning', 'The test set is being trained on', 'The learning rate is zero'], a: 0, why: 'It is fitting details of the training data that do not hold for new data.' }
+    ]
+  },
+  {
+    id: 'computer-vision', sim: 'computer-vision', icon: 'eye', title: 'Computer Vision Laboratory', level: 'Intermediate', minutes: 25,
+    summary: 'Upload a photo and let a real detection model find objects in it, inside your own browser.',
+    objective: 'To see how a computer reads an image as numbers, apply filters, and detect objects with a pre-trained neural network.',
+    outcomes: ['Explain how an image is stored as numbers', 'Describe what a convolution filter does', 'Read bounding boxes and confidence scores', 'Discuss why detection models make mistakes'],
+    theory: `## An image is a grid of numbers
+Each pixel holds three numbers from 0 to 255 for red, green and blue. A 600 × 400 photo is 7,20,000 numbers. The computer has to find meaning in them.
+
+## Filters
+A filter is a small 3 × 3 grid of weights. It slides across the image, multiplies, and adds. One set of weights blurs the image. Another lights up the edges. This operation is called convolution.
+
+In a Convolutional Neural Network (CNN), nobody writes the filter weights. The network learns them. Early layers often respond to edges and colours, and later layers respond to shapes and objects.
+
+## Object detection
+Classification answers "what is in this image?". Detection also answers "where?". It returns a bounding box, a label and a confidence score for each object.
+
+This lab uses COCO-SSD, a model already trained by its authors on a large set of labelled photos. You are using it, not training it. It knows only 80 kinds of object, such as person, dog, cup and car. Anything else is missed or given the wrong name.
+
+## Confidence is not certainty
+A score of 90% is the model's own score. It does not mean the answer is right 90 times out of 100. Raising the threshold removes doubtful boxes but may also hide correct ones.`,
+    steps: ['Choose a sample image. Apply the filters and see what the edges look like.', 'Press Load model, then Detect objects.', 'Read the labels and confidence scores. Record the observation.', 'Move the threshold and watch boxes appear and disappear.', 'Upload your own photo. Find one object the model misses or names wrongly.'],
+    conclusionHint: 'Which objects were detected well, and which were missed or wrong? What threshold gave the best balance?',
+    quiz: [
+      { q: 'How does a computer store a colour image?', o: ['As a grid of numbers for red, green and blue', 'As a written description of the scene', 'As a list of the objects inside it', 'As a single number for the whole image'], a: 0, why: 'Every pixel holds three values.' },
+      { q: 'What does object detection give that image classification does not?', o: ['The location of each object', 'The size of the image file', 'The name of the photographer', 'The colour of every pixel'], a: 0, why: 'Detection returns bounding boxes along with labels.' },
+      { q: 'You raise the confidence threshold from 30% to 80%. What is likely?', o: ['Fewer boxes are shown', 'More boxes are shown', 'The model is retrained', 'The image gets sharper'], a: 0, why: 'Only detections above the threshold are kept.' },
+      { q: 'The model has never learned the class "autorickshaw". What may it do?', o: ['Miss it or give it another label', 'Create the new label by itself', 'Search the web for the name', 'Refuse to open the photo'], a: 0, why: 'It can answer only with the classes it was trained on.' },
+      { q: 'In a CNN, where do the filter weights come from?', o: ['They are learned during training', 'They are typed in by the user', 'They are copied from the photo', 'They are random at every use'], a: 0, why: 'Training adjusts the filters so that the predictions improve.' }
+    ]
+  },
+  {
+    id: 'generative-ai', sim: 'generative-ai', icon: 'chat', title: 'Generative AI Laboratory', level: 'Intermediate', minutes: 30,
+    summary: 'See how text is generated word by word, then practise writing prompts that work.',
+    objective: 'To understand how a language model generates text and to practise writing clear, effective prompts.',
+    outcomes: ['Explain next-word prediction and temperature', 'Write a prompt with role, task, context, format and length', 'Explain why AI answers must be checked'],
+    theory: `## Predicting the next word
+A language model writes one small piece of text at a time. It looks at the text so far, gives a probability to every possible next piece, picks one, and repeats. Large models do this with billions of learned weights. The tiny model in this lab does it by counting word pairs in about 40 sentences, so you can see every number.
+
+## Temperature
+Temperature controls how adventurous the choice is. A low temperature almost always picks the most likely word. A high temperature gives unlikely words a better chance, so the text is more varied and more likely to go wrong.
+
+## A good prompt
+- Role: who should the AI act as? "You are a physics tutor."
+- Task: what exactly should it do? "Explain Ohm's law."
+- Context: who is it for? "For a first-year engineering student."
+- Format: how should the answer look? "In 4 bullet points."
+- Length: how long? "Under 100 words."
+
+You do not need all five every time. Add what the AI could not guess.
+
+## Always check the answer
+A language model produces text that sounds likely, not text that has been proved true. It can state wrong facts with full confidence. This is called hallucination. Check facts, never paste private information, and follow your college's rules on using AI.`,
+    steps: ['In Next-word model, type "the model" and look at the probabilities.', 'Set temperature to 0.2, generate three sentences, then try 2. Compare them.', 'In Prompt lab, send a weak prompt such as "Ohm\'s law".', 'Improve it using the checklist and send it again. Record both.', 'Complete the prompt exercises.'],
+    conclusionHint: 'How did temperature change the text? Which part of the prompt improved the answer most?',
+    quiz: [
+      { q: 'How does a language model write a sentence?', o: ['It predicts the next piece of text again and again', 'It copies one full answer from a website', 'It asks a person to write each reply', 'It looks up a fixed list of sentences'], a: 0, why: 'Each new piece depends on the text so far.' },
+      { q: 'You want almost the same answer every time. Which temperature suits you?', o: ['A low temperature', 'A high temperature', 'The highest possible value', 'Temperature has no effect'], a: 0, why: 'A low temperature favours the most likely choice.' },
+      { q: 'Which prompt is the most effective?', o: ['Explain recursion to a first-year student in 4 bullet points', 'Tell me everything about recursion right now please', 'Recursion', 'Write something good about programming topics'], a: 0, why: 'It states the task, the reader, the format and the length.' },
+      { q: 'What is a hallucination in generative AI?', o: ['A confident answer that is false', 'A picture made by a computer', 'A prompt with a spelling mistake', 'A reply that takes too long'], a: 0, why: 'The text sounds likely but is not true.' },
+      { q: 'What should you do before using an AI answer in your report?', o: ['Check the facts with a reliable source', 'Change the font so it looks original', 'Ask for the same answer twice', 'Trust it if it sounds confident'], a: 0, why: 'Confidence in the wording is not proof.' }
+    ]
+  }
+];
