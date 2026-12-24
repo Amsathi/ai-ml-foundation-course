@@ -141,8 +141,8 @@ Accuracy hides which mistakes were made. In a confusion matrix, each row is the 
 - Recall: of all points that really were A, how many did we find?
 
 ## Overfitting
-When training accuracy is very high but test accuracy is clearly lower, the model has memorised noise. Try KNN with K = 1: training accuracy is perfect because every point is its own nearest neighbour. That says nothing about new data.`,
-    steps: ['Choose a dataset and an algorithm.', 'Press Train and test. Look at the coloured decision regions.', 'Read the confusion matrix. Find which classes are mixed up.', 'Record the observation. Repeat with the other two algorithms on the same split.', 'Try KNN with K = 1 and compare training and test accuracy.', 'Press New split. See how much the accuracy changes by chance.'],
+When training accuracy is very high but test accuracy is clearly lower, the model has memorised noise. Try KNN with K = 1: training accuracy is perfect, or close to it, because every point is its own nearest neighbour. It falls short of 100% only when points of different classes have identical measurements, as some iris sepals do. High training accuracy says nothing about new data.`,
+    steps: ['Choose a dataset and an algorithm.', 'Find the points with a dark outline. These are the test points, which the model never learns from. Press Train and test, then look at the coloured decision regions.', 'Read the confusion matrix. Find which classes are mixed up.', 'Record the observation. Repeat with the other two algorithms on the same split.', 'Try KNN with K = 1 and compare training and test accuracy.', 'Press New split. Different points are outlined now. See how much the test accuracy changes by chance.'],
     conclusionHint: 'Which algorithm suited which dataset, and why? How much did accuracy change with a new split?',
     quiz: [
       { q: 'In the confusion matrix used here, where are the correct predictions?', o: ['On the diagonal', 'In the first row only', 'In the last column only', 'Everywhere except the diagonal'], a: 0, why: 'On the diagonal the actual class equals the predicted class.' },

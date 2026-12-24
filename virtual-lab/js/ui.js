@@ -113,10 +113,11 @@
       });
       this.ro = new ResizeObserver(() => this.draw()); this.ro.observe(this.c);
     }
-    set(st) { // {X, y, classes, features, region(x)->probabilities, hollow:Set, centres, probe, plain}
+    set(st) { // {X, y, classes, features, region(x)->probabilities, hollow:Set or outline:Set (two ways to mark test points), centres, probe, plain}
       const pad = j => { const v = st.X.map(p => p[j]), a = Math.min(...v), b = Math.max(...v), g = (b - a || 1) * .08; return [a - g, b + g]; };
       st.bx = pad(0); st.by = pad(1); this.state = st;
-      UI.fill(this.key, st.plain ? h('li', {}, 'Grey points: labels hidden') : st.classes.map((n, i) => h('li', {}, swatch(i), n)), st.hollow && h('li', {}, 'White centre: test point'));
+      UI.fill(this.key, st.plain ? h('li', {}, 'Grey points: labels hidden') : st.classes.map((n, i) => h('li', {}, swatch(i), n)), st.hollow && h('li', {}, 'White centre: test point'),
+        st.outline && [h('li', {}, swatch(0, '#8793aa'), `Training point (${st.X.length - st.outline.size})`), h('li', {}, swatch(0, '#8793aa', true), h('b', {}, `Dark outline: test point (${st.outline.size})`))]);
       this.draw();
     }
     inv(px, py) {
@@ -137,7 +138,10 @@
       ticks(...st.by, 5).forEach(v => { g.textAlign = 'right'; g.fillText(v, m.l - 7, Y(v) + 4); g.beginPath(); g.moveTo(m.l, Y(v)); g.lineTo(m.l + iw, Y(v)); g.globalAlpha = .5; g.stroke(); g.globalAlpha = 1; });
       g.fillStyle = '#10223a'; g.textAlign = 'center'; g.fillText(st.features[0], m.l + iw / 2, H - 6);
       g.save(); g.translate(11, m.t + ih / 2); g.rotate(-Math.PI / 2); g.fillText(st.features[1], 0, 0); g.restore();
-      st.X.forEach((p, i) => {
+      const order = st.X.map((_, i) => i); if (st.outline) order.sort((a, b) => st.outline.has(a) - st.outline.has(b)); // outlined points go on top
+      order.forEach(i => {
+        const p = st.X[i];
+        if (st.outline && st.outline.has(i)) return outlined(g, X(p[0]), Y(p[1]), st.y[i], w < 480 ? 4.4 : 5.6, UI.COLORS[st.y[i]]);
         UI.mark(g, X(p[0]), Y(p[1]), st.plain ? 0 : st.y[i], 4.6);
         const col = st.plain ? '#8793aa' : UI.COLORS[st.y[i]];
         const hollow = st.hollow && st.hollow.has(i);
@@ -151,9 +155,14 @@
     }
     destroy() { this.ro.disconnect(); }
   };
-  function swatch(i) {
+  function outlined(g, x, y, c, r, col, k = 1) { // white halo, dark line, class colour inside
+    UI.mark(g, x, y, c, r); g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.lineWidth = 5 * k; g.stroke();
+    g.fillStyle = col; g.fill(); g.strokeStyle = '#211529'; g.lineWidth = 2.4 * k; g.stroke();
+  }
+  function swatch(i, col = UI.COLORS[i], ring) {
     const c = h('canvas', { width: 28, height: 28, class: 'sw' }), g = c.getContext('2d');
-    UI.mark(g, 14, 14, i, 9); g.fillStyle = UI.COLORS[i]; g.fill(); return c;
+    if (ring) outlined(g, 14, 14, i, 10, col, 1.8); else { UI.mark(g, 14, 14, i, 9); g.fillStyle = col; g.fill(); }
+    return c;
   }
   function ticks(a, b, n) {
     const raw = (b - a) / n, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 5, 10].map(k => k * p).find(k => k >= raw), out = [];
