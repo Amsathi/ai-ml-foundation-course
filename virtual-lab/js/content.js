@@ -21,7 +21,7 @@ Deep Learning (DL) is one kind of ML. It uses neural networks with several layer
 
 ## Which one should you choose?
 Deep learning is not always best. It usually needs more data and more computing power. When a clear rule exists, a rule is cheaper and safer. When there is a modest amount of tidy data, classic machine learning often works very well.`,
-    steps: ['Tap each ring in the diagram and read its meaning.', 'Type a message, or pick an example, and compare the three verdicts.', 'Find a message where the three methods disagree. Press Record observation.', 'Sort the eight applications into the correct category and press Check.'],
+    steps: ['Tap each ring in the diagram and read its meaning.', 'Type a message, or pick an example, and compare the three verdicts. The neural network card shows what its two hidden layers did.', 'Press Show the 24 training messages to see which words the models learned from.', 'Find a message where the three methods disagree. Press Record observation.', 'Sort the eight applications into the correct category and press Check. Read the reason under each answer.'],
     conclusionHint: 'Which method was easiest to fool? Why did the learning methods sometimes disagree?',
     quiz: [
       { q: 'Which statement is correct?', o: ['Deep learning is a part of machine learning', 'Machine learning is a part of deep learning', 'AI is a part of deep learning', 'AI and machine learning are unrelated'], a: 0, why: 'AI is the widest field. ML sits inside AI, and DL sits inside ML.' },
