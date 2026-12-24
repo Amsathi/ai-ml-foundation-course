@@ -109,7 +109,7 @@
         h('section', { class: 'part' }, h('h3', {}, 'Signal chart'), tr), h('section', { class: 'part' }, h('h3', {}, 'Acceptance tests'), h('div', { class: 'row' }, UI.btn('Run acceptance tests', test, 'main')), res));
       draw(); raf = requestAnimationFrame(loop);
       return {
-        missing: 'Run the acceptance tests first, then record.', destroy() { cancelAnimationFrame(raf); update.stop(); },
+        ownReset: true, missing: 'Run the acceptance tests first, then record.', destroy() { cancelAnimationFrame(raf); update.stop(); },
         observe: () => results && { canvas: picture(prog), row: { Program: `${prog.length} rungs`, 'Acceptance tests': `${results.filter(r => r.ok).length} of ${results.length} passed`, 'Not passed': results.filter(r => !r.ok).map(r => r.name).join('; ') || 'none', 'Worked solution opened': helped ? 'yes' : 'no' } }
       };
     };

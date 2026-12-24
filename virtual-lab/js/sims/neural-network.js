@@ -21,7 +21,7 @@ SIMS['neural-network'] = host => {
   }
   const log = () => hist.push([net.epoch, net.loss(sp.train.X, sp.train.y), net.loss(sp.test.X, sp.test.y)]);
   function train() {
-    if (dead) { UI.toast('The weights became too large. Press Reset, then use a smaller learning rate.'); return; }
+    if (dead) { UI.toast('The weights became too large. Press New random weights, then use a smaller learning rate.'); return; }
     target = net.epoch + ep.value; go.textContent = 'Pause';
     (function loop() {
       for (let i = 0; i < 4 && net.epoch < target; i++) net.trainEpoch(sp.train.X, sp.train.y, RATES[lr.value], 16);
@@ -51,11 +51,11 @@ SIMS['neural-network'] = host => {
     loss.data.labels = hist.map(v => v[0]); loss.data.datasets[0].data = hist.map(v => v[1]); loss.data.datasets[1].data = hist.map(v => v[2]); loss.update();
     const L = hist[hist.length - 1];
     fill(out, UI.stats([['Epoch', net.epoch], ['Training accuracy', dead ? 'stopped' : UI.pct(net.accuracy(sp.train.X, sp.train.y))], ['Test accuracy', dead ? 'stopped' : UI.pct(net.accuracy(sp.test.X, sp.test.y)), `${sp.test.y.length} test points`], ['Training loss', L ? UI.num(L[1], 3) : 'n/a']]),
-      dead ? h('p', { class: 'warn' }, 'Training broke down because the weights grew too large. Press Reset and use a smaller learning rate.') : !net.epoch ? h('p', {}, 'The weights are random, so the network is only guessing. Press Train.') : null,
+      dead ? h('p', { class: 'warn' }, 'Training broke down because the weights grew too large. Press New random weights and use a smaller learning rate.') : !net.epoch ? h('p', {}, 'The weights are random, so the network is only guessing. Press Train.') : null,
       probe && !dead && h('p', { class: 'answer' }, `Your point: ${q.classes[net.predict(probe)]} with probability ${UI.pct(Math.max(...net.proba(probe)))}.`));
   }
   host.append(UI.badge('real', 'The network is trained in your browser by backpropagation. Nothing is pre-recorded.'), h('div', { class: 'bench' }, h('div', { class: 'controls' }, ds.el, layers, act.el, lr.el, ep.el,
-    h('div', { class: 'row' }, go, UI.btn('Reset', () => { seed++; reset(); }))), stage));
+    h('div', { class: 'row' }, go, UI.btn('New random weights', () => { seed++; reset(); }))), stage));
   reset(); const ro = new ResizeObserver(() => drawNet()); ro.observe(svgBox);
   return {
     observe: () => net.epoch > 0 && !dead && { canvas: plot.c, row: { Dataset: d().name, Network: net.sizes.join('-'), Activation: act.value, 'Learning rate': RATES[lr.value], Epochs: net.epoch, 'Test accuracy': UI.pct(net.accuracy(sp.test.X, sp.test.y)) } },
