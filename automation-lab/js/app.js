@@ -59,7 +59,7 @@
   // The dashboard picture is the real conveyor experiment, run by its own ladder program.
   let heroRun = 0;
   function heroMachine(box, cap) {
-    const me = ++heroRun, task = TASKS.TASKS.conveyor, rig = new TASKS.Rig(task, TASKS.copy(task.solution)), paint = SCENES.conveyor(box), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0, acc = 0, full = 0;
+    const me = ++heroRun, task = TASKS.TASKS.conveyor, rig = new TASKS.Rig(task, TASKS.copy(task.solution)), paint = VIEW3D(box, 'conveyor', { flat: SCENES.conveyor }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0, acc = 0, full = 0;
     rig.pulse('Start'); rig.run(9); const say = () => { cap.textContent = `This conveyor is run by a real ladder program in your browser. Good boxes in this batch: ${rig.plc.fb.C1.cv} of 5.`; }; paint(rig, 0); say(); if (calm) return;
     (function loop(t) { if (me !== heroRun || !box.isConnected) return; requestAnimationFrame(loop); if (!t) return; acc += Math.min(.2, (t - (last || t)) / 1000); const dt = last ? (t - last) / 1000 : 0; last = t; while (acc >= .05) { rig.step(.05); acc -= .05; } if (rig.get('Done')) { full += dt; if (full > 2.5) { full = 0; rig.pulse('Reset'); rig.pulse('Start'); } } paint(rig, Math.min(dt, .1)); say(); })();
   }

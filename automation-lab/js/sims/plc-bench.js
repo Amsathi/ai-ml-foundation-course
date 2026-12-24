@@ -47,15 +47,15 @@
       const task = TASKS.TASKS[key], saved = work.get() || {}; let prog = saved.prog || copy(task.start), helped = !!saved.helped, undo = [], sel = null, rig, live = [], running = true, results = null, raf = 0, last = 0, acc = 0, trace = [], tick = 0;
       const IO = Object.assign({}, task.inputs, task.outputs), isIn = k => k in task.inputs;
       const stage = h('div', { class: 'machine' }), ctl = h('div', { class: 'row panel' }), ioBox = h('div', { class: 'scroll' }), lad = h('div', { class: 'ladder' }), warn = h('div'), res = h('div', { 'aria-live': 'polite' }), st = h('pre', { class: 'stcode' }), tr = h('canvas', { class: 'trace', role: 'img', 'aria-label': 'Signal chart of the last 20 seconds' });
-      const update = SCENES[key](stage);
+      const acts = {}, update = VIEW3D(stage, key, { flat: SCENES[key], acts });
       const power = () => { rig = new TASKS.Rig(task, prog); Object.entries(sw).forEach(([k, v]) => { rig.inp[k] = v; }); trace = []; tick = 0; };
       // ----- operator panel -----
       const sw = {}; Object.entries(task.inputs).forEach(([k, d]) => { if (d.kind !== 'auto') sw[k] = d.kind === 'nc' || d.kind === 'trip'; });
       Object.entries(task.inputs).forEach(([k, d]) => {
         if (d.kind === 'auto') return; const rest = sw[k], put = v => { sw[k] = v; rig.inp[k] = v; };
-        if (d.kind === 'switch' || d.kind === 'trip') { const b = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', onclick: () => { put(!sw[k]); const on = sw[k] !== rest; b.setAttribute('aria-pressed', String(on)); b.textContent = d.kind === 'trip' ? (on ? 'Reset overload' : 'Trip overload') : `${k}: ${on ? 'on' : 'off'}`; } }, d.kind === 'trip' ? 'Trip overload' : `${k}: off`); ctl.append(b); return; }
+        if (d.kind === 'switch' || d.kind === 'trip') { const b = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', onclick: () => { put(!sw[k]); const on = sw[k] !== rest; b.setAttribute('aria-pressed', String(on)); b.textContent = d.kind === 'trip' ? (on ? 'Reset overload' : 'Trip overload') : `${k}: ${on ? 'on' : 'off'}`; } }, d.kind === 'trip' ? 'Trip overload' : `${k}: off`); ctl.append(b); acts[k] = { down: () => b.click() }; return; }
         let t0 = 0, down = false; const press = () => { if (down) return; down = true; t0 = performance.now(); put(!rest); b.classList.add('down'); }, up = () => { if (!down) return; down = false; const w = Math.max(0, 160 - (performance.now() - t0)); setTimeout(() => { if (!down) { put(rest); b.classList.remove('down'); } }, w); };
-        const b = h('button', { type: 'button', class: 'btn push' + (d.kind === 'nc' ? ' stop' : ''), onpointerdown: press, onpointerup: up, onpointercancel: up, onpointerleave: up, oncontextmenu: ev => ev.preventDefault(), onkeydown: ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); press(); } }, onkeyup: up, onblur: up }, d.label.replace(/ \(.*/, '')); ctl.append(b);
+        const b = h('button', { type: 'button', class: 'btn push' + (d.kind === 'nc' ? ' stop' : ''), onpointerdown: press, onpointerup: up, onpointercancel: up, onpointerleave: up, oncontextmenu: ev => ev.preventDefault(), onkeydown: ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); press(); } }, onkeyup: up, onblur: up }, d.label.replace(/ \(.*/, '')); ctl.append(b); acts[k] = { down: press, up };
       });
       const run = UI.btn('Stop PLC', () => { running = !running; run.textContent = running ? 'Stop PLC' : 'Run PLC'; if (running) power(); else { rig.plc.v = {}; rig.plc.fb = {}; rig.plc.flow.clear(); paint(0); } }), restart = UI.btn('Restart machine', () => { power(); });
       // ----- I/O list -----
@@ -109,7 +109,7 @@
         h('section', { class: 'part' }, h('h3', {}, 'Signal chart'), tr), h('section', { class: 'part' }, h('h3', {}, 'Acceptance tests'), h('div', { class: 'row' }, UI.btn('Run acceptance tests', test, 'main')), res));
       draw(); raf = requestAnimationFrame(loop);
       return {
-        missing: 'Run the acceptance tests first, then record.', destroy() { cancelAnimationFrame(raf); },
+        missing: 'Run the acceptance tests first, then record.', destroy() { cancelAnimationFrame(raf); update.stop(); },
         observe: () => results && { canvas: picture(prog), row: { Program: `${prog.length} rungs`, 'Acceptance tests': `${results.filter(r => r.ok).length} of ${results.length} passed`, 'Not passed': results.filter(r => !r.ok).map(r => r.name).join('; ') || 'none', 'Worked solution opened': helped ? 'yes' : 'no' } }
       };
     };

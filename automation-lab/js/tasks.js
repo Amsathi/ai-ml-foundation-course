@@ -46,9 +46,9 @@
         { name: 'Motor keeps running forward after the start button is released', run: T => { T.pulse('StartF'); return T.get('K1') && !T.get('K2'); } },
         { name: 'Motor keeps running in reverse after the start button is released', run: T => { T.pulse('StartR'); return T.get('K2') && !T.get('K1'); } },
         { name: 'Stop button stops the motor, and it stays stopped', run: T => { T.pulse('StartF'); const was = T.get('K1'); T.pulse('Stop'); return was && !T.get('K1'); } },
-        { name: 'Overload trip stops the motor and lights the lamp', run: T => { T.run(.2); if (T.get('H1')) return false; T.pulse('StartF'); const was = T.get('K1'); T.set('OL', false); T.run(.3); return was && !T.get('K1') && T.get('H1'); } },
+        { name: 'Overload trip stops the motor in both directions and lights the lamp', run: T => { T.run(.2); if (T.get('H1')) return false; return [['StartF', 'K1'], ['StartR', 'K2']].every(([b, k]) => { T.pulse(b); const was = T.get(k); T.set('OL', false); T.run(.3); const ok = was && !T.get(k) && T.get('H1'); T.set('OL', true); T.run(.3); return ok; }); } },
         { name: 'After the overload is reset, the motor does not restart by itself', run: T => { T.pulse('StartF'); const was = T.get('K1'); T.set('OL', false); T.run(.3); T.set('OL', true); T.run(.3); return was && !T.get('K1') && !T.get('K2'); } },
-        { name: 'Forward and reverse contactors are never on together', run: T => { let bad = false; T.watch(() => { if (T.get('K1') && T.get('K2')) bad = true; }); T.pulse('StartF'); const was = T.get('K1'); T.pulse('StartR'); T.pulse('Stop'); T.set('StartF', true); T.set('StartR', true); T.run(.5); return was && !bad; } }]
+        { name: 'Contactors are never on together, and the direction changes only after a stop', run: T => { let bad = false; T.watch(() => { if (T.get('K1') && T.get('K2')) bad = true; }); T.pulse('StartF'); T.pulse('StartR'); let was = T.get('K1') && !T.get('K2'); T.pulse('Stop'); T.pulse('StartR'); T.pulse('StartF'); was = was && T.get('K2') && !T.get('K1'); T.pulse('Stop'); T.set('StartF', true); T.set('StartR', true); T.run(.5); return was && !bad; } }]
     },
     timers: {
       inputs: { Switch: io('Machine switch', '%I0.0', 'switch'), Part: io('Part sensor', '%I0.1', 'push'), Reset: io('Reset counter', '%I0.2', 'push') },
