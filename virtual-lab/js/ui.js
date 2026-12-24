@@ -41,6 +41,11 @@
     return { el, get value() { return value; }, set(v) { value = v; draw(); }, options(x) { o.options = x; draw(); } };
   };
   UI.stats = rows => h('dl', { class: 'stats' }, rows.map(([k, v, note]) => h('div', {}, h('dt', {}, k), h('dd', {}, v), note && h('small', {}, note))));
+  UI.tip = (label, text) => { // a label that explains itself on hover, tap or keyboard focus
+    const t = h('span', { class: 'tiptext', role: 'tooltip', id: 'tip' + (++tips) }, text);
+    return [h('button', { type: 'button', class: 'tip', 'aria-describedby': t.id, onclick: e => e.currentTarget.focus(), onkeydown: e => { if (e.key === 'Escape') e.currentTarget.blur(); } }, label, h('i', { 'aria-hidden': 'true' }, '?')), t];
+  };
+  let tips = 0;
   UI.badge = (kind, text) => h('p', { class: 'badge ' + kind }, h('b', {}, { real: 'Real', simulated: 'Simulated', live: 'Live AI' }[kind]), ' ', text);
   UI.pct = v => (v == null ? 'n/a' : (Math.round(v * 1000) / 10) + '%');
   UI.num = (v, d = 2) => (v == null || !isFinite(v)) ? 'too large to show' : Math.abs(v) >= 1e6 ? v.toExponential(2) : String(+v.toFixed(d));

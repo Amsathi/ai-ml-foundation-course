@@ -115,7 +115,7 @@ RMSE is the square root of MSE, so it has the same unit as y. R² compares your 
 If the learning rate is too small, learning is slow. If it is too large, each step jumps past the answer and the error grows. For a single line we do not need gradient descent, but large models such as neural networks depend on it.
 
 This lab scales x and y before gradient descent so that one learning rate works for every dataset. The line is converted back to your units for display.`,
-    steps: ['Choose a dataset, or choose My own data and enter pairs such as 3, 42.', 'Move the slope and intercept sliders to make MSE as small as you can. Record it.', 'Press Best fit and compare it with your line. Record it.', 'Run gradient descent with learning rate 0.1, then try 1.05 and watch the error.', 'Enter an x value and read the prediction.', 'Load Marks with one outlier. See how one point pulls the line.'],
+    steps: ['Choose a dataset, or choose My own data and enter pairs such as 3, 42.', 'Move the slope and intercept sliders to make MSE as small as you can. Record it.', 'Press Best fit and compare it with your line. Record it.', 'Run gradient descent with learning rate 0.1 and watch the error curve fall. Then try 1.05 and watch it grow.', 'Enter an x value and read the prediction.', 'Load Marks with one outlier. See how one point pulls the line.'],
     conclusionHint: 'How close was your hand-fitted line? What did a large learning rate do? What did one outlier do?',
     quiz: [
       { q: 'In y = m·x + b, what does m tell us?', o: ['How much y changes when x goes up by 1', 'The value of y when x is 0', 'The average error of the line', 'The number of data points'], a: 0, why: 'm is the slope. b is the value of y at x = 0.' },
