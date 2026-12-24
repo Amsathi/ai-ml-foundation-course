@@ -72,3 +72,11 @@ Open `#admin`. Without the server, edits stay in your browser until you download
 - Name, logo and pass mark: `js/config.js`; colours: top of `css/styles.css`
 
 `npm test` checks the engines and the server. Libraries: Chart.js 4.6.3 (MIT), jsPDF 4.2.1 (MIT), Red Hat fonts (SIL OFL 1.1).
+
+## 3D equipment
+
+`js/view3d.js` (viewer and parts) and `js/equipment3d.js` (one model per experiment) draw the equipment with three.js 0.188.0 (MIT, `vendor/three-lab.min.js`). The models are generic: they follow the usual shape and colours of industrial devices, but are not copies of a make. They need WebGL. Without it, the PLC experiments show the 2D diagram and all experiments still work. P&ID, circuit, ladder and operator-screen drawings stay flat because that is how the standards draw them.
+
+## Use in an LMS
+
+Use the SCORM 1.2 package (`...-scorm.zip`), or host the `public` folder on an https address and embed it with an iframe. The SCORM package reports status, score (percentage of experiments completed) and time.
