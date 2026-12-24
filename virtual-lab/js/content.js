@@ -32,29 +32,54 @@ Deep learning is not always best. It usually needs more data and more computing 
     ]
   },
   {
-    id: 'ml-simulator', sim: 'ml-simulator', icon: 'cluster', title: 'Machine Learning Simulator', level: 'Beginner', minutes: 25,
+    id: 'ml-simulator', sim: 'ml-simulator', icon: 'cluster', title: 'Machine Learning Simulator', level: 'Beginner', minutes: 40,
     summary: 'Train a model with labels, then take the labels away and watch it find groups by itself.',
     objective: 'To compare supervised learning (learning with labels) and unsupervised learning (finding groups without labels) on the same data.',
-    outcomes: ['Explain supervised and unsupervised learning', 'Explain why data is split into training and test sets', 'Read model accuracy and make a prediction for a new point'],
-    theory: `## Supervised learning: learning with answers
-Every training example comes with the correct answer, called a label. The model studies the examples and then predicts labels for new data. Spam detection and disease screening are common uses.
+    outcomes: ['Explain supervised and unsupervised learning', 'Explain why data is split into training and test sets, and what the test share changes', 'Explain what K means and choose a sensible value for it', 'Read model accuracy and make a prediction for a new point'],
+    theory: `## What is machine learning?
+In ordinary programming, a person writes the rules. In machine learning, we give the computer examples and it finds the rule. This experiment shows the two basic ways to learn from examples: with answers and without answers.
 
-This lab uses a nearest-centroid classifier. It finds the average point (the centroid) of each class. A new point gets the label of the closest centroid. That is the whole method.
+## What does a dataset look like?
+A dataset is a table. Each row is one item, such as one fruit. Each column is a feature, which is a measured value such as weight or sweetness. Sometimes there is one more column, the label, which holds the correct answer, such as "Apple".
 
-## Unsupervised learning: finding groups
-Here there are no labels. K-means clustering looks for K groups:
-- Place K centres.
-- Give each point to its nearest centre.
-- Move each centre to the average of its points.
-- Repeat until no point changes group.
+With two features we can draw every row as a dot on a graph. One feature gives the position from left to right. The other gives the position from bottom to top. Items that are alike appear close together. Both methods in this experiment depend on that idea.
+
+## Supervised learning: learning with answers
+Every training example comes with its label. The model studies the examples and then predicts labels for new data. Spam detection and reading handwritten digits are common uses.
+
+This lab uses a nearest-centroid classifier:
+- Find the average position of each class. This is its centre, or centroid.
+- For a new point, measure the distance to every centre.
+- Give the point the label of the nearest centre.
+
+Example: class A has its centre at (2, 2) and class B at (8, 6). A new point is at (4, 3). Its distance to A is √(2² + 1²) = 2.24. Its distance to B is √(4² + 3²) = 5. A is nearer, so the prediction is A.
 
 ## Why we keep a test set
 A student who memorises the question bank may still fail a new question. A model is the same. We hide some data during training and use it only for testing. Test accuracy tells us how the model does on data it has not seen.
 
 Accuracy = correct predictions ÷ total predictions
 
-K-means has no accuracy of its own, because it never saw any labels. Its own score is inertia: the total squared distance from each point to its centre. Lower means tighter groups.`,
-    steps: ['Choose Supervised and pick a dataset.', 'Press Train model. Read the accuracy on the test set.', 'Tap anywhere on the plot to predict a new point.', 'Record the observation, then try a harder dataset.', 'Switch to Unsupervised, choose K, and press Step until the centres stop moving.', 'Record this result too and compare.'],
+How much should we hide? With a very small test set, a few lucky or unlucky points change the score. With a very large test set, little is left to learn from. For small datasets, 20% to 30% is a common choice. You will test this yourself.
+
+## Unsupervised learning: finding groups
+Here there are no labels. The computer can only look for items that are alike and put them together. This is called clustering. Shops use it to group customers with similar habits.
+
+K-means clustering makes K groups:
+- Place K centres.
+- Give each point to its nearest centre.
+- Move each centre to the average of its points.
+- Repeat until no point changes group.
+
+## What is K, and who chooses it?
+K is the number of groups. You choose it before the method starts. K-means always makes exactly K groups, whether or not they make sense. If K is too small, different kinds of items are mixed. If K is too large, one natural group is cut into pieces.
+
+To choose K, use what you know about the data, the purpose of the groups, and the elbow method. In the elbow method you try several values of K, draw the inertia for each one, and look for the bend in the line.
+
+K-means has no accuracy of its own, because it never saw any labels. Its own score is inertia: the total squared distance from each point to its centre. Lower means tighter groups. But inertia always falls when K rises, so the lowest inertia is not the best K.
+
+## Why this lab scales the features
+Weight runs from 50 to 400 grams, but sweetness only from 0 to 10. Without scaling, the distance would depend almost entirely on weight. So the lab first converts each feature to a common scale. The plot still shows the original units.`,
+    steps: ['Read Part 1 and choose Supervised.', 'In Part 2, start with Fruits. Read what one dot, each axis and each colour means.', 'In Part 3, read why we keep test data. Press Test it to compare five test sizes.', 'In Part 4, press Train model. Read the accuracy and the explanation below it, then tap the plot to predict a new point. Press Record observation.', 'Choose Iris sepals (harder) and train again. Compare the accuracy and record it.', 'Switch to Unsupervised. In Part 3, read what K is. Press Test it to see K from 1 to 6 and find the bend.', 'In Part 4, set your K. Press Step several times and watch the centres move until it finishes. Record the observation.', 'Try a K that is too small and one that is too large. Note what changes.'],
     conclusionHint: 'Did K-means find the same groups as the real labels? On which dataset did it struggle?',
     quiz: [
       { q: 'What does supervised learning need?', o: ['Data with correct labels', 'Data with no labels at all', 'A person watching the screen', 'Only image data'], a: 0, why: 'The labels are the "supervision".' },
