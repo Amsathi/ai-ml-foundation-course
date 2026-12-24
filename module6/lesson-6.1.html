@@ -217,5 +217,6 @@ else{out.className='fbk show '+(ntBad?'w':'r');out.innerHTML=ntBad?'<b>Sounds fl
 document.getElementById('ntReset').onclick=()=>{ntS=0;ntT='The capital of India is';ntBad=false;ntDraw();};ntDraw();
 const tk=document.getElementById('tkIn');function tkc(){const w=(tk.value.trim().match(/\S+/g)||[]).length;document.getElementById('tkW').textContent=w;document.getElementById('tkT').textContent=Math.round(w*100/75);}tk.addEventListener('input',tkc);tkc();
 </script>
+<!-- more:course --><script src="../assets/config.js"></script><script src="../assets/course.js"></script><!-- /more -->
 </body>
 </html>
