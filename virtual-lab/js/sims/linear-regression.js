@@ -110,6 +110,7 @@ SIMS['linear-regression'] = host => {
       h('div', { class: 'field' }, h('label', { for: 'x3x' }, 'Predict y for x ='), at), pred, sel.el, box), stage));
   load();
   return {
+    ownReset: true,
     observe: () => pts.length > 1 && (() => { const q = ML.regressionMetrics(xs(), ys(), line.m, line.b); return { canvas: cv, row: { Dataset: R[key].name + ` (${pts.length} points)`, Method: how, Line: `y = ${UI.num(line.m)}x + ${UI.num(line.b)}`, MSE: UI.num(q.mse), 'R²': q.r2 == null ? 'n/a' : UI.num(q.r2, 3) } }; })(),
     destroy() { stop(); chart.destroy(); lossChart && lossChart.destroy(); }
   };

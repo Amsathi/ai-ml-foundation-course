@@ -84,13 +84,20 @@
     }
 
     function lab() {
-      const host = h('div', { class: 'sim' }), obs = h('div'), notes = h('textarea', { id: 'notes', rows: 3, maxlength: 3000, oninput: () => { p.notes = notes.value; STORE.save(); } }); notes.value = p.notes;
+      let host = h('div', { class: 'sim' }); const top = h('div', { class: 'head', hidden: true }, h('h2', {}, 'Experiment'), UI.btn('Reset', reset, '', { 'aria-label': 'Reset the experiment' })), obs = h('div'), notes = h('textarea', { id: 'notes', rows: 3, maxlength: 3000, oninput: () => { p.notes = notes.value; STORE.save(); } }); notes.value = p.notes;
       const rec = h('button', { type: 'button', class: 'btn main', onclick: record }, 'Record observation');
       fill(box, h('details', { class: 'steps', open: true }, h('summary', {}, 'Steps'), h('ol', {}, e.steps.map(t => h('li', {}, t))), h('details', { class: 'tip' }, h('summary', {}, 'Stuck? Get a hint'), h('p', {}, e.hint))), guess(),
-        e.sim ? host : null, h('section', { class: 'part' }, h('h2', {}, 'Observations'), h('p', {}, e.sim ? 'Press the button to save the current result of the experiment above. Record at least one.' : 'Write what you observed below, then record it.'), h('div', { class: 'row' }, rec), obs,
+        e.sim ? [top, host] : null, h('section', { class: 'part' }, h('h2', {}, 'Observations'), h('p', {}, e.sim ? 'Press the button to save the current result of the experiment above. Record at least one.' : 'Write what you observed below, then record it.'), h('div', { class: 'row' }, rec), obs,
           h('div', { class: 'field' }, h('label', { for: 'notes' }, 'My notes'), notes)), next('quiz', 'Go to the quiz'));
-      if (e.sim && SIMS[e.sim]) APP.sim = SIMS[e.sim](host); else if (e.sim) fill(host, h('p', { class: 'warn' }, `The simulator "${e.sim}" is not installed.`));
-      list();
+      mount(); list();
+      function mount() {
+        if (e.sim && SIMS[e.sim]) { APP.sim = SIMS[e.sim](host); top.hidden = !!APP.sim.ownReset; } // ownReset: the simulator has its own way back to the start
+        else if (e.sim) fill(host, h('p', { class: 'warn' }, `The simulator "${e.sim}" is not installed.`));
+      }
+      function reset() { // starts the simulator again in a new box, so nothing from the old run can reach it
+        const old = host; stopSim(); host = h('div', { class: 'sim', style: `min-height:${old.offsetHeight}px` }); old.replaceWith(host); mount();
+        requestAnimationFrame(() => { host.style.minHeight = ''; }); UI.toast('Experiment reset. Your recorded observations are kept.');
+      }
       function guess() {
         const g = UI.seg({ label: e.predict.q, value: p.guess, options: e.predict.o.map(t => [t, t]), on: v => { p.guess = v; STORE.save(); } });
         return h('section', { class: 'part guess' }, h('h3', {}, 'First, make a prediction'), h('p', {}, e.predict.q), g.el, h('p', { class: 'hint' }, 'There is no mark for this. It is saved with your observation, so you can compare it with what happens.'));
