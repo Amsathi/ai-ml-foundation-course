@@ -87,3 +87,4 @@ main{display:block}#stage{position:absolute;inset:0}
 .parts{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.slide{margin:6px 0}.shots{grid-template-columns:150px minmax(0,1fr);margin:8px 0}h2{margin-top:12px}.kick{margin:8px 0 6px}.prog button{min-height:36px}.prog{margin-bottom:6px}
 }}
 @media(max-width:860px){#big,.views button[data-v=touch]{display:none}#bar{display:contents}}
+@media(min-width:861px){#bar .ctl{min-width:0}#bar .ctl button{flex:none}#tabs{flex:none}}

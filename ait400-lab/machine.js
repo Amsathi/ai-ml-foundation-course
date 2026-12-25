@@ -126,7 +126,10 @@ function createMachine(canvas, onPick) {
   });
   wall.mesh.position.set(0, 1.31, -.33); wall.mesh.receiveShadow = true; root.add(wall.mesh);
   box(1.08, .28, .30, mat.blueBody, 0, 1.75, -.02);
-  const backplate = tag(box(.98, .30, .006, mat.black, 0, 1.19, -.12), 'backplate');
+  // black backplates: they stand at the front, at the start and at the end, facing the camera behind the tower.
+  // Drawn see-through for the learner, who would otherwise not see the tower. They are solid black in the photograph.
+  const smoke = new T.MeshStandardMaterial({ color: '#15171a', roughness: .6, transparent: true, opacity: .34, depthWrite: false });
+  const plates = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * X0, DECK_Y, .17); root.add(g); const b = box(.10, .27, .004, smoke, 0, .135, 0, g); b.castShadow = false; box(.10, .012, .016, mat.black, 0, .006, 0, g); return tag(g, 'backplate'); });
   // main actuator: rail and carriage
   const rail = new T.Group(); root.add(rail);
   box(.86, .034, .07, mat.alu, 0, DECK_Y + .017, 0, rail);
@@ -159,15 +162,17 @@ function createMachine(canvas, onPick) {
       l.position.x *= -1; l.rotation.z = a; // the chain trails to the right
     });
   };
-  // smart camera on its own slide
-  const camRail = tag(box(.92, .014, .026, mat.alu, 0, DECK_Y + .007, .215), 'camera');
-  const eye = new T.Group(); root.add(eye);
-  box(.045, .06, .03, mat.alu, 0, DECK_Y + .04, .215, eye);
-  box(.062, .07, .05, mat.white, 0, STAGE_Y + .03, .215, eye);
-  const lens = cyl(.02, .024, .022, mat.black, 0, STAGE_Y + .03, .18, eye); lens.rotation.x = Math.PI / 2;
-  const led = add(new T.TorusGeometry(.021, .003, 10, 32), new T.MeshBasicMaterial({ color: '#dfe9ee' }), 0, STAGE_Y + .03, .169, eye, false);
-  tag(eye, 'camera'); eye.position.x = .455;
-  const flash = new T.SpotLight('#fff8ec', 0, 1, .55, .6, 1); flash.position.set(0, STAGE_Y + .07, .29); root.add(flash, flash.target);
+  // smart camera: behind the tower inside its black light shields, as in the photograph of the station.
+  // It rides with the carriage and moves forwards to take the picture (Software Manual, maintenance mode).
+  const CAM_BACK = -.225, CAM_FRONT = -.185, tunnel = new T.Group(), eye = new T.Group(); carriage.add(tunnel, eye);
+  for (const s of [-1, 1]) box(.004, .20, .13, mat.black, s * .062, STAGE_Y + .075, -.135, tunnel);
+  box(.128, .004, .13, mat.black, 0, STAGE_Y + .177, -.135, tunnel); box(.128, .012, .20, mat.alu, 0, DECK_Y + .068, -.16, tunnel);
+  tag(tunnel, 'camera');
+  box(.062, .08, .05, mat.white, 0, STAGE_Y + .06, 0, eye); box(.03, .045, .03, mat.alu, 0, STAGE_Y, 0, eye);
+  const lens = cyl(.02, .024, .022, mat.black, 0, STAGE_Y + .06, .035, eye); lens.rotation.x = Math.PI / 2;
+  const led = add(new T.TorusGeometry(.021, .003, 10, 32), new T.MeshBasicMaterial({ color: '#dfe9ee' }), 0, STAGE_Y + .06, .046, eye, false);
+  tag(eye, 'camera'); eye.position.z = CAM_BACK;
+  const flash = new T.SpotLight('#fff8ec', 0, 1, .55, .6, 1); flash.position.set(0, STAGE_Y + .07, -.29); root.add(flash, flash.target);
 
   // ---- enclosure door, hinged at the top
   const door = new T.Group(); door.position.set(0, 1.585, .165); root.add(door);
@@ -272,19 +277,20 @@ function createMachine(canvas, onPick) {
   // ---- camera control: drag to turn, wheel or pinch to zoom
   const VIEWS = {
     machine: { t: [0, .92, 0], r: 3.75, a: -.50, e: .14 }, work: { t: [0, 1.17, .12], r: 1.40, a: 0, e: .44 },
-    tower: { t: [0, 1.15, 0], r: .62, a: -.25, e: .26 }, panel: { t: [.32, 1.13, .42], r: .85, a: .12, e: .62 }, screen: { t: [0, 1.68, .2], r: 1.05, a: 0, e: .08 }
+    tower: { t: [0, 1.15, 0], r: .62, a: -.25, e: .26 }, camera: { t: [0, 1.17, -.09], r: .60, a: -1.02, e: .28 }, panel: { t: [.32, 1.13, .42], r: .85, a: .12, e: .62 }, screen: { t: [0, 1.68, .2], r: 1.05, a: 0, e: .08 }
   };
   const orb = { t: new T.Vector3(0, .97, 0), r: 3.65, a: -.5, e: .14 };
   let follow = false, viewName = 'machine', viewId = 0;
   const place = () => {
-    const ax = cam.aspect, fit = viewName === 'tower' ? 1 : Math.max(1, (viewName === 'machine' ? .72 : blend === 1 ? 1.12 : 1.35) / ax), r = orb.r * fit, tx = orb.t.x + (follow ? carriage.position.x : 0);
+    const ax = cam.aspect, fit = follow ? 1 : Math.max(1, (viewName === 'machine' ? .72 : blend === 1 ? 1.12 : 1.35) / ax), r = orb.r * fit, tx = orb.t.x + (follow ? carriage.position.x : 0);
     cam.position.set(tx + r * Math.cos(orb.e) * Math.sin(orb.a), Math.max(.08, orb.t.y + r * Math.sin(orb.e)), orb.t.z + r * Math.cos(orb.e) * Math.cos(orb.a));
     cam.lookAt(tx, orb.t.y, orb.t.z); dirty = true;
   };
   M.view = (n, now) => {
-    const v = VIEWS[n], f = { t: orb.t.clone(), r: orb.r, a: orb.a, e: orb.e }, id = ++viewId;
-    if (follow && n !== 'tower') f.t.x += carriage.position.x; else if (!follow && n === 'tower') f.t.x -= carriage.position.x;
-    follow = n === 'tower'; viewName = n; M.onView?.(n);
+    const v = { ...VIEWS[n] }, f = { t: orb.t.clone(), r: orb.r, a: orb.a, e: orb.e }, id = ++viewId;
+    if (n === 'camera' && carriage.position.x < 0) v.a *= -1; // stay inside the cabinet
+    const ride = n === 'tower' || n === 'camera'; if (follow && !ride) f.t.x += carriage.position.x; else if (!follow && ride) f.t.x -= carriage.position.x;
+    follow = ride; viewName = n; M.onView?.(n);
     const to = new T.Vector3(...v.t), go = k => { if (id !== viewId) return; orb.t.lerpVectors(f.t, to, k); for (const p of ['r', 'a', 'e']) orb[p] = f[p] + (v[p] - f[p]) * k; place(); };
     if (now || calm) { go(1); return Promise.resolve(); }
     return camTween(.9, k => go(ease(k)));
@@ -401,22 +407,22 @@ function createMachine(canvas, onPick) {
   const lut = Uint8Array.from({ length: 256 }, (_, i) => { const v = Math.min(1, i / 255 * 1.05); return 255 * (v < .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055); });
   const snap = () => {
     const x = carriage.position.x, keep = [hemi.intensity, sun.intensity, scene.environment, scene.background];
-    pcam.position.set(x, STAGE_Y + .07, .30); pcam.lookAt(x, STAGE_Y + .07, 0);
+    pcam.position.set(x, STAGE_Y + .07, -.30); pcam.lookAt(x, STAGE_Y + .07, 0);
     hemi.intensity = .12; sun.intensity = 0; flash.intensity = .42; flash.position.x = flash.target.position.x = x; flash.target.position.y = STAGE_Y + .07; flash.target.updateMatrixWorld();
     const env = [...Object.values(pieceMat), ...Object.values(mat)]; env.forEach(m => m.envMapIntensity = m === pieceMat.metal ? .55 : .12);
-    eye.visible = camRail.visible = door.visible = tray.visible = pan.visible = false; scene.background = new T.Color('#050607');
+    const hide = [eye, tunnel, door, tray, pan, wall.mesh, mon, ...links]; hide.forEach(o => o.visible = false); smoke.opacity = 1; plates.forEach(o => o.scale.set(2.2, 1.3, 1)); scene.background = new T.Color('#050607');
     renderer.setRenderTarget(shot); renderer.render(scene, pcam);
     const px = new Uint8Array(PW * PH * 4); renderer.readRenderTargetPixels(shot, 0, 0, PW, PH, px); renderer.setRenderTarget(null);
-    eye.visible = camRail.visible = door.visible = tray.visible = pan.visible = true; [hemi.intensity, sun.intensity, scene.environment, scene.background] = keep; flash.intensity = 0; env.forEach(m => m.envMapIntensity = m === pieceMat.metal ? 1.7 : 1); dirty = true;
+    hide.forEach(o => o.visible = true); smoke.opacity = .34; plates.forEach(o => o.scale.set(1, 1, 1)); [hemi.intensity, sun.intensity, scene.environment, scene.background] = keep; flash.intensity = 0; env.forEach(m => m.envMapIntensity = m === pieceMat.metal ? 1.7 : 1); dirty = true;
     const c = document.createElement('canvas'); c.width = PW; c.height = PH; const g = c.getContext('2d'), d = g.createImageData(PW, PH);
     for (let y = 0; y < PH; y++) for (let i = 0; i < PW * 4; i++) d.data[y * PW * 4 + i] = i % 4 === 3 ? 255 : lut[px[(PH - 1 - y) * PW * 4 + i]];
     g.putImageData(d, 0, 0); return c.toDataURL('image/jpeg', .8);
   };
   M.photo = async () => {
-    await slide(.7, eye.position.x, carriage.position.x, v => eye.position.x = v);
+    await slide(.7, eye.position.z, CAM_FRONT, v => eye.position.z = v);
     led.material.color.set('#ffffff'); flash.position.x = flash.target.position.x = carriage.position.x; flash.target.position.y = STAGE_Y + .06;
     await tween(.22, k => flash.intensity = 3 * Math.sin(k * Math.PI)); flash.intensity = 0; led.material.color.set('#dfe9ee');
-    const url = snap(); await slide(.6, eye.position.x, .455, v => eye.position.x = v); return url;
+    const url = snap(); await slide(.6, eye.position.z, CAM_BACK, v => eye.position.z = v); return url;
   };
 
   // run: { T, t[], x[] (mm), fail: null | { from, at, dir }, shift[] (mm) }
@@ -455,7 +461,7 @@ function createMachine(canvas, onPick) {
   // stop everything where it is, then bring the carriage home with the tower as it was
   M.abort = async codes => {
     for (const w of [...tweens]) if (!w.cam) tweens.delete(w); M.frozen = false; M.speed = 1; flash.intensity = 0; M.setTower(codes);
-    const e = eye.position.x; await Promise.all([M.returnHome(false), slide(.6, e, .455, v => eye.position.x = v)]);
+    const e = eye.position.z; await Promise.all([M.returnHome(false), slide(.6, e, CAM_BACK, v => eye.position.z = v)]);
   };
   M.replay = async (run, codes, speed) => {
     M.setTower(codes); setCarriage(0); if (follow) place(); M.speed = speed; await M.launch(run, codes); M.speed = 1;
