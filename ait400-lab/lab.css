@@ -66,3 +66,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fill);padding:1
 fieldset .split2{grid-template-columns:minmax(0,1fr)}fieldset .split2>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px;align-items:center}
 .fix{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:light-dark(#fff3a8,#4a4210);padding:10px 14px;border-radius:4px;margin:10px 0;font-weight:600}
 #panel{scrollbar-gutter:stable}
+/* ---- the panel is the touchscreen of the 3D machine: machine.js lays it over the screen */
+main{position:relative;overflow:clip}#stage{overflow:clip}
+.live{position:absolute;border:2px solid #ffffff59;border-radius:4px;pointer-events:none}.live b{position:absolute;left:0;top:0;background:#14181bd9;padding:3px 10px;font-size:14.5px;border-radius:2px 0 4px}.live[hidden]{display:none}
+.cols>section>:first-child{margin-top:10px}
+@media(min-width:861px){
+header{padding:6px 20px}h1{font-size:21px}header p{font-size:14.5px}
+main{display:block}#stage{position:absolute;inset:0}
+#panel{position:absolute;left:0;top:0;transform-origin:0 0;padding:0 18px 18px;background:var(--bg);container-type:size;container-name:ts;scrollbar-gutter:auto}
+#bar{position:sticky;top:0;z-index:3;margin:0 -18px;padding:0 10px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--blue)}
+#tabs{position:static;margin:0;padding:0;border:0;background:none}#tabs button{color:#fff;min-height:48px;padding:8px 13px;border-bottom-width:5px;border-top:5px solid transparent}#tabs [aria-pressed=true]{color:#fff;border-bottom-color:var(--mark)}
+#bar .ctl{position:static;flex-wrap:nowrap}#bar .ctl button,#bar #state{min-height:38px;padding:5px 11px;font-size:15px;white-space:nowrap}#bar #state{overflow:hidden;text-overflow:ellipsis;line-height:28px}
+#hint{margin:0 -18px;padding:3px 18px}#hint button{min-height:34px;padding:2px 12px}
+.views button[data-v=touch]{display:none}body:not(.touch) .views button[data-v=touch]{display:inline-block;background:var(--blue);color:#fff}body:not(.touch) #big{display:none}
+.touch .views{left:var(--vx);top:var(--vy);right:12px;bottom:auto}
+.touch #far{display:none}
+#panel p{max-width:none}
+@container ts (min-width:680px){
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}.phases{margin:8px 0 2px}.phases li{border-top-width:5px;font-size:15px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.slide{margin:6px 0}.shots{grid-template-columns:150px minmax(0,1fr);margin:8px 0}h2{margin-top:12px}.kick{margin:8px 0 6px}.prog button{min-height:36px}.prog{margin-bottom:6px}
+}}
+@media(max-width:860px){#big,.views button[data-v=touch]{display:none}#bar{display:contents}}

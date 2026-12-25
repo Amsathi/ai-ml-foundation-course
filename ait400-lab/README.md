@@ -10,4 +10,6 @@ Open `index.html` from a web server. There is no build step.
 - `guide.js`: the ten steps, the Training module and the worksheet
 - `three.min.js`: three.js 0.160.0 (MIT licence)
 
+On a computer, the page's panel is laid over the touchscreen of the 3D machine, and every operation runs from there. On a narrow screen the same panel sits below the machine.
+
 Student work is saved in the browser only. When you change a script or stylesheet, raise the `?v=` number in `index.html` so browsers do not mix old and new files.

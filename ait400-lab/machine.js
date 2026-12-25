@@ -10,7 +10,7 @@ const PIECE_H = .030, /* the launch runs from right to left */ TRAVEL = .55, X0 
 
 function createMachine(canvas, onPick) {
   const T = THREE, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -181,7 +181,7 @@ function createMachine(canvas, onPick) {
   box(.17, .022, .03, mat.white, 0, -LEN + .02, .03, leaf);
   for (const s of [-1, 1]) box(.07, .06, .012, mat.black, s * .42, -.005, .02, leaf);
   tag(leaf, 'door');
-  const SHUT = -Math.atan2(.21, .40), OPEN = -1.95; leaf.rotation.x = SHUT;
+  const SHUT = -Math.atan2(.21, .40), OPEN = -1.42 /* the open door stays below the touchscreen */; leaf.rotation.x = SHUT;
 
   // ---- screen
   const mon = new T.Group(); mon.position.set(0, 1.70, .23); mon.rotation.x = -.10; root.add(mon);
@@ -248,13 +248,14 @@ function createMachine(canvas, onPick) {
   const tweens = new Set();
   const M = { speed: 1, parts, busy: false };
   const tween = (dur, fn) => new Promise(done => tweens.add({ t: 0, dur, fn, done }));
+  const camTween = (dur, fn) => new Promise(done => tweens.add({ t: 0, dur, fn, done, cam: true })); // the learner's eyes keep moving when the machine is stopped
   const ease = k => k * k * (3 - 2 * k);
   const slide = (dur, from, to, fn) => tween(dur, k => fn(from + (to - from) * ease(k)));
   let last = 0;
   M.frozen = false;
   M.tick = dt => {
-    if (!M.frozen) for (const w of [...tweens]) { w.t += dt * M.speed; const k = Math.min(1, w.t / w.dur); w.fn(k, Math.min(w.t, w.dur)); dirty = true; if (k >= 1) { tweens.delete(w); w.done(); } }
-    if (dirty) { dirty = false; renderer.render(scene, cam); M.onFrame?.(); }
+    for (const w of [...tweens]) { const rate = w.cam ? 1 : M.frozen ? 0 : M.speed; if (!rate) continue; w.t += dt * rate; const k = Math.min(1, w.t / w.dur); w.fn(k, Math.min(w.t, w.dur)); dirty = true; if (k >= 1) { tweens.delete(w); w.done(); } }
+    if (dirty) { dirty = false; render(); M.onFrame?.(); }
   };
   // Movements keep real time on any computer. On a slow one the picture gets simpler instead of the machine getting slower.
   let slow = 0, level = 0;
@@ -266,17 +267,17 @@ function createMachine(canvas, onPick) {
   const loop = now => {
     const gap = (now - last) / 1000, moving = tweens.size > 0; M.tick(Math.min(.4, gap)); last = now;
     if (moving && gap < 2) { slow = gap > .07 ? slow + 1 : Math.max(0, slow - 1); if (slow > 4 && level < 2) simpler(); } if (!M.stopped) requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
 
+  const v3 = new T.Vector3(); let doorOpen = false;
   // ---- camera control: drag to turn, wheel or pinch to zoom
   const VIEWS = {
-    machine: { t: [0, .92, 0], r: 3.75, a: -.50, e: .14 }, work: { t: [0, 1.17, .12], r: 1.40, a: 0, e: .60 },
+    machine: { t: [0, .92, 0], r: 3.75, a: -.50, e: .14 }, work: { t: [0, 1.17, .12], r: 1.40, a: 0, e: .44 },
     tower: { t: [0, 1.15, 0], r: .62, a: -.25, e: .26 }, panel: { t: [.32, 1.13, .42], r: .85, a: .12, e: .62 }, screen: { t: [0, 1.68, .2], r: 1.05, a: 0, e: .08 }
   };
   const orb = { t: new T.Vector3(0, .97, 0), r: 3.65, a: -.5, e: .14 };
   let follow = false, viewName = 'machine', viewId = 0;
   const place = () => {
-    const ax = cam.aspect, fit = viewName === 'tower' ? 1 : Math.max(1, (viewName === 'machine' ? .72 : 1.35) / ax), r = orb.r * fit, tx = orb.t.x + (follow ? carriage.position.x : 0);
+    const ax = cam.aspect, fit = viewName === 'tower' ? 1 : Math.max(1, (viewName === 'machine' ? .72 : blend === 1 ? 1.12 : 1.35) / ax), r = orb.r * fit, tx = orb.t.x + (follow ? carriage.position.x : 0);
     cam.position.set(tx + r * Math.cos(orb.e) * Math.sin(orb.a), Math.max(.08, orb.t.y + r * Math.sin(orb.e)), orb.t.z + r * Math.cos(orb.e) * Math.cos(orb.a));
     cam.lookAt(tx, orb.t.y, orb.t.z); dirty = true;
   };
@@ -286,13 +287,62 @@ function createMachine(canvas, onPick) {
     follow = n === 'tower'; viewName = n; M.onView?.(n);
     const to = new T.Vector3(...v.t), go = k => { if (id !== viewId) return; orb.t.lerpVectors(f.t, to, k); for (const p of ['r', 'a', 'e']) orb[p] = f[p] + (v[p] - f[p]) * k; place(); };
     if (now || calm) { go(1); return Promise.resolve(); }
-    return tween(.9, k => go(ease(k)));
+    return camTween(.9, k => go(ease(k)));
   };
+  // ---- the touchscreen: the page's own panel is laid exactly over the screen of the 3D machine.
+  // Close to the screen, a second picture beside it shows the machine live.
+  const SW = .472, SH = .272, eyeCam = new T.PerspectiveCamera(34, 1, .02, 30), tcam = new T.PerspectiveCamera(34, 1, .02, 30);
+  let blend = 0, touchId = 0, near = true, lay = null, dock = false;
+  M.isTouch = () => blend === 1;
+  const layout = () => {
+    const W = canvas.clientWidth, H = canvas.clientHeight, A = SW / SH, g = 12, rim = 1.06, iw = Math.max(250, W * .24), ih = Math.max(170, H * .25);
+    const side = Math.min((H - 2 * g) / 1.10 * A, (W - 3 * g - iw) / rim), stack = Math.min((W - 2 * g) / rim, (H - 3 * g - ih) / 1.10 * A), w = Math.round(Math.max(side, stack)), h = Math.round(w / A), beside = side >= stack;
+    const x = Math.round(g + w * .03), y = beside ? Math.round((H - h) / 2) : Math.round(g + h * .05), k = Math.min(1, w / 700);
+    const ix = beside ? Math.round(x + w * 1.03 + g) : g, iy = beside ? Math.round(y - h * .05) : Math.round(y + h * 1.05 + g);
+    const inset = beside ? { x: ix, y: iy, w: W - g - ix, h: Math.round(Math.min(h * .72, W - g - ix)) } : { x: ix, y: iy, w: Math.round((W - 3 * g) * .55), h: H - g - iy };
+    lay = { W, H, w, h, x, y, k, dw: Math.round(w / k), dh: Math.round(h / k), beside, inset };
+    const d = H * SW / (2 * Math.tan(17 * Math.PI / 180) * w); mon.updateWorldMatrix(true, true);
+    tcam.aspect = W / H; tcam.updateProjectionMatrix(); const e = tcam.projectionMatrix.elements; e[8] = 1 - (x + w / 2) / W * 2; e[9] = (y + h / 2) / H * 2 - 1;
+    scr.mesh.getWorldQuaternion(tcam.quaternion); tcam.position.set(0, 0, d).applyMatrix4(scr.mesh.matrixWorld);
+    M.onLayout?.(lay);
+  };
+  const vp = () => blend === 1 ? lay.inset : { x: 0, y: 0, w: canvas.clientWidth, h: canvas.clientHeight };
+  const toPx = new T.Matrix4(), full = new T.Matrix4();
+  const overlay = c => {
+    if (dock) return M.onScreen?.(null);
+    if (blend === 1) return M.onScreen?.(`translate(${lay.x}px,${lay.y}px) scale(${lay.k})`);
+    const { W, H, dw, dh } = lay; c.updateMatrixWorld(); // panel pixels -> screen plane -> camera -> page pixels
+    full.set(W / 2, 0, 0, W / 2, 0, -H / 2, 0, H / 2, 0, 0, 1, 0, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(toPx.copy(c.matrixWorld).invert()).multiply(scr.mesh.matrixWorld).multiply(toPx.set(SW / dw, 0, 0, -SW / 2, 0, -SH / dh, 0, SH / 2, 0, 0, 1, 0, 0, 0, 0, 1));
+    const e = full.elements, at = (x, y) => e[3] * x + e[7] * y + e[15]; let ok = [at(0, 0), at(dw, 0), at(0, dh), at(dw, dh)].every(v => v > .03);
+    const n = v3.set(0, 0, 1).transformDirection(scr.mesh.matrixWorld), p = scr.mesh.getWorldPosition(new T.Vector3()).sub(c.position).normalize(); ok &&= n.dot(p) < -.05 && !(doorOpen && c.position.y < 1.55);
+    const q = e[15]; M.onScreen?.(ok ? `matrix3d(${[e[0], e[1], 0, e[3], e[4], e[5], 0, e[7], 0, 0, q, 0, e[12], e[13], 0, q].map(v => +(v / q).toFixed(9)).join()})` : null);
+  };
+  const render = () => {
+    const W = canvas.clientWidth, H = canvas.clientHeight; let c = cam;
+    if (blend === 1) c = tcam;
+    else if (blend) {
+      c = eyeCam; c.position.lerpVectors(cam.position, tcam.position, blend); c.quaternion.slerpQuaternions(cam.quaternion, tcam.quaternion, blend);
+      const a = cam.projectionMatrix.elements, b = tcam.projectionMatrix.elements; c.projectionMatrix.elements.forEach((_, i, o) => o[i] = a[i] + (b[i] - a[i]) * blend); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+    }
+    if (blend < 1 || near) { renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); door.visible = blend < 1; renderer.render(scene, c); door.visible = true; near = false; } // up close only the live picture changes
+    if (blend === 1) { const i = lay.inset, y = H - i.y - i.h; renderer.setScissorTest(true); renderer.setScissor(i.x, y, i.w, i.h); renderer.setViewport(i.x, y, i.w, i.h); renderer.render(scene, cam); renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); }
+    overlay(c);
+  };
+  M.touch = on => {
+    if (dock || !lay) return Promise.resolve(); const id = ++touchId, from = blend, to = on ? 1 : 0, set = b => { if (id !== touchId) return; const was = blend === 1; blend = b; near = true; dirty = true; if (was !== (b === 1)) aim(); };
+    M.onTouch?.(on, false); if (from === to) { M.onTouch?.(on, true); return Promise.resolve(); }
+    const end = () => { if (id === touchId) M.onTouch?.(on, true); };
+    if (calm) { set(to); end(); return Promise.resolve(); }
+    return camTween(1, k => set(k >= 1 ? to : from + (to - from) * ease(k))).then(end);
+  };
+  M.dock = v => { dock = v; if (v) { touchId++; blend = 0; } near = dirty = true; size(); };
+  const aim = () => { const v = vp(); cam.aspect = v.w / v.h; cam.updateProjectionMatrix(); place(); };
   const ptr = new Map(); let moved = 0, gap = 0;
-  canvas.addEventListener('pointerdown', e => { ptr.set(e.pointerId, e); canvas.setPointerCapture(e.pointerId); if (ptr.size === 1) moved = 0; gap = 0; });
+  const inside = e => { const b = canvas.getBoundingClientRect(), v = vp(), x = e.clientX - b.left - v.x, y = e.clientY - b.top - v.y; return x >= 0 && y >= 0 && x <= v.w && y <= v.h; };
+  canvas.addEventListener('pointerdown', e => { if (!inside(e)) return; ptr.set(e.pointerId, e); canvas.setPointerCapture(e.pointerId); if (ptr.size === 1) moved = 0; gap = 0; });
   canvas.addEventListener('pointermove', e => {
     const p = ptr.get(e.pointerId);
-    if (!p) { const h = hit(e); canvas.style.cursor = h ? 'pointer' : 'grab'; M.onHover?.(h, e); return; }
+    if (!p) { const h = hit(e); canvas.style.cursor = h ? 'pointer' : inside(e) ? 'grab' : 'default'; M.onHover?.(h, e); return; }
     const dx = e.clientX - p.clientX, dy = e.clientY - p.clientY; ptr.set(e.pointerId, e); moved += Math.abs(dx) + Math.abs(dy);
     if (moved > 6) viewId++;
     if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (gap) M.zoom(gap / d); gap = d; }
@@ -302,23 +352,25 @@ function createMachine(canvas, onPick) {
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   M.zoom = k => { viewId++; orb.r = Math.min(5, Math.max(.35, orb.r * k)); place(); };
   M.turn = d => { viewId++; orb.a += d; place(); };
-  canvas.addEventListener('wheel', e => { e.preventDefault(); M.zoom(Math.exp(e.deltaY * .001)); }, { passive: false });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); if (inside(e)) M.zoom(Math.exp(e.deltaY * .001)); }, { passive: false });
   const ray = new T.Raycaster();
   const hit = e => {
-    const r = canvas.getBoundingClientRect();
-    ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
+    const r = canvas.getBoundingClientRect(), v = vp(), x = (e.clientX - r.left - v.x) / v.w, y = (e.clientY - r.top - v.y) / v.h;
+    if (x < 0 || y < 0 || x > 1 || y > 1) return null;
+    ray.setFromCamera(new T.Vector2(x * 2 - 1, 1 - y * 2), cam);
     const hs = ray.intersectObjects([root], true).filter(h => h.object !== glass && h.object.visible);
     return hs[0]?.object.userData.pick || null;
   };
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); place(); };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); layout(); near = true; aim(); };
+  M.size = size;
   const roSize = new ResizeObserver(size); roSize.observe(canvas); size();
 
   // position of a part on screen, for labels
-  const v3 = new T.Vector3(), bb = new T.Box3();
+  const bb = new T.Box3();
   M.where = id => {
     const o = parts[id]?.[id === 'camera' ? 1 : 0]; if (!o) return null;
     bb.setFromObject(o).getCenter(v3).project(cam);
-    return { x: (v3.x + 1) / 2 * canvas.clientWidth, y: (1 - v3.y) / 2 * canvas.clientHeight, on: v3.z < 1 };
+    const v = vp(); return { x: v.x + (v3.x + 1) / 2 * v.w, y: v.y + (1 - v3.y) / 2 * v.h, on: v3.z < 1, v };
   };
   const lit = new Map();
   M.highlight = id => {
@@ -331,8 +383,7 @@ function createMachine(canvas, onPick) {
   M.redraw = () => { name.redraw(); wall.redraw(); };
 
   // ---- machine actions
-  let doorOpen = false;
-  M.door = open => { if (open === doorOpen) return Promise.resolve(); doorOpen = open; const a = leaf.rotation.x, b = open ? OPEN : SHUT; return slide(.8, a, b, v => leaf.rotation.x = v); };
+  M.door = open => { if (open === doorOpen) return Promise.resolve(); doorOpen = open; const a = leaf.rotation.x, b = open ? OPEN : SHUT; return slide(.8, a, b, v => { leaf.rotation.x = v; near = true; }); };
   M.estop = down => { mush.position.y = down ? .031 : .04; dirty = true; };
   M.press = id => { const l = lamps[id]; return tween(.25, k => l.position.y = .011 - .005 * Math.sin(k * Math.PI)); };
   const local = m => { carriage.add(m); };
@@ -403,12 +454,13 @@ function createMachine(canvas, onPick) {
   };
   // stop everything where it is, then bring the carriage home with the tower as it was
   M.abort = async codes => {
-    tweens.clear(); M.frozen = false; M.speed = 1; flash.intensity = 0; M.setTower(codes);
+    for (const w of [...tweens]) if (!w.cam) tweens.delete(w); M.frozen = false; M.speed = 1; flash.intensity = 0; M.setTower(codes);
     const e = eye.position.x; await Promise.all([M.returnHome(false), slide(.6, e, .455, v => eye.position.x = v)]);
   };
   M.replay = async (run, codes, speed) => {
     M.setTower(codes); setCarriage(0); if (follow) place(); M.speed = speed; await M.launch(run, codes); M.speed = 1;
   };
+  requestAnimationFrame(loop);
   M.atStart = () => Math.abs(carriage.position.x - X0) < .001;
   M.redraw(); M.screen({ phase: -1, title: 'Welcome', sub: 'Turn the machine and select a part' }); M.view('machine', true);
   document.fonts?.load(`700 20px "Barlow"`).then(() => { M.redraw(); M.onFonts?.(); }).catch(() => { });

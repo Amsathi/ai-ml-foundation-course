@@ -34,7 +34,7 @@ const act = async (label, fn) => {
   m.busy = ''; draw();
 };
 // what is blocking the machine, and the button that puts it right
-const blocked = need => m.busy ? ['Wait for the machine to finish.'] : m.estop ? ['The emergency stop is pressed.', 'fEstop', 'Release the E-stop']
+const blocked = need => m.busy && !m.cut ? ['Wait for the machine to finish.'] : m.estop ? ['The emergency stop is pressed.', 'fEstop', 'Release the E-stop']
   : m.fallen && m.home && need === 'photo' ? m.door ? ['Fallen pieces are in the way.', 'collect', 'Collect the pieces'] : ['Fallen pieces are in the way.', 'opend', 'Open the door']
   : need === 'photo' && !m.tower.length ? m.door ? ['Place at least one piece first.'] : ['There is no tower on the machine yet.', 'opend', 'Open the door']
   : m.door ? ['The door is open, so the machine cannot move.', 'shut', 'Close the door'] : !m.ready ? ['The door or E-stop was used, so the machine is waiting for a reset.', 'fReset', 'Press Reset']
@@ -43,7 +43,7 @@ const blocked = need => m.busy ? ['Wait for the machine to finish.'] : m.estop ?
 const fixer = b => b ? `<div class="fix" role="status"><span>${b[0]}</span>${b[1] ? `<button id="${b[1]}" class="go">${b[2]}</button>` : ''}</div>` : '';
 function halt() {
   m.ready = false; M.lamp('reset', true); M.lamp('start', false);
-  if (m.busy) { M.frozen = true; m.cut = true; }
+  if (m.busy) { M.frozen = true; m.cut = true; M.touch(true); }
 }
 const ops = {
   async door() {
@@ -56,7 +56,7 @@ const ops = {
   async reset() {
     if (m.estop || m.door) return say(locked()); M.press('reset'); if (m.ready) return draw();
     m.ready = true; M.lamp('reset', false); M.lamp('start', true); m.said = '';
-    if (m.cut) { m.cut = false; toPhase(0); await act('Returning', () => M.abort(m.tower)); m.home = true; say('That launch was stopped, so it was not saved. Start again with a new photo.'); }
+    if (m.cut) { m.cut = false; toPhase(0); await act('Returning', () => M.abort(m.tower)); m.home = true; M.touch(true); say('That launch was stopped, so it was not saved. Start again with a new photo.'); }
     draw();
   }
 };
@@ -87,10 +87,10 @@ const L = {
   async launch() {
     const why = locked(); if (why) return say(why); if (!same(m.virt, m.tower)) return;
     const c = m.cfg; m.said = ''; m.run = SIM.launch(m.tower, c.speed, c.acc, c.dec, S.seed++); m.home = false; m.done = false; m.busy = 'Launching'; toPhase(2); show('stage');
-    await act('Launching', async () => { await M.view('work'); await M.launch(m.run, m.tower); }); m.fallen = !!m.run.fail;
-    await act('Taking the final photo', async () => { m.photo1 = await M.photo(); }); m.done = true; save(); draw();
+    await act('Launching', async () => { await Promise.all([M.view('work'), M.touch(false)]); await M.launch(m.run, m.tower); }); m.fallen = !!m.run.fail;
+    await act('Taking the final photo', async () => { m.photo1 = await M.photo(); }); m.done = true; save(); draw(); M.touch(true);
   },
-  async replay() { const why = locked(); if (why) return say(why); M.view('tower'); await act('Slow-motion replay', () => M.replay(m.run, m.tower, .12)); M.view('work'); },
+  async replay() { const why = locked(); if (why) return say(why); await act('Slow-motion replay', async () => { await Promise.all([M.view('tower'), M.touch(false)]); await M.replay(m.run, m.tower, .12); }); M.view('work'); M.touch(true); },
   validate() { m.val = { pieces: [...m.run.valid], ok: m.run.success, anomaly: false, pic: 1 }; toPhase(3); },
   async back(open) {
     const why = locked(); if (why) return say(why);
@@ -104,7 +104,12 @@ const L = {
   },
   cancel() { if (m.busy || !m.home) return; toPhase(0); }
 };
-const show = id => requestAnimationFrame(() => $(id)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+const docked = matchMedia('(max-width:860px)'); // on a phone the touchscreen is shown below the machine, because the real one would be too small to read
+const show = id => requestAnimationFrame(() => {
+  const el = $(id), P = $('panel'); if (!el) return; if (docked.matches) return el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (!P.contains(el)) return; let y = 0; for (let n = el; n && n !== P; n = n.offsetParent) y += n.offsetTop; // scroll only inside the touchscreen
+  if (y < P.scrollTop + 110) P.scrollTop = y - 110; else if (y + el.offsetHeight > P.scrollTop + P.clientHeight) P.scrollTop = y + el.offsetHeight - P.clientHeight + 12;
+});
 
 const verdict = p => p >= .85 ? 'Safe. You could go faster.' : p >= .6 ? 'Likely to stand.' : p >= .4 ? 'Optimised, but risky.' : p >= .15 ? 'Likely to fall.' : 'Will fall.';
 const bar = p => `<div class="risk" role="img" aria-label="Chance of success ${(p * 100).toFixed(0)}%"><i style="left:${(1 - p) * 100}%"></i></div><div class="ends"><span>Success</span><span>Fall</span></div>`;
@@ -114,38 +119,38 @@ const pieceOpts = c => Object.keys(PIECES).map(k => `<option value="${k}" ${k ==
 const PHASES = [
   () => {
     const block = blocked('photo');
-    let h = `<h3>Tower on the machine</h3><div class="split"><div class="cell">${m.fallen ? '<p class="note">Pieces fell</p>' : m.tower.length ? towerSvg(m.tower, 26) : '<p class="note">Empty</p>'}</div><div>`;
+    let h = `<div class="cols"><section><h3>Tower on the machine</h3><div class="split"><div class="cell">${m.fallen ? '<p class="note">Pieces fell</p>' : m.tower.length ? towerSvg(m.tower, 26) : '<p class="note">Empty</p>'}</div><div>`;
     if (m.fallen) h += `<p>Fallen pieces are lying in the work area.</p>`;
     else if (m.door) h += `<p>Select a piece here or on the tray. It goes on top.</p><div class="row pieces">${Object.keys(PIECES).map(c => `<button data-add="${c}">${towerSvg([c], 16)}${pname(c)}</button>`).join('')}</div><div class="row"><button id="pop" ${m.tower.length ? '' : 'disabled'}>Remove the top piece</button></div>`;
     else h += `<p>${m.tower.length ? 'To change the tower, open the door.' : 'Open the door to place pieces.'}</p>${m.tower.length ? '<button id="opend">Open the door</button>' : ''}`;
-    h += `</div></div><h3>Start photo</h3>${fixer(block)}${block ? '' : `<div class="row"><button id="photo" class="${m.photo0 ? '' : 'go'}">${m.photo0 ? 'Take photo again' : 'Take photo'}</button></div>`}`;
+    h += `</div></div></section><section><h3>Start photo</h3>${fixer(block)}${block ? '' : `<div class="row"><button id="photo" class="${m.photo0 ? '' : 'go'}">${m.photo0 ? 'Take photo again' : 'Take photo'}</button></div>`}`;
     if (m.photo0) h += `<div class="shots"><img id="photo0" src="${m.photo0}" alt="Start photo of the tower"><div><div class="pair"><figure>${towerSvg(m.pred.camera, 20)}<figcaption>Camera reads</figcaption></figure><figure>${towerSvg(m.pred.ai, 20)}<figcaption>AI reads</figcaption></figure></div>
       <p>Compare both with the photo. Correct any level that is wrong.</p><div class="levels">${m.virt.map((c, i) => `<label for="lv${i}"><span>Level ${i + 1}</span><select id="lv${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div>
       <div class="row"><button id="predict" class="go">Predict</button></div></div></div>`;
-    return h;
+    return h + '</section></div>';
   },
   () => {
     const c = m.cfg, real = same(m.virt, m.tower), stop = blocked('launch'), p = SIM.predict(model(m.rp), m.virt, c.speed, c.acc, c.dec) , past = space().runs.filter(r => same(r.tower, m.virt)).slice(-4).reverse();
     const sl = (id, n, u, lo, hi) => `<div class="slide"><label for="${id}">${n} (${u})</label><input type="range" id="${id}" min="${lo}" max="${hi}" step="10" value="${c[id]}"><button data-dn="${id}" aria-label="Lower ${n}">−</button><input type="number" id="${id}N" aria-label="${n} value" min="${lo}" max="${hi}" step="10" value="${c[id]}"><button data-up="${id}" aria-label="Raise ${n}">+</button></div>`;
-    return `<div class="split"><div class="cell" id="cfgT">${towerSvg(m.virt, 26)}</div><div><p>Supplied acceleration model suggests <b>${fmt(m.sugg)} mm/s²</b>.</p><label for="rp">Result prediction model</label><select id="rp">${modelOpts(m.rp)}</select></div></div>
+    return `<div class="cols"><section><div class="split"><div class="cell" id="cfgT">${towerSvg(m.virt, 26)}</div><div><p>Supplied acceleration model suggests <b>${fmt(m.sugg)} mm/s²</b>.</p><label for="rp">Result prediction model</label><select id="rp">${modelOpts(m.rp)}</select></div></div>
       ${sl('speed', 'Speed', 'mm/s', 100, 1100)}${sl('acc', 'Acceleration', 'mm/s²', 500, 3500)}${sl('dec', 'Deceleration', 'mm/s²', 500, 3500)}
-      <label class="check" for="link"><input type="checkbox" id="link" ${c.link ? 'checked' : ''}>Keep acceleration and deceleration equal</label>
-      <div class="predict"><p><b id="pv">${verdict(p)}</b> <span id="pp">Success confidence ${(p * 100).toFixed(0)}%</span></p><div id="pb">${bar(p)}</div></div>
+      <label class="check" for="link"><input type="checkbox" id="link" ${c.link ? 'checked' : ''}>Keep acceleration and deceleration equal</label></section>
+      <section><div class="predict"><p><b id="pv">${verdict(p)}</b> <span id="pp">Success confidence ${(p * 100).toFixed(0)}%</span></p><div id="pb">${bar(p)}</div></div>
       ${past.length ? `<p class="note">Earlier launches of this tower: ${past.map(r => `${fmt(r.acc)} ${r.success ? 'stood' : 'fell'}`).join(', ')}</p>` : ''}
       ${fixer(stop)}<div class="row">${stop ? '' : '<button id="launch" class="go">Launch</button>'}<button id="cancel">Cancel launch</button></div>
-      <details ${m.whatif ? 'open' : ''} id="wi"><summary>Test the model on another tower</summary><p>Change the levels to see what the model would say. The machine does not move.</p><div class="levels">${m.virt.map((c, i) => `<label for="wl${i}"><span>Level ${i + 1}</span><select id="wl${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div><div class="row"><button id="wadd" ${m.virt.length > 4 ? 'disabled' : ''}>Add a level</button><button id="wdel" ${m.virt.length < 2 ? 'disabled' : ''}>Remove a level</button></div></details>`;
+      <details ${m.whatif ? 'open' : ''} id="wi"><summary>Test the model on another tower</summary><p>Change the levels to see what the model would say. The machine does not move.</p><div class="levels">${m.virt.map((c, i) => `<label for="wl${i}"><span>Level ${i + 1}</span><select id="wl${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div><div class="row"><button id="wadd" ${m.virt.length > 4 ? 'disabled' : ''}>Add a level</button><button id="wdel" ${m.virt.length < 2 ? 'disabled' : ''}>Remove a level</button></div></details></section></div>`;
   },
   () => m.done ? `<h3>Movement completed in ${m.run.T.toFixed(2)} s</h3><p>${m.run.fail ? 'Pieces fell during the move.' : 'The tower is still standing.'} Watch it again in slow motion, or check the final photo.</p><div class="row"><button id="validate" class="go" ${m.busy ? 'disabled' : ''}>Validate</button><button id="replay" ${m.busy ? 'disabled' : ''}>Slow-motion replay</button></div>`
-    : `<h3>${esc(m.busy || 'Stopped')}</h3><p>Watch the tower on the machine. If something looks wrong, press the emergency stop.</p>`,
+    : `<h3>${esc(m.busy || 'Stopped')}</h3><p>Watch the tower on the machine. If something looks wrong, press the emergency stop.</p>${m.cut ? fixer(blocked()) : ''}`,
   () => {
     const v = m.val, n = m.tower.length;
-    return `<div class="shots"><div><div class="final"><img src="${v.pic ? m.photo1 : m.photo0}" alt="${v.pic ? 'Final' : 'Start'} photo">${v.pic ? m.run.px.map((p, i) => `<span style="bottom:${8.6 + (i + .5) * 17.3}%">${p === null ? '?' : p + ' px'}</span>`).join('') : ''}</div><button id="flip">${v.pic ? 'Final photo' : 'Start photo'}: switch</button></div>
+    return `<div class="cols"><section><div class="shots"><div><div class="final"><img src="${v.pic ? m.photo1 : m.photo0}" alt="${v.pic ? 'Final' : 'Start'} photo">${v.pic ? m.run.px.map((p, i) => `<span style="bottom:${8.6 + (i + .5) * 17.3}%">${p === null ? '?' : p + ' px'}</span>`).join('') : ''}</div><button id="flip">${v.pic ? 'Final photo' : 'Start photo'}: switch</button></div>
       <div><p>Shift is measured against the start photo. A question mark means the piece could not be measured. Valid means under 50 px.</p>
       ${m.tower.map((c, i) => `<label class="check" for="pv${i}"><input type="checkbox" id="pv${i}" data-pv="${i}" ${v.pieces[i] ? 'checked' : ''}>Level ${i + 1} valid</label>`).reverse().join('')}
       <label class="check strong" for="ok"><input type="checkbox" id="ok" ${v.ok ? 'checked' : ''}>Successful launch</label>
-      <label class="check" for="an"><input type="checkbox" id="an" ${v.anomaly ? 'checked' : ''}>Anomalous launch</label><p class="note">The brake is off, so this is a normal launch.</p></div></div>
-      <h3>Return the actuators</h3>${m.home ? `<p class="good">Returned with grippers ${m.how}.</p>` : `<div class="row"><button id="ropen">With grippers open</button><button id="rclosed">With grippers closed</button></div>${fixer(blocked())}<p class="note">Open is quicker, but only when every piece moved less than 50 px. Closed is the safe choice after a fall.</p>`}
-      <div class="row"><button id="savel" class="go" ${m.home && !m.busy ? '' : 'disabled'}>Save launch</button>${m.home ? '' : '<span class="note">Return the actuators first.</span>'}</div>`;
+      <label class="check" for="an"><input type="checkbox" id="an" ${v.anomaly ? 'checked' : ''}>Anomalous launch</label><p class="note">The brake is off, so this is a normal launch.</p></div></div></section>
+      <section><h3>Return the actuators</h3>${m.home ? `<p class="good">Returned with grippers ${m.how}.</p>` : `<div class="row"><button id="ropen">With grippers open</button><button id="rclosed">With grippers closed</button></div>${fixer(blocked())}<p class="note">Open is quicker, but only when every piece moved less than 50 px. Closed is the safe choice after a fall.</p>`}
+      <div class="row"><button id="savel" class="go" ${m.home && !m.busy ? '' : 'disabled'}>Save launch</button>${m.home ? '' : '<span class="note">Return the actuators first.</span>'}</div></section></div>`;
   }
 ];
 const NAMES = ['Recognition', 'Configuration', 'Launch', 'Validation'];
@@ -210,20 +215,32 @@ function boot(old) {
   try { const o = old?.S || JSON.parse(localStorage.getItem(KEY)); if (o?.v === 1) S = { ...fresh(), ...o }; } catch { }
   try { document.createElement('canvas').getContext('webgl2').getExtension('x'); } catch { $('state').textContent = '3D is switched off'; $('body').innerHTML = '<h2>This browser cannot show the 3D machine</h2><p>Open the page in the latest Chrome or Edge. In the browser settings, turn on graphics acceleration, then reload.</p>'; return; }
   M = createMachine($('c'), id => {
+    if (id === 'screen' && !M.isTouch() && !docked.matches) { M.touch(true); if (S.tab === 'guide') picked(id); return; }
     if (id.startsWith('piece:')) return S.tab === 'launcher' && !m.phase ? addPiece(id[6]) : picked('tray');
     if (S.tab === 'guide') return picked(id); // while exploring, parts are named, not operated
     if (id === 'door') ops.door(); else if (id === 'estop') ops.estop(); else if (id === 'reset') ops.reset(); picked(id);
   });
   M.lamp('start', true);
-  const V = [['machine', 'Whole machine'], ['work', 'Work area'], ['tower', 'Tower'], ['panel', 'Buttons'], ['screen', 'Screen']];
-  $('views').innerHTML = V.map(v => `<button data-v="${v[0]}" aria-pressed="${v[0] === 'machine'}">${v[1]}</button>`).join('');
-  $('views').onclick = e => { const v = e.target.dataset.v; if (v) M.view(v); };
+  const V = [['touch', 'Touchscreen'], ['machine', 'Whole machine'], ['work', 'Work area'], ['tower', 'Tower'], ['panel', 'Buttons']], P = $('panel');
+  $('views').innerHTML = V.map(v => `<button data-v="${v[0]}">${v[1]}</button>`).join('') + '<button id="big">Full view</button>';
+  $('views').onclick = e => { const v = e.target.dataset.v; if (v === 'touch') M.touch(true); else if (v) M.view(v); else if (e.target.id === 'big') M.touch(false); };
   M.onView = n => document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === n));
-  M.onFrame = () => { const w = m.pin && M.where(m.pin === 'tray' ? 'piece:M' : m.pin); $('pin').hidden = !w || !w.on; if (w) { $('pin').style.left = Math.min($('c').clientWidth - 70, Math.max(70, w.x)) + 'px'; $('pin').style.top = Math.max(60, w.y) + 'px'; } };
+  M.onScreen = t => { P.style.transform = t || ''; P.style.visibility = t || docked.matches ? '' : 'hidden'; };
+  M.onLayout = l => {
+    if (docked.matches) { P.style.width = P.style.height = ''; return; } P.style.width = l.dw + 'px'; P.style.height = l.dh + 'px';
+    const i = l.inset, q = $('live').style, st = $('stage').style; q.left = i.x + 'px'; q.top = i.y + 'px'; q.width = i.w + 'px'; q.height = i.h + 'px';
+    st.setProperty('--vx', (l.beside ? i.x : i.x + i.w + 12) + 'px'); st.setProperty('--vy', (l.beside ? i.y + i.h + 10 : i.y) + 'px');
+  };
+  M.onTouch = (on, there) => {
+    document.body.classList.toggle('touch', on); $('live').hidden = !(on && there); if (docked.matches) return;
+    P.inert = !(on && there); (on ? $('bar') : $('far')).append($('ctl'));
+  };
+  const dock = () => { const d = docked.matches; if (d) { document.body.classList.remove('touch'); $('live').hidden = true; P.inert = false; P.style.transform = P.style.visibility = ''; $('far').append($('ctl')); } M.dock(d); if (!d) M.touch(true); };
+  docked.addEventListener('change', dock);
+  M.onFrame = () => { const w = m.pin && M.where(m.pin === 'tray' ? 'piece:M' : m.pin); $('pin').hidden = !w || !w.on; if (w) { const v = w.v; $('pin').style.left = Math.min(v.x + v.w - 75, Math.max(v.x + 75, w.x)) + 'px'; $('pin').style.top = Math.max(v.y + 76, Math.min(v.y + v.h, w.y)) + 'px'; } };
   $('c').onkeydown = e => { const k = { ArrowLeft: () => M.turn(-.15), ArrowRight: () => M.turn(.15), '+': () => M.zoom(.88), '-': () => M.zoom(1.14) }[e.key]; if (k) { e.preventDefault(); k(); } };
   $('bDoor').onclick = ops.door; $('bStop').onclick = ops.estop; $('bReset').onclick = ops.reset;
   $('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) go(t); };
-  const P = $('panel');
   P.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.step !== undefined) return; if (d.add) addPiece(d.add); else if (d.up) { setCfg(d.up, m.cfg[d.up] + 10); noted(); } else if (d.dn) { setCfg(d.dn, m.cfg[d.dn] - 10); noted(); }
@@ -243,5 +260,7 @@ function boot(old) {
   });
   let wide = 0; const ro = new ResizeObserver(() => { if ($('panel').clientWidth !== wide) { wide = $('panel').clientWidth; draw(); } }); ro.observe($('panel'));
   self.claude?.hot?.snapshot?.(() => ({ S })); toPhase(0); draw();
+  // start with the whole machine in view, then walk up to its touchscreen
+  if (docked.matches) dock(); else { M.dock(false); P.inert = true; setTimeout(() => { if (!docked.matches && !document.body.classList.contains('touch')) { M.view('work'); M.touch(true); } }, 1100); }
 }
 
