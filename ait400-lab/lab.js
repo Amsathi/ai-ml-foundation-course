@@ -28,7 +28,19 @@ let M, picked;
 const say = t => { m.said = t; draw(); };
 const status = () => m.estop ? ['Emergency stop pressed', 'bad'] : m.door ? ['Door open, actuators stopped', 'bad'] : !m.ready ? ['Press Reset', 'wait'] : m.busy ? [m.busy, 'wait'] : ['Ready', 'ok'];
 const locked = () => m.estop ? 'Release the emergency stop, then press Reset.' : m.door ? 'Close the door, then press Reset.' : !m.ready ? 'Press Reset first.' : m.busy ? 'Wait for the machine to finish.' : '';
-const act = async (label, fn) => { m.busy = label; draw(); await fn(); m.busy = ''; draw(); };
+const act = async (label, fn) => {
+  m.busy = label; draw();
+  try { await fn(); } catch (e) { console.error(e); m.busy = ''; say(`${label} did not work on this browser. Reload the page and try again. If it happens again, use the latest Chrome or Edge.`); throw e; }
+  m.busy = ''; draw();
+};
+// what is blocking the machine, and the button that puts it right
+const blocked = need => m.busy ? ['Wait for the machine to finish.'] : m.estop ? ['The emergency stop is pressed.', 'fEstop', 'Release the E-stop']
+  : m.fallen && m.home && need === 'photo' ? m.door ? ['Fallen pieces are in the way.', 'collect', 'Collect the pieces'] : ['Fallen pieces are in the way.', 'opend', 'Open the door']
+  : need === 'photo' && !m.tower.length ? m.door ? ['Place at least one piece first.'] : ['There is no tower on the machine yet.', 'opend', 'Open the door']
+  : m.door ? ['The door is open, so the machine cannot move.', 'shut', 'Close the door'] : !m.ready ? ['The door or E-stop was used, so the machine is waiting for a reset.', 'fReset', 'Press Reset']
+  : need === 'photo' && !m.home ? ['The gripper is still at the end.', 'fHome', 'Return the actuators']
+  : need === 'launch' && !same(m.virt, m.tower) ? ['These pieces are not the tower on the machine.', 'wreal', 'Use the real tower'] : null;
+const fixer = b => b ? `<div class="fix" role="status"><span>${b[0]}</span>${b[1] ? `<button id="${b[1]}" class="go">${b[2]}</button>` : ''}</div>` : '';
 function halt() {
   m.ready = false; M.lamp('reset', true); M.lamp('start', false);
   if (m.busy) { M.frozen = true; m.cut = true; }
@@ -64,16 +76,18 @@ function toPhase(p) {
 // ---- the four phases
 const L = {
   async photo() {
-    const why = photoBlock(); if (why) return say(why); m.said = ''; M.view('work');
+    if (blocked('photo')) return draw(); m.said = ''; M.view('work');
     await act('Taking the photo', async () => { m.photo0 = await M.photo(); });
     m.pred = SIM.recognise(m.tower, S.seed++); m.virt = [...m.pred.ai]; save(); draw(); show('photo0');
   },
-  predict() { m.phase = 1; const a = SIM.suggest(m.virt); m.sugg = a; if (!m.touched) Object.assign(m.cfg, { acc: a, dec: a }); toPhase(1); },
+  predict() {
+    const bad = m.virt.map((c, i) => c === m.tower[i] ? 0 : i + 1).filter(Boolean); // the learner corrects the reading before going on
+    if (bad.length) { say(`Level ${bad.join(' and level ')} does not match the photo. Correct it, then select Predict.`); return show('said'); }
+    m.said = ''; m.phase = 1; const a = SIM.suggest(m.virt); m.sugg = a; if (!m.touched) Object.assign(m.cfg, { acc: a, dec: a }); toPhase(1); },
   async launch() {
     const why = locked(); if (why) return say(why); if (!same(m.virt, m.tower)) return;
-    const c = m.cfg; m.said = ''; m.run = SIM.launch(m.tower, c.speed, c.acc, c.dec, S.seed++); m.home = false; m.done = false; toPhase(2); show('stage');
-    await M.view('work');
-    await act('Launching', () => M.launch(m.run, m.tower)); m.fallen = !!m.run.fail;
+    const c = m.cfg; m.said = ''; m.run = SIM.launch(m.tower, c.speed, c.acc, c.dec, S.seed++); m.home = false; m.done = false; m.busy = 'Launching'; toPhase(2); show('stage');
+    await act('Launching', async () => { await M.view('work'); await M.launch(m.run, m.tower); }); m.fallen = !!m.run.fail;
     await act('Taking the final photo', async () => { m.photo1 = await M.photo(); }); m.done = true; save(); draw();
   },
   async replay() { const why = locked(); if (why) return say(why); M.view('tower'); await act('Slow-motion replay', () => M.replay(m.run, m.tower, .12)); M.view('work'); },
@@ -90,7 +104,6 @@ const L = {
   },
   cancel() { if (m.busy || !m.home) return; toPhase(0); }
 };
-const photoBlock = () => locked() || (!m.home ? 'Return the actuators first.' : m.fallen ? 'Open the door and collect the fallen pieces.' : !m.tower.length ? 'Place at least one piece.' : '');
 const show = id => requestAnimationFrame(() => $(id)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
 
 const verdict = p => p >= .85 ? 'Safe. You could go faster.' : p >= .6 ? 'Likely to stand.' : p >= .4 ? 'Optimised, but risky.' : p >= .15 ? 'Likely to fall.' : 'Will fall.';
@@ -100,28 +113,27 @@ const pieceOpts = c => Object.keys(PIECES).map(k => `<option value="${k}" ${k ==
 
 const PHASES = [
   () => {
-    const block = photoBlock();
+    const block = blocked('photo');
     let h = `<h3>Tower on the machine</h3><div class="split"><div class="cell">${m.fallen ? '<p class="note">Pieces fell</p>' : m.tower.length ? towerSvg(m.tower, 26) : '<p class="note">Empty</p>'}</div><div>`;
-    if (m.fallen) h += `<p>Fallen pieces are lying in the work area.</p><button id="collect" class="${m.door ? 'go' : ''}" ${m.door ? '' : 'disabled'}>Collect the pieces</button>${m.door ? '' : '<p class="note">Open the door to reach them.</p>'}`;
-    else if (m.door) h += `<p>Select a piece here or on the tray. It goes on top.</p><div class="row pieces">${Object.keys(PIECES).map(c => `<button data-add="${c}">${towerSvg([c], 16)}${pname(c)}</button>`).join('')}</div><div class="row"><button id="pop" ${m.tower.length ? '' : 'disabled'}>Remove the top piece</button><button id="shut" class="go">Close the door</button></div>`;
-    else h += `<p>${m.tower.length ? 'Ready to photograph, or open the door to change the tower.' : 'Open the door to place pieces.'}</p><button id="opend" class="${m.tower.length ? '' : 'go'}">Open the door</button>`;
-    h += `</div></div><h3>Start photo</h3><div class="row"><button id="photo" class="${block ? '' : 'go'}" ${block ? 'disabled' : ''}>${m.photo0 ? 'Take photo again' : 'Take photo'}</button>${block ? `<span class="note">${block}</span>` : ''}</div>`;
+    if (m.fallen) h += `<p>Fallen pieces are lying in the work area.</p>`;
+    else if (m.door) h += `<p>Select a piece here or on the tray. It goes on top.</p><div class="row pieces">${Object.keys(PIECES).map(c => `<button data-add="${c}">${towerSvg([c], 16)}${pname(c)}</button>`).join('')}</div><div class="row"><button id="pop" ${m.tower.length ? '' : 'disabled'}>Remove the top piece</button></div>`;
+    else h += `<p>${m.tower.length ? 'To change the tower, open the door.' : 'Open the door to place pieces.'}</p>${m.tower.length ? '<button id="opend">Open the door</button>' : ''}`;
+    h += `</div></div><h3>Start photo</h3>${fixer(block)}${block ? '' : `<div class="row"><button id="photo" class="${m.photo0 ? '' : 'go'}">${m.photo0 ? 'Take photo again' : 'Take photo'}</button></div>`}`;
     if (m.photo0) h += `<div class="shots"><img id="photo0" src="${m.photo0}" alt="Start photo of the tower"><div><div class="pair"><figure>${towerSvg(m.pred.camera, 20)}<figcaption>Camera reads</figcaption></figure><figure>${towerSvg(m.pred.ai, 20)}<figcaption>AI reads</figcaption></figure></div>
       <p>Compare both with the photo. Correct any level that is wrong.</p><div class="levels">${m.virt.map((c, i) => `<label for="lv${i}"><span>Level ${i + 1}</span><select id="lv${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div>
       <div class="row"><button id="predict" class="go">Predict</button></div></div></div>`;
     return h;
   },
   () => {
-    const c = m.cfg, real = same(m.virt, m.tower), p = SIM.predict(model(m.rp), m.virt, c.speed, c.acc, c.dec), why = locked(), past = space().runs.filter(r => same(r.tower, m.virt)).slice(-4).reverse();
+    const c = m.cfg, real = same(m.virt, m.tower), stop = blocked('launch'), p = SIM.predict(model(m.rp), m.virt, c.speed, c.acc, c.dec) , past = space().runs.filter(r => same(r.tower, m.virt)).slice(-4).reverse();
     const sl = (id, n, u, lo, hi) => `<div class="slide"><label for="${id}">${n} (${u})</label><input type="range" id="${id}" min="${lo}" max="${hi}" step="10" value="${c[id]}"><button data-dn="${id}" aria-label="Lower ${n}">−</button><input type="number" id="${id}N" aria-label="${n} value" min="${lo}" max="${hi}" step="10" value="${c[id]}"><button data-up="${id}" aria-label="Raise ${n}">+</button></div>`;
     return `<div class="split"><div class="cell" id="cfgT">${towerSvg(m.virt, 26)}</div><div><p>Supplied acceleration model suggests <b>${fmt(m.sugg)} mm/s²</b>.</p><label for="rp">Result prediction model</label><select id="rp">${modelOpts(m.rp)}</select></div></div>
       ${sl('speed', 'Speed', 'mm/s', 100, 1100)}${sl('acc', 'Acceleration', 'mm/s²', 500, 3500)}${sl('dec', 'Deceleration', 'mm/s²', 500, 3500)}
       <label class="check" for="link"><input type="checkbox" id="link" ${c.link ? 'checked' : ''}>Keep acceleration and deceleration equal</label>
       <div class="predict"><p><b id="pv">${verdict(p)}</b> <span id="pp">Success confidence ${(p * 100).toFixed(0)}%</span></p><div id="pb">${bar(p)}</div></div>
       ${past.length ? `<p class="note">Earlier launches of this tower: ${past.map(r => `${fmt(r.acc)} ${r.success ? 'stood' : 'fell'}`).join(', ')}</p>` : ''}
-      ${real ? '' : `<p class="warn">This is not the tower on the machine, so you can test predictions but not launch.</p>`}
-      <div class="row"><button id="launch" class="go" ${real && !why ? '' : 'disabled'}>Launch</button><button id="cancel">Cancel launch</button>${why ? `<span class="note">${why}</span>` : ''}</div>
-      <details ${m.whatif ? 'open' : ''} id="wi"><summary>Test the model on another tower</summary><p>Change the levels to see what the model would say. The machine does not move.</p><div class="levels">${m.virt.map((c, i) => `<label for="wl${i}"><span>Level ${i + 1}</span><select id="wl${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div><div class="row"><button id="wadd" ${m.virt.length > 4 ? 'disabled' : ''}>Add a level</button><button id="wdel" ${m.virt.length < 2 ? 'disabled' : ''}>Remove a level</button><button id="wreal" ${real ? 'disabled' : ''}>Back to the real tower</button></div></details>`;
+      ${fixer(stop)}<div class="row">${stop ? '' : '<button id="launch" class="go">Launch</button>'}<button id="cancel">Cancel launch</button></div>
+      <details ${m.whatif ? 'open' : ''} id="wi"><summary>Test the model on another tower</summary><p>Change the levels to see what the model would say. The machine does not move.</p><div class="levels">${m.virt.map((c, i) => `<label for="wl${i}"><span>Level ${i + 1}</span><select id="wl${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div><div class="row"><button id="wadd" ${m.virt.length > 4 ? 'disabled' : ''}>Add a level</button><button id="wdel" ${m.virt.length < 2 ? 'disabled' : ''}>Remove a level</button></div></details>`;
   },
   () => m.done ? `<h3>Movement completed in ${m.run.T.toFixed(2)} s</h3><p>${m.run.fail ? 'Pieces fell during the move.' : 'The tower is still standing.'} Watch it again in slow motion, or check the final photo.</p><div class="row"><button id="validate" class="go" ${m.busy ? 'disabled' : ''}>Validate</button><button id="replay" ${m.busy ? 'disabled' : ''}>Slow-motion replay</button></div>`
     : `<h3>${esc(m.busy || 'Stopped')}</h3><p>Watch the tower on the machine. If something looks wrong, press the emergency stop.</p>`,
@@ -132,7 +144,7 @@ const PHASES = [
       ${m.tower.map((c, i) => `<label class="check" for="pv${i}"><input type="checkbox" id="pv${i}" data-pv="${i}" ${v.pieces[i] ? 'checked' : ''}>Level ${i + 1} valid</label>`).reverse().join('')}
       <label class="check strong" for="ok"><input type="checkbox" id="ok" ${v.ok ? 'checked' : ''}>Successful launch</label>
       <label class="check" for="an"><input type="checkbox" id="an" ${v.anomaly ? 'checked' : ''}>Anomalous launch</label><p class="note">The brake is off, so this is a normal launch.</p></div></div>
-      <h3>Return the actuators</h3>${m.home ? `<p class="good">Returned with grippers ${m.how}.</p>` : `<div class="row"><button id="ropen">With grippers open</button><button id="rclosed">With grippers closed</button></div><p class="note">Open is quicker, but only when every piece moved less than 50 px. Closed is the safe choice after a fall.</p>`}
+      <h3>Return the actuators</h3>${m.home ? `<p class="good">Returned with grippers ${m.how}.</p>` : `<div class="row"><button id="ropen">With grippers open</button><button id="rclosed">With grippers closed</button></div>${fixer(blocked())}<p class="note">Open is quicker, but only when every piece moved less than 50 px. Closed is the safe choice after a fall.</p>`}
       <div class="row"><button id="savel" class="go" ${m.home && !m.busy ? '' : 'disabled'}>Save launch</button>${m.home ? '' : '<span class="note">Return the actuators first.</span>'}</div>`;
   }
 ];
@@ -162,10 +174,13 @@ function chart(el, xs, ys, name, unit) {
 
 // ---- drawing the page
 let drawing = 0;
-const draw = () => { if (!drawing) drawing = requestAnimationFrame(paint); };
+let held = false, owed = false;
+const draw = () => { if (held) owed = true; else if (!drawing) drawing = requestAnimationFrame(paint); };
+addEventListener('pointerdown', e => { held = !!e.target.closest?.('button,label'); }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(() => { held = false; if (owed) { owed = false; draw(); } }), true);
 const AFTER = [];
 function paint() {
-  drawing = 0; const [t, c] = status(), keep = document.activeElement?.id, top = $('panel').scrollTop;
+  drawing = 0; if (held) { owed = true; return; } const [t, c] = status(), keep = document.activeElement?.id, top = $('panel').scrollTop;
   $('state').className = c; $('state').textContent = t;
   $('bDoor').textContent = m.door ? 'Close door' : 'Open door'; $('bStop').textContent = m.estop ? 'Release E-stop' : 'E-stop'; $('bReset').className = !m.ready && !m.door && !m.estop ? 'hot' : '';
   $('tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" aria-pressed="${k === S.tab}">${v[0]}</button>`).join('');
@@ -187,14 +202,16 @@ const noted = () => { if (m.rp !== 'factory' && m.phase === 1) { const c = m.cfg
 
 const CLICK = {
   photo: L.photo, predict: L.predict, launch: L.launch, cancel: L.cancel, validate: L.validate, replay: L.replay, savel: L.save, ropen: () => L.back(true), rclosed: () => L.back(false),
-  collect() { m.fallen = false; m.tower = []; M.clearTower(); say('Pieces collected. Place the next tower.'); }, pop() { m.tower.pop(); M.popPiece(); toPhase(0); }, shut: ops.door, opend: ops.door,
+  fEstop: ops.estop, fReset: ops.reset, fHome: () => L.back(false), collect() { m.fallen = false; m.tower = []; M.clearTower(); say('Pieces collected. Place the next tower.'); }, pop() { m.tower.pop(); M.popPiece(); toPhase(0); }, shut: ops.door, opend: ops.door,
   flip() { m.val.pic ^= 1; draw(); }, wadd() { m.virt.push('P'); m.whatif = true; draw(); noted(); }, wdel() { m.virt.pop(); draw(); noted(); }, wreal() { m.virt = [...m.tower]; draw(); },
   relabel() { const r = space().runs.find(x => x.id === m.open); r.success = !r.success; save(); draw(); }, del() { const w = space(); w.runs = w.runs.filter(x => x.id !== m.open); m.open = null; save(); draw(); }
 };
 function boot(old) {
   try { const o = old?.S || JSON.parse(localStorage.getItem(KEY)); if (o?.v === 1) S = { ...fresh(), ...o }; } catch { }
+  try { document.createElement('canvas').getContext('webgl2').getExtension('x'); } catch { $('state').textContent = '3D is switched off'; $('body').innerHTML = '<h2>This browser cannot show the 3D machine</h2><p>Open the page in the latest Chrome or Edge. In the browser settings, turn on graphics acceleration, then reload.</p>'; return; }
   M = createMachine($('c'), id => {
     if (id.startsWith('piece:')) return S.tab === 'launcher' && !m.phase ? addPiece(id[6]) : picked('tray');
+    if (S.tab === 'guide') return picked(id); // while exploring, parts are named, not operated
     if (id === 'door') ops.door(); else if (id === 'estop') ops.estop(); else if (id === 'reset') ops.reset(); picked(id);
   });
   M.lamp('start', true);

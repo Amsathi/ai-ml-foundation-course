@@ -256,7 +256,16 @@ function createMachine(canvas, onPick) {
     if (!M.frozen) for (const w of [...tweens]) { w.t += dt * M.speed; const k = Math.min(1, w.t / w.dur); w.fn(k, Math.min(w.t, w.dur)); dirty = true; if (k >= 1) { tweens.delete(w); w.done(); } }
     if (dirty) { dirty = false; renderer.render(scene, cam); M.onFrame?.(); }
   };
-  const loop = now => { M.tick(Math.min(.05, (now - last) / 1000)); last = now; if (!M.stopped) requestAnimationFrame(loop); };
+  // Movements keep real time on any computer. On a slow one the picture gets simpler instead of the machine getting slower.
+  let slow = 0, level = 0;
+  const simpler = () => {
+    level++; slow = 0;
+    if (level === 1) { sun.castShadow = false; renderer.setPixelRatio(Math.min(1, devicePixelRatio)); } else renderer.setPixelRatio(.75);
+    size();
+  };
+  const loop = now => {
+    const gap = (now - last) / 1000, moving = tweens.size > 0; M.tick(Math.min(.4, gap)); last = now;
+    if (moving && gap < 2) { slow = gap > .07 ? slow + 1 : Math.max(0, slow - 1); if (slow > 4 && level < 2) simpler(); } if (!M.stopped) requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 
   // ---- camera control: drag to turn, wheel or pinch to zoom
