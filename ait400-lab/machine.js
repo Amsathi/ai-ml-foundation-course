@@ -6,7 +6,7 @@ const PIECES = {
   M: { name: 'Big metallic', w: .045, mat: 'metal' }, m: { name: 'Small metallic', w: .030, mat: 'metal' },
   P: { name: 'Big plastic', w: .045, mat: 'plastic' }, p: { name: 'Small plastic', w: .030, mat: 'plastic' }
 };
-const PIECE_H = .030, TRAVEL = .55, X0 = -TRAVEL / 2, STAGE_Y = 1.115, DECK_Y = 1.03;
+const PIECE_H = .030, /* the launch runs from right to left */ TRAVEL = .55, X0 = TRAVEL / 2, STAGE_Y = 1.115, DECK_Y = 1.03;
 
 function createMachine(canvas, onPick) {
   const T = THREE, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,7 +156,7 @@ function createMachine(canvas, onPick) {
       if (s < up) l.position.set(xa - s, y0, -.085);
       else if (s < up + Math.PI * r) { a = (s - up) / r; l.position.set(bend - r * Math.sin(a), y0 + r - r * Math.cos(a), -.085); }
       else { l.position.set(bend + (s - up - Math.PI * r), y0 + 2 * r, -.085); a = Math.PI; }
-      l.rotation.z = -a;
+      l.position.x *= -1; l.rotation.z = a; // the chain trails to the right
     });
   };
   // smart camera on its own slide
@@ -239,7 +239,7 @@ function createMachine(canvas, onPick) {
   // ---- tower
   let tower = [];
   const rest = i => STAGE_Y + PIECE_H * (i + .5);
-  const setCarriage = x => { carriage.position.x = X0 + x; chain(X0 + x); };
+  const setCarriage = x => { carriage.position.x = X0 - x; chain(x - X0); };
   const setJaws = w => jaws.forEach((j, i) => j.position.x = (i ? 1 : -1) * w);
   const JAW_OPEN = .052; let jaw = .024;
   setCarriage(0); setJaws(jaw);
@@ -377,7 +377,7 @@ function createMachine(canvas, onPick) {
         }
         if (!fall[i]) { // then each piece flies freely to its own place on the deck
           scene.attach(m); const w = PIECES[codes[i]].w;
-          fall[i] = { t: t, p: m.position.clone(), r: m.rotation.z, x: Math.max(-.47, Math.min(.47, m.position.x + F.dir * (.062 + .055 * hi))), z: .075 + .012 * (i % 2), y: DECK_Y + w / 2, rot: -F.dir * Math.PI / 2, yaw: (i % 2 ? 1 : -1) * .25 };
+          fall[i] = { t: t, p: m.position.clone(), r: m.rotation.z, x: Math.max(-.47, Math.min(.47, m.position.x + F.dir * [.062, .117, .172, .117, .172][hi])), z: [.075, .087, .075, .135, .135][hi], y: DECK_Y + w / 2, rot: -F.dir * Math.PI / 2, yaw: (i % 2 ? 1 : -1) * .25 };
         }
         const f = fall[i], d = Math.min(1, (t - f.t) / (.30 + .03 * hi)), b = Math.min(1, Math.max(0, (t - f.t) / (.30 + .03 * hi) - 1) / .6);
         m.position.set(f.p.x + (f.x - f.p.x) * d, f.p.y + (f.y - f.p.y) * d * d + (b ? .012 * Math.sin(b * Math.PI) : 0), f.p.z + (f.z - f.p.z) * d);
@@ -387,7 +387,7 @@ function createMachine(canvas, onPick) {
     });
   };
   M.returnHome = async open => {
-    if (!open) await M.grip(false); const x = carriage.position.x - X0;
+    if (!open) await M.grip(false); const x = X0 - carriage.position.x;
     await slide(1.6, x, 0, v => { setCarriage(v); if (follow) place(); });
     const up = tower.filter(m => m.parent === carriage), from = up.map(m => m.position.x); // closing the grippers centres what still stands
     await Promise.all([open && M.grip(false), slide(.35, 1, 0, k => up.forEach((m, i) => m.position.x = from[i] * k))]);

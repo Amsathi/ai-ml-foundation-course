@@ -39,10 +39,10 @@ const SIM = (() => {
 
   function launch(tower, speed, acc, dec, seed) {
     const r = rng(seed), run = motion(speed, acc, dec), J = joints(tower).map(l => l * (1 + .035 * gauss(r)));
-    const worst = Math.max(acc, dec), dir = acc >= dec ? -1 : 1;
+    const worst = Math.max(acc, dec), dir = acc >= dec ? 1 : -1; // + is right: moving left, pieces lag to the right
     let k = 0; J.forEach((l, i) => { if (l < J[k]) k = i; });
     const ratio = worst / J[k];
-    run.fail = ratio > 1.06 ? { from: k, dir, at: dir < 0 ? .03 + .05 / ratio : run.v.indexOf(Math.max(...run.v)) * .003 + .03 } : null;
+    run.fail = ratio > 1.06 ? { from: k, dir, at: dir > 0 ? .03 + .05 / ratio : run.v.indexOf(Math.max(...run.v)) * .003 + .03 } : null;
     let sum = 0;
     run.shift = tower.map((c, i) => { const q = worst / J[i]; sum += (1 + 3 * r() + (q > .7 ? 42 * ((q - .7) / .3) ** 2 : 0)) * (i ? 1 : .6); return dir * sum / PX; });
     run.px = run.shift.map((s, i) => run.fail && i >= run.fail.from ? null : Math.round(s * PX)); // null = the camera cannot measure it
