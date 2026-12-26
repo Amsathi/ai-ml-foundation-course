@@ -53,6 +53,7 @@ const checkModel = () => working('Checking', async () => {
   const s = q.metrics || {};
   if (fi) logIt({ app, id: q.id, at: q.at, m: q.name, n: s.trained, changed: s.changed, ...SIM.judge(L.flatMap(u => SIM.tiles(u.f).slice(0, u.t.length).map((x, i) => [SIM.chanceOK(q, x), u.ok[i] ? 1 : 0])), .5) });
   else logIt({ app, id: q.id + ':' + s.trained, at: q.at, m: q.name, n: s.trained, changed: s.changed, ...readExam(L, f => SIM.readTower(q, f)) });
+  show('checks');
 });
 const ckSelect = app => { const l = [...(app === 'fi' ? [factory('fi')] : []), ...own(app)], v = l.some(q => q.id === (S.ck || m.trained)) ? S.ck || m.trained : l[l.length - 1]?.id; return l.length ? `<label for="ck">Model to check</label><select id="ck">${l.map(q => `<option value="${q.id}" ${q.id === v ? 'selected' : ''}>${esc(q.name)}${q.id === 'factory' ? ' (supplied)' : ''}</option>`).join('')}</select><div class="row"><button id="exam" class="go" ${m.busy ? 'disabled' : ''}>Check on 20 new ${app === 'fi' ? 'launches' : 'towers'}</button></div><p class="note">The 20 ${app === 'fi' ? 'final photos' : 'towers'} are taken now, in ${envText(S.env)}, and no model has learned from them. This check is an addition; on the real station you try the towers one by one.</p>` : ''; };
 
@@ -63,7 +64,7 @@ const JOBS = ['Takes the photo', 'Manages the camera and judges the image', 'Giv
 const VISION = [['Camera (sensor and lens)', 0], ['Vision controller', 1], ['Illumination LEDs', 2], ['Black light shields', 3], ['Black backplate', 4], ['Possible answers for each level of the tower', 2, ['3', '6', '7']]];
 const reads = () => S.log.filter(q => q.app === 'tr'), seenKinds = () => new Set(mine().flatMap(r => r.tower));
 const cover = runs => table(['Level', ...KD.map(pname)], [4, 3, 2, 1, 0].map(l => [l + 1, ...KD.map(c => { const n = runs.filter(r => r.tower[l] === c).length; return n || '<span class="warn">0</span>'; })]));
-const readTable = () => { const l = S.log.filter(q => q.app === 'tr' || q.app === 'rule'); return l.length ? `<h3>Checks so far</h3>${table(['Model', 'Photos learned', 'Conditions', 'Pieces right', 'Towers fully right'], l.map(q => [soft(q.m), q.n ?? 'none', envText(q.env), `${(q.right / q.of * 100).toFixed(0)}%`, `${q.towers} of 20`]))}` : ''; };
+const readTable = () => { const l = S.log.filter(q => q.app === 'tr' || q.app === 'rule'); return l.length ? `<h3 id="checks">Checks so far</h3>${table(['Model', 'Photos learned', 'Conditions', 'Pieces right', 'Towers fully right'], l.map(q => [soft(q.m), q.n ?? 'none', envText(q.env), `${(q.right / q.of * 100).toFixed(0)}%`, `${q.towers} of 20`]))}` : ''; };
 const lim = () => S.lim ||= { empty: 30, metal: 60, blue: 20 };
 const RULES = [['empty', 'Empty if the brightness is below'], ['metal', 'Metallic if the brightness is at least'], ['blue', 'Blue if the colour strength is at least']];
 const ruleView = () => { const r = [...mine()].reverse().find(q => q.feat0); if (!r) return ''; return table(['Level', 'Brightness', 'Colour strength', 'Camera says', 'Really is'], SIM.readColour(r.feat0, lim()).map((q, i) => [i + 1, q.V.toFixed(0) + '%', q.s.toFixed(0) + '%', pname(q.c), pname(r.tower[i] || '-')]).reverse()); };
@@ -199,7 +200,7 @@ const FRAME5 = [['What the supplied model looks at', 1, ['The start photo only',
 const near = r => { const l = r.px.filter(p => p !== null).map(Math.abs); return l.length === r.px.length && Math.max(...l) >= 15; };
 const SITU = [['A piece stays where it was', r => r.px.every(p => p !== null && Math.abs(p) < 15)], ['A piece moves, but nothing falls', near], ['Pieces fall', r => r.px.some(p => p === null)]];
 const looks = () => S.log.filter(q => q.app === 'fi');
-const lookTable = () => looks().length ? `<h3>Checks so far</h3>${table(['Model', 'Conditions', 'Accuracy', 'Precision', 'Recall', 'F1'], looks().map(q => [soft(q.m), envText(q.env), pct(q.accuracy), pct(q.precision), pct(q.recall), pct(q.f1)]))}` : '';
+const lookTable = () => looks().length ? `<h3 id="checks">Checks so far</h3>${table(['Model', 'Conditions', 'Accuracy', 'Precision', 'Recall', 'F1'], looks().map(q => [q.id === 'factory' ? 'Supplied model' : soft(q.m), envText(q.env), pct(q.accuracy), pct(q.precision), pct(q.recall), pct(q.f1)]))}` : '';
 const GROUP5 = () => working('Loading launches', async () => {
   const r = SIM.rng(S.seed++), out = []; for (let i = 0; i < 20; i++) { const t = newTower(r, [1, 2, 3, 4, 5, 5]), u = groupRun(t, Math.round(SIM.limit(t) * (.5 + r() * .85) / 10) * 10, 'Another group'); u.feat1 = snapRun(u, true); u.env = { ...S.env }; out.push(u); m.busy = `Loading photo ${i + 1} of 20`; $('state').textContent = m.busy; await breathe(); }
   keep(out); m.said = `20 launches with final photos added, taken in ${envText(S.env)}. Every piece was checked by hand.`;
