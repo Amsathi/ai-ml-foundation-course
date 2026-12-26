@@ -390,6 +390,7 @@ function createMachine(canvas, onPick) {
 
   // ---- machine actions
   M.door = open => { if (open === doorOpen) return Promise.resolve(); doorOpen = open; const a = leaf.rotation.x, b = open ? OPEN : SHUT; return slide(.8, a, b, v => { leaf.rotation.x = v; near = true; }); };
+  M.brake = on => slide(.4, brake.rotation.z, on ? Math.PI / 2 : 0, v => { brake.rotation.z = v; brake.position.z = .06 + .008 * Math.sin(v * 2); });
   M.estop = down => { mush.position.y = down ? .031 : .04; dirty = true; };
   M.press = id => { const l = lamps[id]; return tween(.25, k => l.position.y = .011 - .005 * Math.sin(k * Math.PI)); };
   const local = m => { carriage.add(m); };
@@ -405,24 +406,49 @@ function createMachine(canvas, onPick) {
   // the photograph is a real render of this scene from the smart camera's position
   const PW = 330, PH = 441, shot = new T.WebGLRenderTarget(PW, PH, { samples: 4 }), pcam = new T.PerspectiveCamera(33.7, PW / PH, .02, 3);
   const lut = Uint8Array.from({ length: 256 }, (_, i) => { const v = Math.min(1, i / 255 * 1.05); return 255 * (v < .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055); });
-  const snap = () => {
-    const x = carriage.position.x, keep = [hemi.intensity, sun.intensity, scene.environment, scene.background];
+  // what the trainer can change in NOCODE_02 and NOCODE_05: the camera light, the black backplates and the plastic pieces
+  const LIGHT = { normal: 1, dim: .38, bright: 2.3 }, env = { light: 'normal', plate: true, plastic: 'grey' };
+  M.env = o => {
+    Object.assign(env, o); plates.forEach(q => q.visible = env.plate); const c = pieceMat.plastic; c.color.set(env.plastic === 'grey' ? '#b9b9b4' : '#e2632a'); dirty = true; return { ...env };
+  };
+  // without the plates the camera looks past the tower into the room, where something different stands every time
+  const room = document.createElement('canvas'), roomTex = new T.CanvasTexture(room); room.width = 66; room.height = 88; roomTex.colorSpace = T.SRGBColorSpace;
+  const paintRoom = r => {
+    const g = room.getContext('2d'), c = () => `hsl(${r() * 360},${20 + r() * 55}%,${18 + r() * 62}%)`; g.fillStyle = c(); g.fillRect(0, 0, 66, 88);
+    for (let i = 0; i < 7; i++) { g.fillStyle = c(); g.fillRect(r() * 66 - 12, r() * 88 - 12, 8 + r() * 34, 8 + r() * 46); } roomTex.needsUpdate = true; return roomTex;
+  };
+  // Every photograph differs a little, as on the real station: pieces are never placed twice alike and the light wavers.
+  // other: { codes, shift (mm), gone[] } photographs another tower without touching the one on the machine
+  const TX = 24, TY = 4, snap = (seed, other) => {
+    const r = SIM.rng(seed), x = carriage.position.x, keep = [hemi.intensity, sun.intensity, scene.environment, scene.background], light = LIGHT[env.light] * (.9 + .2 * r());
     pcam.position.set(x, STAGE_Y + .07, -.30); pcam.lookAt(x, STAGE_Y + .07, 0);
-    hemi.intensity = .12; sun.intensity = 0; flash.intensity = .42; flash.position.x = flash.target.position.x = x; flash.target.position.y = STAGE_Y + .07; flash.target.updateMatrixWorld();
-    const env = [...Object.values(pieceMat), ...Object.values(mat)]; env.forEach(m => m.envMapIntensity = m === pieceMat.metal ? .55 : .12);
-    const hide = [eye, tunnel, door, tray, pan, wall.mesh, mon, ...links]; hide.forEach(o => o.visible = false); smoke.opacity = 1; plates.forEach(o => o.scale.set(2.2, 1.3, 1)); scene.background = new T.Color('#050607');
+    hemi.intensity = .12 * light; sun.intensity = 0; flash.intensity = .42 * light; flash.position.x = flash.target.position.x = x; flash.target.position.y = STAGE_Y + .07; flash.target.updateMatrixWorld();
+    const mats = [...Object.values(pieceMat), ...Object.values(mat)]; mats.forEach(m => m.envMapIntensity = (m === pieceMat.metal ? .3 + .5 * r() : .12) * light);
+    const set = other ? other.codes.map((c, i) => { const m = makePiece(c); m.position.set((other.shift?.[i] || 0) / 1000, rest(i), 0); m.visible = !other.gone?.[i]; carriage.add(m); return m; }) : tower, turn = set.map(m => m.rotation.y);
+    set.forEach(m => m.rotation.y += (r() - .5) * .10);
+    const hide = [eye, tunnel, door, tray, pan, wall.mesh, mon, ...links, ...(other ? tower : [])]; hide.forEach(o => o.visible = false); smoke.opacity = 1; plates.forEach(o => o.scale.set(2.2, 1.3, 1)); scene.background = env.plate ? new T.Color('#050607') : paintRoom(r);
     renderer.setRenderTarget(shot); renderer.render(scene, pcam);
     const px = new Uint8Array(PW * PH * 4); renderer.readRenderTargetPixels(shot, 0, 0, PW, PH, px); renderer.setRenderTarget(null);
-    hide.forEach(o => o.visible = true); smoke.opacity = .34; plates.forEach(o => o.scale.set(1, 1, 1)); [hemi.intensity, sun.intensity, scene.environment, scene.background] = keep; flash.intensity = 0; env.forEach(m => m.envMapIntensity = m === pieceMat.metal ? 1.7 : 1); dirty = true;
+    hide.forEach(o => o.visible = true); smoke.opacity = .34; plates.forEach(o => o.scale.set(1, 1, 1)); [hemi.intensity, sun.intensity, scene.environment, scene.background] = keep; flash.intensity = 0; mats.forEach(m => m.envMapIntensity = m === pieceMat.metal ? 1.7 : 1); dirty = true;
+    set.forEach((m, i) => { m.rotation.y = turn[i]; if (other) m.removeFromParent(); });
+    // the tiles the models look at: a strip per level, 75 mm wide and 30 mm high, cut into 24 x 4 colour averages
+    const k = PH / 2 / (Math.tan(33.7 * Math.PI / 360) * .2775), feat = new Uint8Array(5 * TX * TY * 3), cw = .075 * k / TX, ch = .03 * k / TY;
+    for (let l = 0, n = 0; l < 5; l++) for (let b = 0; b < TY; b++) for (let a = 0; a < TX; a++) {
+      const x0 = Math.round(PW / 2 - .0375 * k + a * cw), x1 = Math.round(PW / 2 - .0375 * k + (a + 1) * cw), y0 = Math.max(0, Math.round(PH / 2 + (l * .03 - .07) * k + b * ch)), y1 = Math.round(PH / 2 + (l * .03 - .07) * k + (b + 1) * ch), q = [0, 0, 0];
+      for (let y = y0; y < y1; y++) for (let i = x0; i < x1; i++) for (let c = 0; c < 3; c++) q[c] += lut[px[(y * PW + i) * 4 + c]];
+      for (let c = 0; c < 3; c++) feat[n++] = Math.max(0, Math.min(255, q[c] / ((y1 - y0) * (x1 - x0)) + (r() - .5) * 8));
+    }
+    const out = { feat: btoa(String.fromCharCode(...feat)) }; if (other && !other.url) return out;
     const c = document.createElement('canvas'); c.width = PW; c.height = PH; const g = c.getContext('2d'), d = g.createImageData(PW, PH);
     for (let y = 0; y < PH; y++) for (let i = 0; i < PW * 4; i++) d.data[y * PW * 4 + i] = i % 4 === 3 ? 255 : lut[px[(PH - 1 - y) * PW * 4 + i]];
-    g.putImageData(d, 0, 0); return c.toDataURL('image/jpeg', .8);
+    g.putImageData(d, 0, 0); out.url = c.toDataURL('image/jpeg', .8); return out;
   };
-  M.photo = async () => {
+  M.snap = snap;
+  M.photo = async seed => {
     await slide(.7, eye.position.z, CAM_FRONT, v => eye.position.z = v);
     led.material.color.set('#ffffff'); flash.position.x = flash.target.position.x = carriage.position.x; flash.target.position.y = STAGE_Y + .06;
     await tween(.22, k => flash.intensity = 3 * Math.sin(k * Math.PI)); flash.intensity = 0; led.material.color.set('#dfe9ee');
-    const url = snap(); await slide(.6, eye.position.z, CAM_BACK, v => eye.position.z = v); return url;
+    const url = snap(seed); await slide(.6, eye.position.z, CAM_BACK, v => eye.position.z = v); return url;
   };
 
   // run: { T, t[], x[] (mm), fail: null | { from, at, dir }, shift[] (mm) }
