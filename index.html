@@ -1,127 +1,173 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI and ML Foundation Course</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}
-h1{font-size:1.8rem}h2{margin-top:2rem}li{margin:.4rem 0}a{color:#1a5fb4}</style></head>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light}
+body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px 56px;line-height:1.55;color:#222;background:#fff}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 .5rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+a{color:#1a5fb4}
+nav a{display:inline-block;padding:10px 20px 10px 0}
+summary{cursor:pointer;padding:12px 4px}
+.modules{border-top:1px solid #d5d9de}
+.modules details,.row{border-bottom:1px solid #d5d9de;margin:0}
+.modules summary{display:flex;align-items:baseline;gap:10px}
+.modules summary::-webkit-details-marker{display:none}
+.modules summary::before{content:"+";width:14px;flex:none;color:#1a5fb4;font-weight:700}
+.modules [open]>summary::before{content:"\2212"}
+.modules b{flex:1;font-weight:600}
+.modules span{color:#59616b;font-size:.9rem}
+.row a{display:flex;align-items:baseline;gap:10px;padding:12px 4px 12px 28px}
+summary:hover,.row a:hover{background:#f3f6fa}
+details ul{list-style:none;margin:0;padding:0 4px 12px 28px}
+details li a{display:block;padding:7px 0}
+.lab{border:1px solid #d5d9de;border-radius:8px;padding:18px 20px;margin:0 0 14px;scroll-margin-top:16px}
+.lab p{margin:.4rem 0 .8rem}
+.lab summary{padding:8px 0;color:#59616b}
+.lab details ul{padding:0}
+.logos{display:flex;align-items:center;gap:24px}
+.logos img{height:auto;width:150px}.logos img+img{width:62px}
+.open{display:inline-block;background:#1a5fb4;color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:6px}
+.open:hover{background:#134a8e}
+.lab .note{color:#59616b;font-size:.875rem;margin-bottom:0}
+@media(max-width:560px){.modules summary,.row a{flex-wrap:wrap;gap:0 10px}.modules summary b{flex:1 0 calc(100% - 24px)}.modules summary span{margin-left:24px}.row b{flex:1 0 100%}}
+</style></head>
 <body><h1>AI and ML Foundation Course</h1>
-<h2>Module 1</h2>
-<ol>
-      <li><a href="module1/lesson-1.1.html">Lesson 1.1: You've Already Used AI Today</a></li>
-      <li><a href="module1/lesson-1.2.html">Lesson 1.2: The AI Story in 7 Big Moments</a></li>
-      <li><a href="module1/lesson-1.3.html">Lesson 1.3: Meet the AI Family</a></li>
-      <li><a href="module1/lesson-1.4.html">Lesson 1.4: How Does AI Actually Learn?</a></li>
-      <li><a href="module1/lesson-1.5.html">Lesson 1.5: AI at Work: Real Cases From Every Branch</a></li>
-      <li><a href="module1/lesson-1.6.html">Lesson 1.6: The Plot Twists: Using AI Responsibly</a></li>
-      <li><a href="module1/quiz-1.html">Module 1 Quiz</a></li>
-      <li><a href="module1/lab/index.html">Module 1 Virtual Lab: six short experiments, one for each lesson</a></li>
-</ol>
-<h2>Module 2: Python Programming from Basics</h2>
-<ol>
-      <li><a href="module2/lesson-2.1.html">Lesson 2.1: Hello, Python</a></li>
-      <li><a href="module2/lesson-2.2.html">Lesson 2.2: Make Your Code Decide</a></li>
-      <li><a href="module2/lesson-2.3.html">Lesson 2.3: Loops: Let the Computer Do the Boring Stuff</a></li>
-      <li><a href="module2/lesson-2.4.html">Lesson 2.4: Functions: Build Your Own Tools</a></li>
-      <li><a href="module2/lesson-2.5.html">Lesson 2.5: Lists and Dictionaries: Store Lots of Data</a></li>
-      <li><a href="module2/lesson-2.6.html">Lesson 2.6: Files, Errors and Debugging</a></li>
-      <li><a href="module2/lesson-2.7.html">Lesson 2.7: Mini-Project: Machine Health Checker (+ Module summary)</a></li>
-      <li><a href="module2/quiz-2.html">Module 2 Quiz</a></li>
-</ol>
-<h2>Module 3: Data Fundamentals and Analytics</h2>
-<ol>
-      <li><a href="module3/lesson-3.1.html">Lesson 3.1: Data Is Everywhere (and It's Talking)</a></li>
-      <li><a href="module3/lesson-3.2.html">Lesson 3.2: NumPy and pandas: Your Data Toolkit</a></li>
-      <li><a href="module3/lesson-3.3.html">Lesson 3.3: Cleaning Data: The Unglamorous Superpower</a></li>
-      <li><a href="module3/lesson-3.4.html">Lesson 3.4: Find the Story in the Numbers</a></li>
-      <li><a href="module3/lesson-3.5.html">Lesson 3.5: Charts That Actually Say Something</a></li>
-      <li><a href="module3/lesson-3.6.html">Lesson 3.6: Case File: The Campus Energy Audit (+ Module summary)</a></li>
-      <li><a href="module3/quiz-3.html">Module 3 Quiz</a></li>
-</ol>
-<h2>Module 4: Machine Learning Fundamentals</h2>
-<ol>
-      <li><a href="module4/lesson-4.1.html">Lesson 4.1: What Is Machine Learning?</a></li>
-      <li><a href="module4/lesson-4.2.html">Lesson 4.2: The ML Workflow and Preparing Your Data</a></li>
-      <li><a href="module4/lesson-4.3.html">Lesson 4.3: Regression: Predicting a Number</a></li>
-      <li><a href="module4/lesson-4.4.html">Lesson 4.4: Classification: Predicting a Category</a></li>
-      <li><a href="module4/lesson-4.5.html">Lesson 4.5: Is Your Model Lying to You?</a></li>
-      <li><a href="module4/lesson-4.6.html">Lesson 4.6: Finding Groups and Weird Stuff</a></li>
-      <li><a href="module4/quiz-4.html">Module 4 Quiz</a></li>
-</ol>
-<h2>Module 5: Introduction to Deep Learning</h2>
-<ol>
-      <li><a href="module5/lesson-5.1.html">Lesson 5.1: The Artificial Neuron</a></li>
-      <li><a href="module5/lesson-5.2.html">Lesson 5.2: How a Network Learns</a></li>
-      <li><a href="module5/lesson-5.3.html">Lesson 5.3: Your First Neural Network</a></li>
-      <li><a href="module5/lesson-5.4.html">Lesson 5.4: CNNs: How AI Sees</a></li>
-      <li><a href="module5/lesson-5.5.html">Lesson 5.5: Shortcuts, Crack Detectors and Transformers (+ Module summary)</a></li>
-      <li><a href="module5/quiz-5.html">Module 5 Quiz</a></li>
-</ol>
-<h2>Module 6: Generative AI and Prompt Engineering</h2>
-<ol>
-      <li><a href="module6/lesson-6.1.html">Lesson 6.1: How Does GenAI Actually Work?</a></li>
-      <li><a href="module6/lesson-6.2.html">Lesson 6.2: Prompt Engineering: Ask Better, Get Better</a></li>
-      <li><a href="module6/lesson-6.3.html">Lesson 6.3: GenAI as Your Engineering Sidekick</a></li>
-      <li><a href="module6/lesson-6.4.html">Lesson 6.4: Plot Twists: Limits and Responsible Use (+ Prompt Lab and Module summary)</a></li>
-      <li><a href="module6/quiz-6.html">Module 6 Quiz</a></li>
-</ol>
-<h2>Module 7: Computer Vision and Edge AI</h2>
-<ol>
-      <li><a href="module7/lesson-7.1.html">Lesson 7.1: Three Ways AI Sees</a></li>
-      <li><a href="module7/lesson-7.2.html">Lesson 7.2: Garbage In, Garbage Out: Build a Great Image Dataset</a></li>
-      <li><a href="module7/lesson-7.3.html">Lesson 7.3: Detecting Objects and Judging Vision Models</a></li>
-      <li><a href="module7/lesson-7.4.html">Lesson 7.4: Edge AI: Shrink the Brain onto a Chip (+ Module summary)</a></li>
-      <li><a href="module7/quiz-7.html">Module 7 Quiz</a></li>
-</ol>
-<h2>Module 10: Capstone Project</h2>
+<nav aria-label="On this page"><a href="#modules">Course modules</a><a href="#labs">Virtual labs</a></nav>
+<h2 id="modules">Course modules</h2>
+<div class="modules">
+<details><summary><b>Module 1: Discover AI</b><span>6 lessons and a quiz, plus a virtual lab</span></summary>
 <ul>
-      <li><a href="module10/capstone.html">Capstone Project: From Problem to Demo</a></li>
-</ul>
-<h2 id="ait400-lab">SMC AIT-400 Virtual Lab</h2>
-<p><img src="ait400-lab/mentric-logo.png" alt="Mentric" width="971" height="275" style="width:170px;height:auto;vertical-align:middle;margin-right:28px"><img src="ait400-lab/iit-ropar-logo.png" alt="Indian Institute of Technology Ropar" width="354" height="387" style="width:82px;height:auto;vertical-align:middle"></p>
-<p><a href="ait400-lab/index.html">Open the SMC AIT-400 Virtual Lab</a>: run a 3D AIT-400 machine from its touchscreen, launch towers and train an AI model on the results. This is an independent classroom simulation, not SMC software. One no-code experiment is ready:</p>
+  <li><a href="module1/lesson-1.1.html">Lesson 1.1: You've Already Used AI Today</a></li>
+  <li><a href="module1/lesson-1.2.html">Lesson 1.2: The AI Story in 7 Big Moments</a></li>
+  <li><a href="module1/lesson-1.3.html">Lesson 1.3: Meet the AI Family</a></li>
+  <li><a href="module1/lesson-1.4.html">Lesson 1.4: How Does AI Actually Learn?</a></li>
+  <li><a href="module1/lesson-1.5.html">Lesson 1.5: AI at Work: Real Cases From Every Branch</a></li>
+  <li><a href="module1/lesson-1.6.html">Lesson 1.6: The Plot Twists: Using AI Responsibly</a></li>
+  <li><a href="module1/quiz-1.html">Module 1 Quiz</a></li>
+  <li><a href="module1/lab/index.html">Module 1 Virtual Lab: six short experiments, one for each lesson</a></li>
+</ul></details>
+<details><summary><b>Module 2: Python Programming from Basics</b><span>7 lessons and a quiz</span></summary>
 <ul>
-      <li><a href="ait400-lab/index.html">NOCODE_01: Getting to Know the AIT-400</a></li>
-</ul>
-<h2>AI Virtual Lab</h2>
-<p><a href="virtual-lab/index.html">Open the Mentric AI Virtual Lab</a>: seven hands-on experiments that run in your browser. Or go straight to one:</p>
-<ol>
-      <li><a href="virtual-lab/index.html#intro-ai">Experiment 1: Introduction to Artificial Intelligence</a></li>
-      <li><a href="virtual-lab/index.html#ml-simulator">Experiment 2: Machine Learning Simulator</a></li>
-      <li><a href="virtual-lab/index.html#linear-regression">Experiment 3: Linear Regression</a></li>
-      <li><a href="virtual-lab/index.html#classification">Experiment 4: Classification Simulator</a></li>
-      <li><a href="virtual-lab/index.html#neural-network">Experiment 5: Neural Network Playground</a></li>
-      <li><a href="virtual-lab/index.html#computer-vision">Experiment 6: Computer Vision Laboratory</a></li>
-      <li><a href="virtual-lab/index.html#generative-ai">Experiment 7: Generative AI Laboratory</a></li>
-</ol>
-<h2>Industrial Automation Lab</h2>
-<p><a href="automation-lab/index.html">Open the Mentric Industrial Automation Lab</a>: twelve hands-on experiments with 3D equipment: PLCs, instruments, drives and SCADA. Or go straight to one:</p>
-<ol>
-      <li><a href="automation-lab/index.html#plc-logic-gates">Experiment 1: PLC Scan Cycle and Logic Gates</a></li>
-      <li><a href="automation-lab/index.html#motor-control">Experiment 2: Motor Start, Stop and Reversing</a></li>
-      <li><a href="automation-lab/index.html#timers-counters">Experiment 3: Timers and Counters</a></li>
-      <li><a href="automation-lab/index.html#traffic-light">Experiment 4: Traffic Light Sequence</a></li>
-      <li><a href="automation-lab/index.html#conveyor-sorting">Experiment 5: Conveyor Sorting and Batch Counting</a></li>
-      <li><a href="automation-lab/index.html#instrument-calibration">Experiment 6: P&amp;ID Tags and Transmitter Calibration</a></li>
-      <li><a href="automation-lab/index.html#pid-control">Experiment 7: PID Control and Tuning</a></li>
-      <li><a href="automation-lab/index.html#electro-pneumatics">Experiment 8: Electro-Pneumatic Sequencing</a></li>
-      <li><a href="automation-lab/index.html#motor-starting-vfd">Experiment 9: Motor Starting and VFD Control</a></li>
-      <li><a href="automation-lab/index.html#fault-finding">Experiment 10: Control Circuit Fault Finding</a></li>
-      <li><a href="automation-lab/index.html#scada-alarms">Experiment 11: SCADA, HMI and Alarm Management</a></li>
-      <li><a href="automation-lab/index.html#industrial-communication">Experiment 12: Modbus and MQTT Communication</a></li>
-</ol>
-<h2>AI in Industrial Automation Lab</h2>
-<p><a href="ai-automation-lab/index.html">Open the Mentric AI in Industrial Automation Lab</a>: twelve hands-on experiments that connect AI to machines and PLCs. Or go straight to one:</p>
-<ol>
-      <li><a href="ai-automation-lab/index.html#data-preparation">Experiment 1: Prepare Machine Data for AI</a></li>
-      <li><a href="ai-automation-lab/index.html#failure-prediction">Experiment 2: Predictive Maintenance: Will It Fail?</a></li>
-      <li><a href="ai-automation-lab/index.html#vibration-diagnosis">Experiment 3: Vibration Analysis with AI</a></li>
-      <li><a href="ai-automation-lab/index.html#anomaly-detection">Experiment 4: Anomaly Detection with an Autoencoder</a></li>
-      <li><a href="ai-automation-lab/index.html#energy-forecast">Experiment 5: Energy Demand Forecasting</a></li>
-      <li><a href="ai-automation-lab/index.html#visual-inspection">Experiment 6: Visual Inspection with a CNN</a></li>
-      <li><a href="ai-automation-lab/index.html#ai-plc-station">Experiment 7: Connect AI Vision to a PLC</a></li>
-      <li><a href="ai-automation-lab/index.html#edge-ai">Experiment 8: Edge AI: Small, Fast and On Site</a></li>
-      <li><a href="ai-automation-lab/index.html#maintenance-assistant">Experiment 9: Maintenance Assistant with Sources</a></li>
-      <li><a href="ai-automation-lab/index.html#ai-code-review">Experiment 10: Review PLC Code Written by AI</a></li>
-      <li><a href="ai-automation-lab/index.html#learning-controller">Experiment 11: A Controller That Learns, Behind a Guard</a></li>
-      <li><a href="ai-automation-lab/index.html#smart-factory">Experiment 12: Capstone: Run a Smart Factory</a></li>
-</ol>
+  <li><a href="module2/lesson-2.1.html">Lesson 2.1: Hello, Python</a></li>
+  <li><a href="module2/lesson-2.2.html">Lesson 2.2: Make Your Code Decide</a></li>
+  <li><a href="module2/lesson-2.3.html">Lesson 2.3: Loops: Let the Computer Do the Boring Stuff</a></li>
+  <li><a href="module2/lesson-2.4.html">Lesson 2.4: Functions: Build Your Own Tools</a></li>
+  <li><a href="module2/lesson-2.5.html">Lesson 2.5: Lists and Dictionaries: Store Lots of Data</a></li>
+  <li><a href="module2/lesson-2.6.html">Lesson 2.6: Files, Errors and Debugging</a></li>
+  <li><a href="module2/lesson-2.7.html">Lesson 2.7: Mini-Project: Machine Health Checker (+ Module summary)</a></li>
+  <li><a href="module2/quiz-2.html">Module 2 Quiz</a></li>
+</ul></details>
+<details><summary><b>Module 3: Data Fundamentals and Analytics</b><span>6 lessons and a quiz</span></summary>
+<ul>
+  <li><a href="module3/lesson-3.1.html">Lesson 3.1: Data Is Everywhere (and It's Talking)</a></li>
+  <li><a href="module3/lesson-3.2.html">Lesson 3.2: NumPy and pandas: Your Data Toolkit</a></li>
+  <li><a href="module3/lesson-3.3.html">Lesson 3.3: Cleaning Data: The Unglamorous Superpower</a></li>
+  <li><a href="module3/lesson-3.4.html">Lesson 3.4: Find the Story in the Numbers</a></li>
+  <li><a href="module3/lesson-3.5.html">Lesson 3.5: Charts That Actually Say Something</a></li>
+  <li><a href="module3/lesson-3.6.html">Lesson 3.6: Case File: The Campus Energy Audit (+ Module summary)</a></li>
+  <li><a href="module3/quiz-3.html">Module 3 Quiz</a></li>
+</ul></details>
+<details><summary><b>Module 4: Machine Learning Fundamentals</b><span>6 lessons and a quiz</span></summary>
+<ul>
+  <li><a href="module4/lesson-4.1.html">Lesson 4.1: What Is Machine Learning?</a></li>
+  <li><a href="module4/lesson-4.2.html">Lesson 4.2: The ML Workflow and Preparing Your Data</a></li>
+  <li><a href="module4/lesson-4.3.html">Lesson 4.3: Regression: Predicting a Number</a></li>
+  <li><a href="module4/lesson-4.4.html">Lesson 4.4: Classification: Predicting a Category</a></li>
+  <li><a href="module4/lesson-4.5.html">Lesson 4.5: Is Your Model Lying to You?</a></li>
+  <li><a href="module4/lesson-4.6.html">Lesson 4.6: Finding Groups and Weird Stuff</a></li>
+  <li><a href="module4/quiz-4.html">Module 4 Quiz</a></li>
+</ul></details>
+<details><summary><b>Module 5: Introduction to Deep Learning</b><span>5 lessons and a quiz</span></summary>
+<ul>
+  <li><a href="module5/lesson-5.1.html">Lesson 5.1: The Artificial Neuron</a></li>
+  <li><a href="module5/lesson-5.2.html">Lesson 5.2: How a Network Learns</a></li>
+  <li><a href="module5/lesson-5.3.html">Lesson 5.3: Your First Neural Network</a></li>
+  <li><a href="module5/lesson-5.4.html">Lesson 5.4: CNNs: How AI Sees</a></li>
+  <li><a href="module5/lesson-5.5.html">Lesson 5.5: Shortcuts, Crack Detectors and Transformers (+ Module summary)</a></li>
+  <li><a href="module5/quiz-5.html">Module 5 Quiz</a></li>
+</ul></details>
+<details><summary><b>Module 6: Generative AI and Prompt Engineering</b><span>4 lessons and a quiz</span></summary>
+<ul>
+  <li><a href="module6/lesson-6.1.html">Lesson 6.1: How Does GenAI Actually Work?</a></li>
+  <li><a href="module6/lesson-6.2.html">Lesson 6.2: Prompt Engineering: Ask Better, Get Better</a></li>
+  <li><a href="module6/lesson-6.3.html">Lesson 6.3: GenAI as Your Engineering Sidekick</a></li>
+  <li><a href="module6/lesson-6.4.html">Lesson 6.4: Plot Twists: Limits and Responsible Use (+ Prompt Lab and Module summary)</a></li>
+  <li><a href="module6/quiz-6.html">Module 6 Quiz</a></li>
+</ul></details>
+<details><summary><b>Module 7: Computer Vision and Edge AI</b><span>4 lessons and a quiz</span></summary>
+<ul>
+  <li><a href="module7/lesson-7.1.html">Lesson 7.1: Three Ways AI Sees</a></li>
+  <li><a href="module7/lesson-7.2.html">Lesson 7.2: Garbage In, Garbage Out: Build a Great Image Dataset</a></li>
+  <li><a href="module7/lesson-7.3.html">Lesson 7.3: Detecting Objects and Judging Vision Models</a></li>
+  <li><a href="module7/lesson-7.4.html">Lesson 7.4: Edge AI: Shrink the Brain onto a Chip (+ Module summary)</a></li>
+  <li><a href="module7/quiz-7.html">Module 7 Quiz</a></li>
+</ul></details>
+<p class="row"><a href="module10/capstone.html"><b>Module 10: Capstone Project</b><span>From problem to demo</span></a></p>
+</div>
+<h2 id="labs">Virtual labs</h2>
+<section class="lab" id="ait400-lab">
+<h3>SMC AIT-400 Virtual Lab</h3>
+<p class="logos"><img src="ait400-lab/mentric-logo.png" alt="Mentric" width="971" height="275"><img src="ait400-lab/iit-ropar-logo.png" alt="Indian Institute of Technology Ropar" width="354" height="387"></p>
+<p>Run a 3D AIT-400 machine from its touchscreen, launch towers and train an AI model on the results. One no-code experiment is ready: <a href="ait400-lab/index.html">NOCODE_01: Getting to Know the AIT-400</a>.</p>
+<p><a class="open" aria-label="Open the SMC AIT-400 Virtual Lab" href="ait400-lab/index.html">Open the lab</a></p>
+<p class="note">This is an independent classroom simulation, not SMC software.</p>
+</section>
+<section class="lab">
+<h3>AI Virtual Lab</h3>
+<p>Seven experiments that run in your browser.</p>
+<p><a class="open" href="virtual-lab/index.html" aria-label="Open the AI Virtual Lab">Open the lab</a></p>
+<details><summary>Go straight to an experiment</summary>
+<ul>
+  <li><a href="virtual-lab/index.html#intro-ai">Experiment 1: Introduction to Artificial Intelligence</a></li>
+  <li><a href="virtual-lab/index.html#ml-simulator">Experiment 2: Machine Learning Simulator</a></li>
+  <li><a href="virtual-lab/index.html#linear-regression">Experiment 3: Linear Regression</a></li>
+  <li><a href="virtual-lab/index.html#classification">Experiment 4: Classification Simulator</a></li>
+  <li><a href="virtual-lab/index.html#neural-network">Experiment 5: Neural Network Playground</a></li>
+  <li><a href="virtual-lab/index.html#computer-vision">Experiment 6: Computer Vision Laboratory</a></li>
+  <li><a href="virtual-lab/index.html#generative-ai">Experiment 7: Generative AI Laboratory</a></li>
+</ul></details>
+</section>
+<section class="lab">
+<h3>Industrial Automation Lab</h3>
+<p>Twelve experiments with 3D equipment: PLCs, instruments, drives and SCADA.</p>
+<p><a class="open" href="automation-lab/index.html" aria-label="Open the Industrial Automation Lab">Open the lab</a></p>
+<details><summary>Go straight to an experiment</summary>
+<ul>
+  <li><a href="automation-lab/index.html#plc-logic-gates">Experiment 1: PLC Scan Cycle and Logic Gates</a></li>
+  <li><a href="automation-lab/index.html#motor-control">Experiment 2: Motor Start, Stop and Reversing</a></li>
+  <li><a href="automation-lab/index.html#timers-counters">Experiment 3: Timers and Counters</a></li>
+  <li><a href="automation-lab/index.html#traffic-light">Experiment 4: Traffic Light Sequence</a></li>
+  <li><a href="automation-lab/index.html#conveyor-sorting">Experiment 5: Conveyor Sorting and Batch Counting</a></li>
+  <li><a href="automation-lab/index.html#instrument-calibration">Experiment 6: P&amp;ID Tags and Transmitter Calibration</a></li>
+  <li><a href="automation-lab/index.html#pid-control">Experiment 7: PID Control and Tuning</a></li>
+  <li><a href="automation-lab/index.html#electro-pneumatics">Experiment 8: Electro-Pneumatic Sequencing</a></li>
+  <li><a href="automation-lab/index.html#motor-starting-vfd">Experiment 9: Motor Starting and VFD Control</a></li>
+  <li><a href="automation-lab/index.html#fault-finding">Experiment 10: Control Circuit Fault Finding</a></li>
+  <li><a href="automation-lab/index.html#scada-alarms">Experiment 11: SCADA, HMI and Alarm Management</a></li>
+  <li><a href="automation-lab/index.html#industrial-communication">Experiment 12: Modbus and MQTT Communication</a></li>
+</ul></details>
+</section>
+<section class="lab">
+<h3>AI in Industrial Automation Lab</h3>
+<p>Twelve experiments that connect AI to machines and PLCs.</p>
+<p><a class="open" href="ai-automation-lab/index.html" aria-label="Open the AI in Industrial Automation Lab">Open the lab</a></p>
+<details><summary>Go straight to an experiment</summary>
+<ul>
+  <li><a href="ai-automation-lab/index.html#data-preparation">Experiment 1: Prepare Machine Data for AI</a></li>
+  <li><a href="ai-automation-lab/index.html#failure-prediction">Experiment 2: Predictive Maintenance: Will It Fail?</a></li>
+  <li><a href="ai-automation-lab/index.html#vibration-diagnosis">Experiment 3: Vibration Analysis with AI</a></li>
+  <li><a href="ai-automation-lab/index.html#anomaly-detection">Experiment 4: Anomaly Detection with an Autoencoder</a></li>
+  <li><a href="ai-automation-lab/index.html#energy-forecast">Experiment 5: Energy Demand Forecasting</a></li>
+  <li><a href="ai-automation-lab/index.html#visual-inspection">Experiment 6: Visual Inspection with a CNN</a></li>
+  <li><a href="ai-automation-lab/index.html#ai-plc-station">Experiment 7: Connect AI Vision to a PLC</a></li>
+  <li><a href="ai-automation-lab/index.html#edge-ai">Experiment 8: Edge AI: Small, Fast and On Site</a></li>
+  <li><a href="ai-automation-lab/index.html#maintenance-assistant">Experiment 9: Maintenance Assistant with Sources</a></li>
+  <li><a href="ai-automation-lab/index.html#ai-code-review">Experiment 10: Review PLC Code Written by AI</a></li>
+  <li><a href="ai-automation-lab/index.html#learning-controller">Experiment 11: A Controller That Learns, Behind a Guard</a></li>
+  <li><a href="ai-automation-lab/index.html#smart-factory">Experiment 12: Capstone: Run a Smart Factory</a></li>
+</ul></details>
+</section>
 </body></html>
