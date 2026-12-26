@@ -132,10 +132,10 @@ function createMachine(canvas, onPick) {
   const plates = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * X0, DECK_Y, .17); root.add(g); const b = box(.10, .27, .004, smoke, 0, .135, 0, g); b.castShadow = false; box(.10, .012, .016, mat.black, 0, .006, 0, g); return tag(g, 'backplate'); });
   // START and END signs: they stand on the deck in front of the two ends of the travel, below the tower, and stay when the backplates are taken away.
   // snap() hides them, so the photographs and the models that learn from them do not change.
-  const signs = [['START', '#0f7a3d', X0], ['END', '#c01f1e', X0 - TRAVEL]].map(([text, colour, x]) => {
+  const signs = [['START', X0], ['END', X0 - TRAVEL]].map(([text, x]) => {
     const g = new T.Group(), d = decal(.17, .06, 512, (c, w, h) => {
-      c.fillStyle = colour; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = h * .035; c.strokeRect(h * .07, h * .07, w - h * .14, h * .86);
-      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${h * .74}px ${FONT}`; c.fillText(text, w / 2, h * .54);
+      c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#000'; c.lineWidth = h * .035; c.strokeRect(h * .07, h * .07, w - h * .14, h * .86);
+      c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${h * .74}px ${FONT}`; c.fillText(text, w / 2, h * .54);
     });
     g.position.set(x, DECK_Y, .185); root.add(g); box(.178, .068, .005, mat.black, 0, .094, 0, g);
     d.mesh.position.set(0, .094, .0032); g.add(d.mesh); for (const s of [-1, 1]) box(.008, .062, .005, mat.black, s * .07, .031, 0, g);
