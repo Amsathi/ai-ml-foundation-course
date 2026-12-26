@@ -88,4 +88,4 @@ main{display:block}#stage{position:absolute;inset:0}
 }}
 @media(max-width:860px){#big,.views button[data-v=touch]{display:none}#bar{display:contents}}
 @media(min-width:861px){#bar .ctl{min-width:0}#bar .ctl button{flex:none}#tabs{flex:none}}
-header{align-items:center}.brand{height:34px;width:auto;background:#fff;border-radius:4px;padding:4px 9px;display:block}
+header{align-items:center}.brand{background:#fff;color:#14181b;border-radius:4px;padding:3px 10px;display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}.brand img{height:27px;width:auto;display:block}.brand .seal{height:42px;margin-left:8px}

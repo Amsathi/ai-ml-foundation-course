@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AIT-400 virtual lab</title>
 <meta name="claude:search" content="Virtual lab for the AIT-400 AI training station. Learners work on an interactive 3D machine: build a tower of pieces, photograph it, set the acceleration, launch it, see it stand or fall, and save the run as data, train a simple AI model on it, test its predictions and fill in a worksheet. An independent classroom simulation for no-code AI experiments.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="lab.css?v=6"></head><body>
-<header><img class="brand" src="mentric-logo.png" alt="Mentric" width="971" height="275"><h1>AIT-400 virtual lab</h1><p>Independent classroom simulation, not SMC software</p></header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="lab.css?v=7"></head><body>
+<header><div class="brand"><img src="mentric-logo.png" alt="Mentric" width="971" height="275"><img class="seal" src="iit-ropar-logo.png" alt="Indian Institute of Technology Ropar" width="354" height="387"><b>IIT Ropar</b></div><h1>AIT-400 virtual lab</h1><p>Independent classroom simulation, not SMC software</p></header>
 <main><section id="stage" aria-label="3D machine"><canvas id="c" tabindex="0" aria-label="3D model of the AIT-400. Drag to turn, scroll or pinch to zoom. Arrow keys turn it, plus and minus zoom."></canvas>
 <div id="far"><div class="ctl" id="ctl"><span id="state" role="status">Loading</span><button id="bDoor">Open door</button><button id="bReset">Reset</button><button id="bStop">E-stop</button></div></div>
 <div class="live" id="live" hidden><b>The machine, live</b></div><div class="pin" id="pin" hidden></div><div class="views" id="views"></div></section>
 <section id="panel" aria-label="Touchscreen of the machine"><div id="bar"><nav id="tabs" aria-label="Modules"></nav></div><div id="hint" hidden></div><p id="said" role="status" hidden></p><div id="body"></div></section></main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="gm" x2="1"><stop stop-color="#cfd5d8"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#aab2b7"/></linearGradient></svg>
-<script src="three.min.js?v=6"></script><script src="sim.js?v=6"></script><script src="machine.js?v=6"></script><script src="lab.js?v=6"></script><script src="guide.js?v=6"></script>
+<script src="three.min.js?v=7"></script><script src="sim.js?v=7"></script><script src="machine.js?v=7"></script><script src="lab.js?v=7"></script><script src="guide.js?v=7"></script>
 <script>{const h=self.claude?.hot;h?.ready?h.ready(boot):boot(h?.data)}</script></body></html>
