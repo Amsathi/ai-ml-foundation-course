@@ -130,6 +130,18 @@ function createMachine(canvas, onPick) {
   // Drawn see-through for the learner, who would otherwise not see the tower. They are solid black in the photograph.
   const smoke = new T.MeshStandardMaterial({ color: '#15171a', roughness: .6, transparent: true, opacity: .34, depthWrite: false });
   const plates = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * X0, DECK_Y, .17); root.add(g); const b = box(.10, .27, .004, smoke, 0, .135, 0, g); b.castShadow = false; box(.10, .012, .016, mat.black, 0, .006, 0, g); return tag(g, 'backplate'); });
+  // START and END signs: they stand on the deck in front of the two ends of the travel, below the tower, and stay when the backplates are taken away.
+  // snap() hides them, so the photographs and the models that learn from them do not change.
+  const signs = [['START', '#0f7a3d', X0], ['END', '#c01f1e', X0 - TRAVEL]].map(([text, colour, x]) => {
+    const g = new T.Group(), d = decal(.17, .06, 512, (c, w, h) => {
+      c.fillStyle = colour; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = h * .035; c.strokeRect(h * .07, h * .07, w - h * .14, h * .86);
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${h * .74}px ${FONT}`; c.fillText(text, w / 2, h * .54);
+    });
+    g.position.set(x, DECK_Y, .185); root.add(g); box(.178, .068, .005, mat.black, 0, .094, 0, g);
+    d.mesh.position.set(0, .094, .0032); g.add(d.mesh); for (const s of [-1, 1]) box(.008, .062, .005, mat.black, s * .07, .031, 0, g);
+    g.traverse(o => o.raycast = () => { }); // a click goes through to the part behind
+    return { g, redraw: d.redraw };
+  });
   // main actuator: rail and carriage
   const rail = new T.Group(); root.add(rail);
   box(.86, .034, .07, mat.alu, 0, DECK_Y + .017, 0, rail);
@@ -386,7 +398,7 @@ function createMachine(canvas, onPick) {
   };
   M.screen = s => scr.redraw(s);
   M.lamp = (id, on) => { lamps[id].material.emissiveIntensity = on ? 1.6 : .1; dirty = true; };
-  M.redraw = () => { name.redraw(); wall.redraw(); };
+  M.redraw = () => { name.redraw(); wall.redraw(); signs.forEach(q => q.redraw()); };
 
   // ---- machine actions
   M.door = open => { if (open === doorOpen) return Promise.resolve(); doorOpen = open; const a = leaf.rotation.x, b = open ? OPEN : SHUT; return slide(.8, a, b, v => { leaf.rotation.x = v; near = true; }); };
@@ -426,7 +438,7 @@ function createMachine(canvas, onPick) {
     const mats = [...Object.values(pieceMat), ...Object.values(mat)]; mats.forEach(m => m.envMapIntensity = (m === pieceMat.metal ? .3 + .5 * r() : .12) * light);
     const set = other ? other.codes.map((c, i) => { const m = makePiece(c); m.position.set((other.shift?.[i] || 0) / 1000, rest(i), 0); m.visible = !other.gone?.[i]; carriage.add(m); return m; }) : tower, turn = set.map(m => m.rotation.y);
     set.forEach(m => m.rotation.y += (r() - .5) * .10);
-    const hide = [eye, tunnel, door, tray, pan, wall.mesh, mon, ...links, ...(other ? tower : [])]; hide.forEach(o => o.visible = false); smoke.opacity = 1; plates.forEach(o => o.scale.set(2.2, 1.3, 1)); scene.background = env.plate ? new T.Color('#050607') : paintRoom(r);
+    const hide = [eye, tunnel, door, tray, pan, wall.mesh, mon, ...signs.map(q => q.g), ...links, ...(other ? tower : [])]; hide.forEach(o => o.visible = false); smoke.opacity = 1; plates.forEach(o => o.scale.set(2.2, 1.3, 1)); scene.background = env.plate ? new T.Color('#050607') : paintRoom(r);
     renderer.setRenderTarget(shot); renderer.render(scene, pcam);
     const px = new Uint8Array(PW * PH * 4); renderer.readRenderTargetPixels(shot, 0, 0, PW, PH, px); renderer.setRenderTarget(null);
     hide.forEach(o => o.visible = true); smoke.opacity = .34; plates.forEach(o => o.scale.set(1, 1, 1)); [hemi.intensity, sun.intensity, scene.environment, scene.background] = keep; flash.intensity = 0; mats.forEach(m => m.envMapIntensity = m === pieceMat.metal ? 1.7 : 1); dirty = true;
