@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#14181b,#f1f3f4);--soft:light-dark(#4d565c,#b4bcc1);--line:light-dark(#d3d8db,#3a4146);--fill:light-dark(#eff1f2,#22272b);--blue:#0b76c9;--link:light-dark(#075f9f,#6fbcf5);--mark:#ffd400;--ok:light-dark(#12703a,#6bd795);--bad:light-dark(#b3201c,#ff938c);--series1:light-dark(#2a78d6,#3987e5);--series2:light-dark(#eb6834,#d95926)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#14181b,#f1f3f4);--soft:light-dark(#4d565c,#b4bcc1);--line:light-dark(#d3d8db,#3a4146);--fill:light-dark(#eff1f2,#22272b);--blue:#0b76c9;--link:light-dark(#075f9f,#6fbcf5);--mark:#fec901;--ok:light-dark(#12703a,#6bd795);--bad:light-dark(#b3201c,#ff938c);--series1:light-dark(#2a78d6,#3987e5);--series2:light-dark(#eb6834,#d95926)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -88,4 +88,7 @@ main{display:block}#stage{position:absolute;inset:0}
 }}
 @media(max-width:860px){#big,.views button[data-v=touch]{display:none}#bar{display:contents}}
 @media(min-width:861px){#bar .ctl{min-width:0}#bar .ctl button{flex:none}#tabs{flex:none}}
-header{align-items:center}.brand{background:#fff;color:#14181b;border-radius:4px;padding:3px 10px;display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}.brand img{height:27px;width:auto;display:block}.brand .seal{height:42px;margin-left:8px}
+header{align-items:center}/* Mentric colours, taken from the logo: purple #400063 and yellow #fec901 */
+header{background:#fff;color:#400063;border-bottom:4px solid #fec901}header p{color:#4d565c}
+.brand{color:#14181b;display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap;padding-right:18px;border-right:1.5px solid #d3d8db}.brand img{height:30px;width:auto;display:block}.brand .seal{height:42px;margin-left:12px}
+@media(max-width:480px){.brand{border:0;padding:0}}

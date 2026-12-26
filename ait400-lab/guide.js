@@ -73,7 +73,7 @@ const tests = k => { const l = testsOf(k); return l.length ? `<h3>${k} predictio
 const first = () => { const i = STEPS.findIndex(s => !s.ok()); return i < 0 ? STEPS.length - 1 : i; };
 const cur = () => STEPS[m.step ?? first()];
 function sheet() {
-  const L = ['AIT-400 virtual lab: NOCODE_01, Getting to know the AIT-400', `Name or group: ${S.ans.stu || ''}`, `Workspace: ${S.ws.slice(1).map(w => w.name).join(', ')}`, '', '1. AI problems'];
+  const L = ['Mentric | AIT-400 virtual lab: NOCODE_01, Getting to know the AIT-400', `Name or group: ${S.ans.stu || ''}`, `Workspace: ${S.ws.slice(1).map(w => w.name).join(', ')}`, '', '1. AI problems'];
   PROBLEMS.forEach((p, i) => { const g = (k, l) => l[S.ans[`q${i}${k}`]] || 'not answered'; L.push(`${p[0]}: input ${g(2, INPUTS)}; output ${p[1]}; type ${g(3, TYPES)}; area ${g(4, AREAS)}`); });
   L.push('', '2. Launches (simulated)'); lab().forEach((r, i) => L.push(`Launch ${i + 1}: ${towerName(r.tower)}; ${r.speed} mm/s, ${r.acc} and ${r.dec} mm/s²; shift ${r.px.map(p => p === null ? '?' : p).join(', ')} px; ${r.success ? 'success' : 'fall'}`));
   L.push('', '3. Trained models'); S.models.forEach(q => L.push(`${q.name} (${q.type}): ${q.metrics.trained} launches, accuracy ${pct(q.metrics.accuracy)}${q.metrics.same ? ' on its own training data' : ''}`));
