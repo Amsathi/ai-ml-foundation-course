@@ -1,188 +1,188 @@
 1
-00:00:00,300 --> 00:00:05,545
+00:00:00,300 --> 00:00:05,778
 Hello students! Welcome to Module 5: Introduction to Deep Learning.
 
 2
-00:00:05,925 --> 00:00:08,775
+00:00:06,158 --> 00:00:09,118
 Today, let's peek inside the AI brain!
 
 3
-00:00:09,875 --> 00:00:11,563
+00:00:10,218 --> 00:00:11,981
 Why do we need deep learning?
 
 4
-00:00:12,313 --> 00:00:15,477
+00:00:12,831 --> 00:00:16,160
 A decision tree can predict failure from three numbers.
 
 5
-00:00:15,857 --> 00:00:20,244
+00:00:16,540 --> 00:00:21,053
 But what about a photo with a million pixels, or a 10-second voice clip?
 
 6
-00:00:20,994 --> 00:00:24,070
+00:00:21,903 --> 00:00:25,146
 Writing rules or features by hand is impossible.
 
 7
-00:00:24,450 --> 00:00:30,786
+00:00:25,526 --> 00:00:32,165
 Deep learning finds the useful features by itself, straight from raw images, sound and text.
 
 8
-00:00:31,166 --> 00:00:36,638
+00:00:32,545 --> 00:00:38,535
 It powers face unlock, voice assistants, self-driving research and ChatGPT.
 
 9
-00:00:37,738 --> 00:00:40,731
+00:00:39,636 --> 00:00:42,786
 Your brain has about 86 billion neurons.
 
 10
-00:00:41,111 --> 00:00:44,645
+00:00:43,166 --> 00:00:46,878
 An artificial neuron copies the idea with simple maths.
 
 11
-00:00:45,025 --> 00:00:49,479
+00:00:47,258 --> 00:00:51,974
 First, it takes inputs, such as motor temperature and vibration.
 
 12
-00:00:49,859 --> 00:00:54,155
+00:00:52,354 --> 00:00:56,127
 Second, it multiplies each input by a weight.
 
 13
-00:00:54,155 --> 00:00:56,605
+00:00:56,127 --> 00:00:59,474
 The weight tells how much that input matters.
 
 14
-00:00:56,985 --> 00:01:00,608
+00:00:59,854 --> 00:01:03,699
 Third, it adds a bias, a constant nudge up or down.
 
 15
-00:01:00,988 --> 00:01:01,455
+00:01:04,079 --> 00:01:04,577
 Fourth,
 
 16
-00:01:01,455 --> 00:01:03,906
+00:01:04,577 --> 00:01:07,084
 it passes the total through an activation
 
 17
-00:01:03,906 --> 00:01:06,695
+00:01:07,084 --> 00:01:10,112
 function that decides how strongly to fire.
 
 18
-00:01:07,075 --> 00:01:14,608
+00:01:10,492 --> 00:01:18,367
 So, the output equals the activation of x1 times w1, plus x2 times w2, plus b.
 
 19
-00:01:15,708 --> 00:01:18,575
+00:01:19,467 --> 00:01:22,498
 Now, let's calculate one neuron by hand.
 
 20
-00:01:18,955 --> 00:01:24,789
+00:01:22,878 --> 00:01:29,730
 The inputs are temperature 0.8 and vibration 0.6, scaled from 0 to 1.
 
 21
-00:01:24,789 --> 00:01:31,583
+00:01:29,730 --> 00:01:36,056
 The weights are 0.5 and 0.9, and the bias is minus 0.4.
 
 22
-00:01:31,963 --> 00:01:40,377
+00:01:36,436 --> 00:01:45,227
 The weighted sum is 0.8 times 0.5, plus 0.6 times 0.9, minus 0.4.
 
 23
-00:01:40,757 --> 00:01:48,490
+00:01:45,607 --> 00:01:53,685
 That is 0.40 plus 0.54 minus 0.40, which equals 0.54.
 
 24
-00:01:48,870 --> 00:01:55,783
+00:01:54,065 --> 00:02:01,392
 With ReLU, negatives become zero and positives stay. So the output is 0.54.
 
 25
-00:01:56,162 --> 00:02:02,656
+00:02:01,771 --> 00:02:08,915
 With sigmoid, which squeezes values into 0 to 1, the output is about 0.63.
 
 26
-00:02:02,656 --> 00:02:06,646
+00:02:08,915 --> 00:02:12,717
 That means a 63% chance of a problem.
 
 27
-00:02:07,026 --> 00:02:13,737
+00:02:13,097 --> 00:02:20,113
 Notice that vibration's weight, 0.9, is bigger than temperature's weight, 0.5.
 
 28
-00:02:14,117 --> 00:02:17,056
+00:02:20,493 --> 00:02:23,549
 This neuron has learned that vibration matters more!
 
 29
-00:02:18,156 --> 00:02:21,108
+00:02:24,649 --> 00:02:27,756
 Let's look at three common activation functions.
 
 30
-00:02:21,488 --> 00:02:25,758
+00:02:28,136 --> 00:02:32,948
 ReLU turns negative values into zero and keeps positive values.
 
 31
-00:02:25,758 --> 00:02:29,548
+00:02:32,948 --> 00:02:36,558
 It is used in the hidden layers of most networks.
 
 32
-00:02:29,928 --> 00:02:33,591
+00:02:36,938 --> 00:02:41,121
 Sigmoid squeezes any value into the range 0 to 1.
 
 33
-00:02:33,591 --> 00:02:36,762
+00:02:41,121 --> 00:02:44,073
 It is used for yes or no outputs.
 
 34
-00:02:37,142 --> 00:02:41,117
+00:02:44,453 --> 00:02:49,348
 Softmax turns several outputs into probabilities that add up to 1.
 
 35
-00:02:41,117 --> 00:02:44,915
+00:02:49,348 --> 00:02:52,573
 It is used for picking one of many classes.
 
 36
-00:02:46,015 --> 00:02:49,164
+00:02:53,673 --> 00:02:56,995
 Now, let's connect many neurons into a network.
 
 37
-00:02:49,544 --> 00:02:57,461
+00:02:57,375 --> 00:03:05,653
 The input layer receives the raw data. A 28 × 28 image gives 784 pixel values.
 
 38
-00:02:57,841 --> 00:03:03,334
+00:03:06,033 --> 00:03:11,781
 The hidden layers find patterns step by step: edges, then shapes, then objects.
 
 39
-00:03:03,714 --> 00:03:05,615
+00:03:12,161 --> 00:03:14,173
 The output layer gives the answer,
 
 40
-00:03:05,615 --> 00:03:09,125
+00:03:14,173 --> 00:03:17,827
 such as 10 probabilities for the digits 0 to 9.
 
 41
-00:03:09,505 --> 00:03:13,046
+00:03:18,207 --> 00:03:20,952
 Many hidden layers make a deep network.
 
 42
-00:03:13,046 --> 00:03:14,827
+00:03:20,952 --> 00:03:23,719
 That's where deep learning gets its name!
 
 43
-00:03:15,927 --> 00:03:17,540
+00:03:24,819 --> 00:03:26,502
 Excellent, students!
 
 44
-00:03:17,920 --> 00:03:21,378
+00:03:26,922 --> 00:03:30,653
 Remember: a neuron multiplies its inputs by weights,
 
 45
-00:03:21,378 --> 00:03:24,164
+00:03:30,653 --> 00:03:33,606
 adds a bias and applies an activation.
 
 46
-00:03:24,544 --> 00:03:27,197
+00:03:34,156 --> 00:03:36,916
 Stack many layers, and you get deep learning!
 
 47
-00:03:27,577 --> 00:03:28,271
+00:03:37,336 --> 00:03:38,081
 Thank you!
 

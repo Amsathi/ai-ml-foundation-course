@@ -1,95 +1,96 @@
 1
-00:00:00,000 --> 00:00:06,806
+00:00:00,300 --> 00:00:06,992
 Artificial Intelligence is powerful. It can help us learn, work and solve complex problems.
 
 2
-00:00:07,086 --> 00:00:12,172
+00:00:07,352 --> 00:00:12,989
 But does that mean we should trust everything AI produces? Absolutely not!
 
 3
-00:00:12,722 --> 00:00:16,566
+00:00:13,539 --> 00:00:16,918
 Let's understand four important risks of using AI.
 
 4
-00:00:16,846 --> 00:00:23,595
+00:00:17,278 --> 00:00:24,326
 First, AI can be biased. Imagine a company using AI to select candidates for a job.
 
 5
-00:00:23,875 --> 00:00:30,814
+00:00:24,686 --> 00:00:31,809
 If the training data mostly contains applications from men, the AI may unfairly favour male candidates.
 
 6
-00:00:31,094 --> 00:00:36,925
+00:00:32,169 --> 00:00:38,711
 This is called AI bias. AI can learn unfair patterns from the data we provide.
 
 7
-00:00:37,205 --> 00:00:47,999
+00:00:39,071 --> 00:00:50,433
 Second, AI can give false information. Sometimes, tools like ChatGPT generate answers that sound very confident but are actually incorrect.
 
 8
-00:00:48,279 --> 00:00:58,299
+00:00:50,793 --> 00:01:01,134
 These made-up responses are called hallucinations. So, always verify important facts, calculations, technical information and references.
 
 9
-00:00:58,579 --> 00:01:04,117
+00:01:01,494 --> 00:01:06,843
 Third, AI can create fake content. Have you heard of deepfakes?
 
 10
-00:01:04,397 --> 00:01:12,048
+00:01:07,692 --> 00:01:14,605
 AI can generate realistic-looking videos, images and voices of people saying things they never actually said.
 
 11
-00:01:12,328 --> 00:01:17,451
+00:01:14,965 --> 00:01:19,587
 Before believing or sharing shocking content, check whether it is genuine.
 
 12
-00:01:17,731 --> 00:01:28,987
+00:01:19,947 --> 00:01:32,098
 Fourth, protect your personal information. Never enter passwords, Aadhaar numbers, confidential documents or sensitive project information into public AI tools.
 
 13
-00:01:29,267 --> 00:01:31,117
+00:01:32,458 --> 00:01:35,122
 Always think about your data privacy.
 
 14
-00:01:31,667 --> 00:01:34,233
+00:01:35,672 --> 00:01:38,524
 Now, let's clear up a few common myths.
 
 15
-00:01:34,513 --> 00:01:38,939
+00:01:38,884 --> 00:01:44,032
 AI does not think or feel like humans. It can make mistakes.
 
 16
-00:01:39,219 --> 00:01:41,517
+00:01:44,392 --> 00:01:47,098
 It will not simply replace every engineer,
 
 17
-00:01:41,797 --> 00:01:45,788
+00:01:47,458 --> 00:01:51,503
 and you do not need to be a coding expert to start learning AI.
 
 18
-00:01:46,338 --> 00:01:54,558
+00:01:52,053 --> 00:02:00,208
 In fact, engineers who understand how to use AI responsibly will have valuable opportunities across different industries.
 
 19
-00:01:54,838 --> 00:02:02,099
+00:02:00,568 --> 00:02:08,332
 You could become a Machine Learning Engineer, Data Analyst, Computer Vision Engineer or Industrial AI Engineer.
 
 20
-00:02:02,649 --> 00:02:04,311
+00:02:08,882 --> 00:02:10,946
 Remember three golden rules:
 
 21
-00:02:04,591 --> 00:02:07,648
+00:02:11,496 --> 00:02:14,085
 Verify important AI outputs,
 
 22
-00:02:07,928 --> 00:02:10,346
+00:02:14,445 --> 00:02:16,342
 question suspicious content
 
 23
-00:02:10,626 --> 00:02:12,633
+00:02:16,702 --> 00:02:18,579
 and protect your personal data.
 
 24
-00:02:13,183 --> 00:02:18,361
+00:02:19,129 --> 00:02:24,967
 AI is a powerful tool. Use it wisely, responsibly and ethically!
+

@@ -1,224 +1,224 @@
 1
-00:00:00,300 --> 00:00:01,765
+00:00:00,300 --> 00:00:01,403
 Hello, students!
 
 2
-00:00:02,145 --> 00:00:06,271
+00:00:01,823 --> 00:00:06,148
 Welcome to Module 7 Quiz Part A: Multiple-Choice Questions.
 
 3
-00:00:06,651 --> 00:00:11,354
+00:00:06,528 --> 00:00:10,918
 In this quiz, we will revise important concepts from Computer Vision,
 
 4
-00:00:11,354 --> 00:00:17,556
+00:00:10,918 --> 00:00:18,146
 image processing, object detection, dataset preparation, model evaluation, and Edge AI.
 
 5
-00:00:17,936 --> 00:00:20,548
+00:00:18,526 --> 00:00:21,281
 Let us check the correct answers one by one.
 
 6
-00:00:21,648 --> 00:00:23,165
+00:00:22,381 --> 00:00:23,335
 Question 1:
 
 7
-00:00:23,165 --> 00:00:26,103
+00:00:23,335 --> 00:00:26,090
 Drawing boxes around every helmet on a
 
 8
-00:00:26,103 --> 00:00:28,582
+00:00:26,090 --> 00:00:29,506
 construction site is an example of which technique?
 
 9
-00:00:29,332 --> 00:00:32,790
+00:00:30,356 --> 00:00:34,071
 The correct answer is Option B – Object Detection.
 
 10
-00:00:33,340 --> 00:00:36,093
+00:00:34,621 --> 00:00:37,433
 Object detection identifies objects and
 
 11
-00:00:36,093 --> 00:00:39,060
+00:00:37,433 --> 00:00:40,604
 highlights their locations using bounding boxes.
 
 12
-00:00:40,160 --> 00:00:44,671
+00:00:41,704 --> 00:00:46,351
 Question 2: Outlining the exact pixels of a crack is called what?
 
 13
-00:00:45,421 --> 00:00:48,421
+00:00:47,201 --> 00:00:50,430
 The correct answer is Option A – Segmentation.
 
 14
-00:00:48,971 --> 00:00:52,188
+00:00:50,980 --> 00:00:54,272
 Image segmentation identifies the exact pixels
 
 15
-00:00:52,188 --> 00:00:54,847
+00:00:54,272 --> 00:00:57,136
 belonging to a particular object or region.
 
 16
-00:00:55,947 --> 00:00:59,339
+00:00:58,236 --> 00:01:01,732
 Question 3: What is OpenCV mainly used for?
 
 17
-00:01:00,089 --> 00:01:04,092
+00:01:02,582 --> 00:01:06,877
 The correct answer is Option B – Processing images and video.
 
 18
-00:01:04,642 --> 00:01:07,708
+00:01:07,427 --> 00:01:10,564
 OpenCV is a popular open-source library used
 
 19
-00:01:07,708 --> 00:01:10,195
+00:01:10,564 --> 00:01:13,240
 for image processing and computer vision.
 
 20
-00:01:11,295 --> 00:01:12,587
+00:01:14,340 --> 00:01:15,319
 Question 4:
 
 21
-00:01:12,587 --> 00:01:15,687
+00:01:15,319 --> 00:01:18,776
 Your dataset contains 500 good-product images
 
 22
-00:01:15,687 --> 00:01:18,375
+00:01:18,776 --> 00:01:21,952
 and only 20 defective-product images.
 
 23
-00:01:18,375 --> 00:01:20,760
+00:01:21,952 --> 00:01:24,046
 What is the main problem?
 
 24
-00:01:21,510 --> 00:01:24,712
+00:01:24,896 --> 00:01:28,335
 The correct answer is Option B – Class Imbalance.
 
 25
-00:01:25,262 --> 00:01:30,079
+00:01:28,885 --> 00:01:33,928
 Class imbalance occurs when one category has many more examples than another.
 
 26
-00:01:31,179 --> 00:01:34,059
+00:01:35,028 --> 00:01:37,608
 Question 5: Flipping, rotating,
 
 27
-00:01:34,059 --> 00:01:38,274
+00:01:37,608 --> 00:01:42,304
 and brightening images to create additional training data is called what?
 
 28
-00:01:39,024 --> 00:01:42,061
+00:01:43,154 --> 00:01:46,419
 The correct answer is Option A – Augmentation.
 
 29
-00:01:42,611 --> 00:01:45,668
+00:01:46,969 --> 00:01:50,097
 Data augmentation creates variations of existing
 
 30
-00:01:45,668 --> 00:01:48,150
+00:01:50,097 --> 00:01:52,770
 training images to improve model learning.
 
 31
-00:01:49,250 --> 00:01:52,061
+00:01:53,870 --> 00:01:56,785
 Question 6: What does IoU measure?
 
 32
-00:01:52,811 --> 00:01:56,117
+00:01:57,635 --> 00:02:00,468
 The correct answer is Option B – How well a
 
 33
-00:01:56,117 --> 00:01:58,442
+00:02:00,468 --> 00:02:03,656
 predicted box overlaps the correct box.
 
 34
-00:01:58,992 --> 00:02:02,071
+00:02:04,206 --> 00:02:07,357
 Intersection over Union measures the overlap between the
 
 35
-00:02:02,071 --> 00:02:05,271
+00:02:07,357 --> 00:02:10,779
 predicted bounding box and the actual bounding box.
 
 36
-00:02:06,371 --> 00:02:07,675
+00:02:11,879 --> 00:02:12,941
 Question 7:
 
 37
-00:02:07,675 --> 00:02:12,325
+00:02:12,941 --> 00:02:18,343
 A defect detection camera allows many defective products to reach customers.
 
 38
-00:02:12,325 --> 00:02:15,224
+00:02:18,343 --> 00:02:20,951
 Which evaluation measure is low?
 
 39
-00:02:15,974 --> 00:02:18,873
+00:02:21,801 --> 00:02:24,922
 The correct answer is Option B – Recall.
 
 40
-00:02:19,423 --> 00:02:23,831
+00:02:25,472 --> 00:02:30,098
 Low recall means the system is missing many actual defective products.
 
 41
-00:02:24,931 --> 00:02:28,610
+00:02:31,198 --> 00:02:35,068
 Question 8: What is a major advantage of Edge AI?
 
 42
-00:02:29,360 --> 00:02:34,028
+00:02:35,918 --> 00:02:40,919
 The correct answer is Option C – Very fast, on-device decisions.
 
 43
-00:02:34,578 --> 00:02:37,770
+00:02:41,469 --> 00:02:44,314
 Edge AI processes information locally,
 
 44
-00:02:37,770 --> 00:02:41,858
+00:02:44,314 --> 00:02:49,237
 allowing faster responses without always depending on an internet connection.
 
 45
-00:02:42,958 --> 00:02:48,625
+00:02:50,337 --> 00:02:56,161
 Question 9: Storing model numbers in 8 bits instead of 32 bits is called what?
 
 46
-00:02:49,375 --> 00:02:52,516
+00:02:57,011 --> 00:03:00,385
 The correct answer is Option C – Quantisation.
 
 47
-00:02:53,066 --> 00:02:57,706
+00:03:00,935 --> 00:03:05,037
 Quantisation reduces the numerical precision used by a model,
 
 48
-00:02:57,706 --> 00:02:59,854
+00:03:05,037 --> 00:03:08,035
 helping to reduce its memory requirements.
 
 49
-00:03:00,954 --> 00:03:06,584
+00:03:09,135 --> 00:03:14,936
 Question 10: Which device has an AI-ready GPU for real-time vision applications?
 
 50
-00:03:07,334 --> 00:03:10,746
+00:03:15,786 --> 00:03:19,450
 The correct answer is Option A – NVIDIA Jetson.
 
 51
-00:03:11,296 --> 00:03:16,408
+00:03:20,000 --> 00:03:24,422
 NVIDIA Jetson is a compact computing platform used in robotics,
 
 52
-00:03:16,408 --> 00:03:19,096
+00:03:24,422 --> 00:03:28,151
 industrial automation, and real-time computer vision.
 
 53
-00:03:20,196 --> 00:03:22,006
+00:03:29,251 --> 00:03:31,133
 Excellent work, students!
 
 54
-00:03:22,386 --> 00:03:25,454
+00:03:31,553 --> 00:03:34,423
 You have now completed Module 7 Quiz Part A.
 
 55
-00:03:25,454 --> 00:03:28,291
+00:03:34,423 --> 00:03:37,441
 Keep practising and explore how Computer Vision and
 
 56
-00:03:28,291 --> 00:03:30,842
+00:03:37,441 --> 00:03:40,445
 Edge AI are transforming modern industries.
 

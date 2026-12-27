@@ -1,100 +1,100 @@
 1
-00:00:00,300 --> 00:00:01,341
+00:00:00,300 --> 00:00:01,403
 Hello students!
 
 2
-00:00:01,721 --> 00:00:04,355
+00:00:01,823 --> 00:00:04,605
 Welcome to Part C of the Module 6 quiz.
 
 3
-00:00:04,735 --> 00:00:05,674
+00:00:04,985 --> 00:00:05,966
 In this section,
 
 4
-00:00:05,674 --> 00:00:12,078
+00:00:05,966 --> 00:00:12,663
 we will match the five parts of the R-C-T-F-C formula with example prompt lines.
 
 5
-00:00:12,458 --> 00:00:13,997
+00:00:13,043 --> 00:00:14,685
 Let's understand each pair.
 
 6
-00:00:15,097 --> 00:00:19,701
+00:00:15,785 --> 00:00:20,620
 1. Role – c. You are an electrical machines tutor.
 
 7
-00:00:20,081 --> 00:00:22,380
+00:00:21,000 --> 00:00:23,432
 The role tells the AI who it should be.
 
 8
-00:00:22,760 --> 00:00:28,164
+00:00:23,812 --> 00:00:29,464
 2. Context – d. I'm a first-year student with no machines background.
 
 9
-00:00:28,544 --> 00:00:32,354
+00:00:29,844 --> 00:00:33,845
 The context describes your situation, so the answer fits you.
 
 10
-00:00:32,734 --> 00:00:37,150
+00:00:34,224 --> 00:00:38,857
 3. Task – b. Explain how a transformer steps down voltage.
 
 11
-00:00:37,530 --> 00:00:41,955
+00:00:39,237 --> 00:00:42,909
 The task says exactly what you want. Here,
 
 12
-00:00:41,955 --> 00:00:45,052
+00:00:42,909 --> 00:00:47,007
 transformer means the electrical machine, not the AI model!
 
 13
-00:00:45,432 --> 00:00:48,965
+00:00:47,427 --> 00:00:51,139
 4. Format – e. Answer as a 3-column table.
 
 14
-00:00:49,345 --> 00:00:51,411
+00:00:51,519 --> 00:00:53,715
 The format is the shape of the answer.
 
 15
-00:00:51,791 --> 00:00:57,426
+00:00:54,095 --> 00:00:59,995
 5. Constraints – a. Under 150 words, simple English.
 
 16
-00:00:57,806 --> 00:01:00,822
+00:01:00,375 --> 00:01:03,544
 Constraints are the limits, like length and language.
 
 17
-00:01:01,922 --> 00:01:03,535
+00:01:04,644 --> 00:01:06,326
 Excellent, students!
 
 18
-00:01:03,915 --> 00:01:05,361
+00:01:06,746 --> 00:01:08,296
 Let's quickly revise:
 
 19
-00:01:05,741 --> 00:01:07,841
+00:01:08,676 --> 00:01:10,896
 Role: who the AI should be.
 
 20
-00:01:08,221 --> 00:01:10,116
+00:01:11,276 --> 00:01:13,282
 Context: your situation.
 
 21
-00:01:10,496 --> 00:01:12,584
+00:01:13,662 --> 00:01:15,874
 Task: what exactly you want.
 
 22
-00:01:12,964 --> 00:01:15,131
+00:01:16,254 --> 00:01:18,551
 Format: the shape of the answer.
 
 23
-00:01:15,511 --> 00:01:17,537
+00:01:18,931 --> 00:01:21,074
 And constraints: any limits.
 
 24
-00:01:17,917 --> 00:01:20,105
+00:01:21,454 --> 00:01:23,736
 Keep practising and continue learning!
 
 25
-00:01:20,485 --> 00:01:22,024
+00:01:24,156 --> 00:01:25,771
 Thank you, students!
 

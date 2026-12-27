@@ -1,44 +1,44 @@
 1
-00:00:00,300 --> 00:00:04,672
+00:00:00,300 --> 00:00:04,671
 Hello students! Here is Module 5 in 60 seconds.
 
 2
-00:00:05,772 --> 00:00:10,692
+00:00:05,771 --> 00:00:11,261
 A neuron multiplies inputs by weights, adds a bias and applies an activation.
 
 3
-00:00:10,692 --> 00:00:14,263
+00:00:11,261 --> 00:00:14,640
 Stack many layers, and you get deep learning.
 
 4
-00:00:14,643 --> 00:00:18,143
+00:00:15,020 --> 00:00:18,296
 Networks learn by measuring their mistakes, the loss,
 
 5
-00:00:18,143 --> 00:00:22,150
+00:00:18,296 --> 00:00:22,867
 and nudging the weights downhill with gradient descent, over many epochs.
 
 6
-00:00:22,530 --> 00:00:28,719
+00:00:23,247 --> 00:00:28,583
 CNNs use sliding filters to see edges, then shapes, then objects.
 
 7
-00:00:28,719 --> 00:00:30,073
+00:00:28,583 --> 00:00:30,817
 They're the go-to for images.
 
 8
-00:00:30,453 --> 00:00:34,606
+00:00:31,197 --> 00:00:35,562
 Transfer learning lets you build vision models from a small dataset.
 
 9
-00:00:34,986 --> 00:00:38,345
+00:00:35,942 --> 00:00:40,069
 Transformers and attention power ChatGPT-style tools.
 
 10
-00:00:39,445 --> 00:00:44,524
+00:00:41,169 --> 00:00:46,427
 Up next, Module 6: Generative AI, and how to make it work for you!
 
 11
-00:00:44,904 --> 00:00:46,443
+00:00:46,847 --> 00:00:48,462
 Thank you, students!
 
