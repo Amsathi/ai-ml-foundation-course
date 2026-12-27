@@ -1,164 +1,164 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,603
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:07,431
+00:00:02,023 --> 00:00:06,226
 Now, let us become data detectives through a real-world case study.
 
 3
-00:00:07,699 --> 00:00:12,923
+00:00:06,586 --> 00:00:11,485
 Imagine that your college wants to reduce its electricity bill by 10%.
 
 4
-00:00:13,183 --> 00:00:18,058
+00:00:11,845 --> 00:00:16,668
 The facilities manager asks an important question: "Where should we start?"
 
 5
-00:00:18,305 --> 00:00:23,230
+00:00:17,028 --> 00:00:21,962
 Can we simply guess which building consumes more electricity? No!
 
 6
-00:00:23,469 --> 00:00:28,284
+00:00:22,382 --> 00:00:26,404
 We need data, analysis and evidence to make the right decision.
 
 7
-00:00:28,889 --> 00:00:33,175
+00:00:27,009 --> 00:00:30,881
 As data detectives, we will follow five important steps.
 
 8
-00:00:33,434 --> 00:00:36,820
+00:00:31,241 --> 00:00:33,850
 Step one: Load and inspect the data.
 
 9
-00:00:37,105 --> 00:00:42,166
+00:00:34,210 --> 00:00:39,269
 We use Python and pandas commands such as head(), info() and describe() to
 
 10
-00:00:42,166 --> 00:00:44,833
+00:00:39,269 --> 00:00:42,096
 understand the campus electricity data.
 
 11
-00:00:45,106 --> 00:00:47,685
+00:00:42,456 --> 00:00:44,473
 Step two: Clean the data.
 
 12
-00:00:47,945 --> 00:00:53,432
+00:00:44,833 --> 00:00:49,807
 We identify missing values, fill the missing floor area using the median and
 
 13
-00:00:53,432 --> 00:00:56,392
+00:00:49,807 --> 00:00:52,680
 check for unusual values called outliers.
 
 14
-00:00:56,671 --> 00:00:59,346
+00:00:53,040 --> 00:00:55,223
 Step three: Compare fairly.
 
 15
-00:00:59,595 --> 00:01:05,093
+00:00:55,583 --> 00:01:00,609
 Instead of comparing only total electricity consumption, we calculate energy
 
 16
-00:01:05,093 --> 00:01:07,191
+00:01:00,609 --> 00:01:02,569
 consumption per square metre.
 
 17
-00:01:07,469 --> 00:01:11,641
+00:01:02,929 --> 00:01:06,909
 This helps us compare buildings of different sizes more fairly.
 
 18
-00:01:11,886 --> 00:01:14,897
+00:01:07,269 --> 00:01:09,825
 Step four: Visualise the data.
 
 19
-00:01:15,151 --> 00:01:19,430
+00:01:10,185 --> 00:01:14,123
 We create a bar chart to compare building types and a scatter plot to
 
 20
-00:01:19,430 --> 00:01:23,770
+00:01:14,123 --> 00:01:18,530
 understand the relationship between floor area and energy consumption.
 
 21
-00:01:24,347 --> 00:01:29,017
+00:01:19,107 --> 00:01:23,385
 Now, let us look at three interesting findings from our campus data.
 
 22
-00:01:29,277 --> 00:01:34,227
+00:01:23,745 --> 00:01:29,622
 Finding one: Laboratories consume approximately 22 to 23 kilowatt-hours per
 
 23
-00:01:34,227 --> 00:01:38,847
+00:01:29,622 --> 00:01:34,422
 square metre, which is higher than the other building types. We should
 
 24
-00:01:38,847 --> 00:01:43,598
+00:01:34,422 --> 00:01:39,430
 investigate whether laboratory equipment is being left on unnecessarily.
 
 25
-00:01:43,849 --> 00:01:49,019
+00:01:39,790 --> 00:01:44,616
 Finding two: Floor area has a stronger correlation with energy consumption
 
 26
-00:01:49,019 --> 00:01:54,399
+00:01:44,616 --> 00:01:53,091
 than occupancy, with values of 0.69 and 0.37 respectively. This suggests that
 
 27
-00:01:54,399 --> 00:01:56,496
+00:01:53,091 --> 00:01:54,766
 we should examine lighting and
 
 28
-00:01:56,496 --> 00:02:00,129
+00:01:54,766 --> 00:01:58,192
 air-conditioning requirements across building areas.
 
 29
-00:02:00,374 --> 00:02:05,605
+00:01:58,552 --> 00:02:03,771
 Finding three: Building C consumes 22,000 kilowatt-hours, the highest total
 
 30
-00:02:05,605 --> 00:02:10,558
+00:02:03,771 --> 00:02:08,646
 among the eight buildings. Therefore, it is a good starting point for a
 
 31
-00:02:10,558 --> 00:02:12,092
+00:02:08,646 --> 00:02:10,449
 detailed energy audit.
 
 32
-00:02:12,663 --> 00:02:17,508
+00:02:11,020 --> 00:02:15,165
 Now, let us take this learning into the real industrial environment.
 
 33
-00:02:17,785 --> 00:02:23,305
+00:02:15,525 --> 00:02:21,501
 In your SMC AIT-400 laboratory session, you will operate an industrial AI
 
 34
-00:02:23,305 --> 00:02:28,902
+00:02:21,501 --> 00:02:27,051
 trainer, observe live sensor values, record actuator speed and force data,
 
 35
-00:02:28,902 --> 00:02:34,271
+00:02:27,051 --> 00:02:31,543
 export the data and analyse it using the skills learned in this module.
 
 36
-00:02:34,554 --> 00:02:40,352
+00:02:31,903 --> 00:02:37,574
 Remember, students, this is exactly how data analysts and AI engineers
 
 37
-00:02:40,352 --> 00:02:42,753
+00:02:37,574 --> 00:02:39,549
 approach real-world problems.
 
 38
-00:02:43,046 --> 00:02:48,329
+00:02:40,099 --> 00:02:45,352
 You are not just learning Python commands. You are learning how to investigate
 
 39
-00:02:48,329 --> 00:02:51,581
+00:02:45,352 --> 00:02:48,859
 problems, find evidence and recommend solutions.
 
 40
-00:02:51,837 --> 00:02:55,958
+00:02:49,219 --> 00:02:53,008
 This is the same approach you will use in your capstone project.
 
 41
-00:02:56,211 --> 00:02:57,444
+00:02:53,368 --> 00:02:54,114
 Thank you!
 
