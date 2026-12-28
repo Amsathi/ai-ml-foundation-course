@@ -214,13 +214,48 @@ In XOR, opposite corners share a class. No single straight line can separate the
     id: 'computer-vision', sim: 'computer-vision', icon: 'eye', title: 'Computer Vision Laboratory', level: 'Intermediate', minutes: 25,
     summary: 'Upload a photo and let a real detection model find objects in it, inside your own browser.',
     objective: 'To see how a computer reads an image as numbers, apply filters, and detect objects with a pre-trained neural network.',
-    outcomes: ['Explain how an image is stored as numbers', 'Describe what a convolution filter does', 'Read bounding boxes and confidence scores', 'Discuss why detection models make mistakes'],
-    theory: `## An image is a grid of numbers
+    outcomes: ['Describe a real use of computer vision', 'Explain how an image is stored as numbers', 'Explain grayscale, blur and edge detection, and where each is used', 'Read bounding boxes and confidence scores', 'Choose a confidence threshold and explain its effect'],
+    theory: `## A real example: a self-driving car
+Computer vision means teaching a computer to understand pictures and video. A self-driving car uses it to see the road. Press Next to follow one picture from the camera to the brakes.
+
+[[cv-example]]
+
+The same idea is used with CCTV cameras. The model finds people and vehicles in the video, so a guard can be alerted when someone enters a closed area at night.
+
+## An image is a grid of numbers
 Each pixel holds three numbers from 0 to 255 for red, green and blue. A 600 × 400 photo is 7,20,000 numbers. The computer has to find meaning in them.
 
-## Filters
-A filter is a small 3 × 3 grid of weights. It slides across the image, multiplies, and adds. One set of weights blurs the image. Another lights up the edges. This operation is called convolution.
+## Image processing: preparing the picture
+Image processing changes a picture so that the useful part is easier to find. Three common techniques are grayscale, blur and edge detection.
 
+## Grayscale: keep only the brightness
+Grayscale replaces the red, green and blue values of each pixel with one brightness value.
+
+[[cv-gray]]
+
+- Purpose: less data to process. One number per pixel is enough when shape matters more than colour.
+- Used in: reading text from scanned pages, reading number plates, and preparing a photo for edge detection.
+- Take care: colour is lost. Do not use it when colour carries the meaning, such as a red or green signal.
+
+## Blur: smooth out small details
+Blur uses a filter, a small 3 × 3 grid of weights. The filter slides across the image, multiplies the pixels under it by its weights, and adds the results. This operation is called convolution. The blur filter gives each pixel the average of its neighbourhood.
+
+[[cv-blur]]
+
+- Purpose: to remove noise, the small random specks in a photo, before the next step.
+- Used in: cleaning photos taken in low light, hiding faces and number plates for privacy, and soft backgrounds in portrait photos.
+- Take care: too much blur also removes details you need.
+
+## Edge detection: find the outlines
+An edge is a place where the brightness changes suddenly. Edge detection is also a convolution, with different weights. Flat areas give 0 and turn black. Sudden changes give large numbers and light up.
+
+[[cv-edge]]
+
+- Purpose: to keep the shape of objects and drop the rest.
+- Used in: finding lane lines on a road, finding the border of a page in a scanner app, and checking the shape of parts in a factory.
+- Take care: noise and texture also look like edges, so the photo is often blurred first.
+
+## Filters that are learned
 In a Convolutional Neural Network (CNN), nobody writes the filter weights. The network learns them. Early layers often respond to edges and colours, and later layers respond to shapes and objects.
 
 ## Object detection
@@ -228,8 +263,19 @@ Classification answers "what is in this image?". Detection also answers "where?"
 
 This lab uses COCO-SSD, a model already trained by its authors on a large set of labelled photos. You are using it, not training it. It knows only 80 kinds of object, such as person, dog, cup and car. Anything else is missed or given the wrong name.
 
+## Confidence score: how sure is the model?
+Imagine you see someone far away and say, "I am fairly sure that is my friend." The model does the same, but with a number. A score near 100% means the model is very sure. A low score means it is doubtful, often because the object is small, blurred or partly hidden.
+
+## Confidence threshold: how sure is sure enough?
+The threshold is the lowest score you accept. It works like a pass mark. With a threshold of 50%, a box with a score of 79% is shown and a box with a score of 43.7% is hidden. Move the slider and watch the boxes.
+
+[[cv-confidence]]
+
+- Low threshold: more objects are found, but more mistakes are shown. Choose it when missing an object is dangerous, such as a person in front of a car.
+- High threshold: fewer mistakes are shown, but real objects can be hidden. Choose it when a false alarm is costly, such as a siren that rings by itself.
+
 ## Confidence is not certainty
-A score of 90% is the model's own score. It does not mean the answer is right 90 times out of 100. Raising the threshold removes doubtful boxes but may also hide correct ones.`,
+A score of 90% is the model's own score. It does not mean the answer is right 90 times out of 100. A model can be very sure and still be wrong, so always look at the picture too.`,
     steps: ['Choose a sample image. Apply the filters and see what the edges look like.', 'Press Load model, then Detect objects.', 'Read the labels and confidence scores. Record the observation.', 'Move the threshold and watch boxes appear and disappear.', 'Upload your own photo. Find one object the model misses or names wrongly.'],
     conclusionHint: 'Which objects were detected well, and which were missed or wrong? What threshold gave the best balance?',
     quiz: [
