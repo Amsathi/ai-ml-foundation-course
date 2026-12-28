@@ -102,3 +102,20 @@ header{background:#fff;color:#400063;border-bottom:4px solid #fec901}header p{co
 .roc circle{fill:var(--series1);stroke:var(--bg);stroke-width:1.5}.roc rect{fill:var(--series2);stroke:var(--bg);stroke-width:1.5}
 .chart .second{stroke:var(--series2)}.todo{padding-left:22px}
 @media(max-width:480px){.ask{grid-template-columns:minmax(0,1fr)}#exp{max-width:100%}}
+/* ---- the Data page, laid out like the one of the real station */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sum{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;border:1px solid var(--line);border-radius:6px;padding:9px 8px;margin:12px 0 10px;font-size:14.5px}#panel .sum p{margin:0}
+.sum>div{padding:0 7px;border-right:1px solid var(--line)}.sum>.wsp{padding-left:0}.sum>.hts{border:0}.sum>#man{margin-left:auto;min-height:38px;padding:4px 8px;font-size:14px;line-height:1.2;width:min-content}
+.wsp{display:flex;align-items:center;gap:8px}.wsp i{font-style:normal;font-weight:700;color:#fff;background:#075f9f;border-radius:5px;width:28px;height:32px;display:grid;place-items:center;flex:none}
+.wsp select{border:0;min-height:28px;padding:0 2px;font-weight:600;font-size:15px;width:auto;max-width:146px}.wsp p{padding-left:6px;font-size:14px}.uni{text-align:center}
+.cnt{display:grid;grid-template-columns:repeat(3,auto);gap:4px 7px}.cnt span{display:flex;align-items:center;gap:4px}.hts{display:flex;gap:6px}.hts span{display:flex;align-items:flex-end;gap:3px;line-height:1}
+.gap{fill:var(--fill);stroke:var(--line);stroke-width:1}
+.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}.ic.good,.ic.warn{stroke-width:2.6}
+.sq{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;min-height:36px;padding:4px 9px;font-size:15px}.bin{color:var(--bad);border-color:currentColor}.sure{background:#b3201c;color:#fff;border-color:#b3201c}
+.bar2{display:flex;justify-content:space-between;margin:10px 0 4px}.sieve{margin-bottom:8px}
+.runs{font-size:15px}.runs td:nth-child(3){white-space:nowrap}.runs th{color:var(--link);line-height:1.15;vertical-align:bottom;white-space:nowrap}.runs th button{border:0;background:none;color:inherit;padding:0;min-height:36px;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-align:left;white-space:normal}
+.runs th,.runs td{padding:5px 5px 5px 0}.runs th:first-child,.runs td:first-child{padding-left:6px}.runs input{width:19px;height:19px;accent-color:var(--blue);display:block}.runs .note{font-size:13.5px}
+.runs tbody tr:nth-child(odd) td{background:var(--fill)}.runs .sel td{box-shadow:inset 0 2px var(--mark),inset 0 -2px var(--mark)}
+.acts{display:flex;gap:4px;justify-content:flex-end}.acts button{min-height:36px;min-width:34px;padding:4px 6px}
+#detail{scroll-margin-top:calc(46svh + 60px)}
+@media(max-width:860px){.runs{min-width:760px}.sum>div{padding:0 10px 0 0}.sum>.cnt{border:0}.sum>#man{margin-left:0}}
