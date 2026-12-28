@@ -156,26 +156,47 @@ When training accuracy is very high but test accuracy is clearly lower, the mode
     id: 'neural-network', sim: 'neural-network', icon: 'network', title: 'Neural Network Playground', level: 'Intermediate', minutes: 35,
     summary: 'Add neurons and layers, press Train, and watch the weights and the boundary change.',
     objective: 'To build a small neural network, train it with backpropagation, and study the effect of layers, neurons, learning rate and epochs.',
-    outcomes: ['Name the parts of a neural network', 'Explain forward pass, loss and backpropagation', 'Explain why hidden layers are needed for problems such as XOR', 'Read a training curve'],
-    theory: `## One neuron
-A neuron multiplies each input by a weight, adds a bias, and passes the total through an activation function:
+    outcomes: ['Name the parts of a neural network and describe a real use', 'Explain weights, bias and activation functions', 'Explain forward propagation, loss and backpropagation', 'Explain why hidden layers are needed for problems such as XOR', 'Read a training curve'],
+    theory: `## A real example: checking a UPI payment
+When you send money with a payment app, a model checks the payment before it goes through. A neural network can do this job. It takes a few facts about the payment and gives one answer: the chance that it is fraud. Tick and untick the facts to see the answer change.
+
+[[nn-example]]
+
+## Weights: how much each input matters
+Every line in the diagram is a weight. The input is multiplied by the weight. A large weight makes the input count more, a weight near 0 makes the network ignore it, and a negative weight pushes the answer the other way.
+
+[[nn-weights]]
+
+## Bias: how easily a neuron switches on
+The bias is a number added after the inputs are multiplied by their weights. It moves the switching point of the neuron. A negative bias makes the neuron harder to switch on, and a positive bias makes it easier.
+
+[[nn-bias]]
+
+## Activation function: adding a bend
+The total then goes through an activation function f, which turns it into the output of the neuron. Together, one neuron does this:
 
 output = f(w₁·x₁ + w₂·x₂ + b)
 
-The activation f (tanh, ReLU or sigmoid) adds a bend. Without it, any number of layers would still give only a straight boundary.
+[[nn-activation]]
+
+The activation adds a bend. Without it, any number of layers would still give only a straight boundary.
 
 ## Layers
-- Input layer: the two features x1 and x2.
+- Input layer: the facts given to the network. In the experiment these are the two features x1 and x2.
 - Hidden layers: neurons that build new features from the layer before.
-- Output layer: one neuron per class. Softmax turns the outputs into probabilities that add up to 1.
+- Output layer: the answer. In the experiment there is one neuron per class, and softmax turns the outputs into probabilities that add up to 1.
 
-## How it learns
-- Forward pass: data goes in, predictions come out.
-- Loss: a single number that says how wrong the predictions are.
-- Backpropagation: works out how much each weight added to the loss.
-- Update: each weight moves a small step in the direction that lowers the loss.
+## Forward propagation: from inputs to a prediction
+Data moves through the network from left to right, one layer at a time. Here is a smaller payment network that has not been trained yet. Press Next to follow one payment through it.
 
-One pass over all the training data is one epoch.
+[[nn-forward]]
+
+## Backpropagation: learning from the mistake
+The payment was fraud, but the network gave it a low score. Backpropagation starts from that error and works from right to left. It finds how much each weight added to the loss. Then every weight takes a small step that lowers the loss.
+
+[[nn-backward]]
+
+Training repeats these two passes many times. One pass over all the training data is one epoch.
 
 ## The XOR problem
 In XOR, opposite corners share a class. No single straight line can separate them. A network with no hidden layer fails, and a network with one small hidden layer can succeed. This is the simplest proof that hidden layers matter.`,

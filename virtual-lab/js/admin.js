@@ -37,7 +37,7 @@
           save(l); UI.toast('Saved in this browser.'); exp(); document.getElementById('top').scrollIntoView();
         };
         fill(box, h('h2', {}, i == null ? 'New experiment' : 'Edit: ' + e.title), f('title', 'Title'), f('summary', 'Short description', 2), h('div', { class: 'two' }, lvl.el, f('minutes', 'Time in minutes')), sim.el, f('objective', 'Objective', 2), f('outcomes', 'Learning outcomes', 4, 'One per line'),
-          f('theory', 'Theory', 14, 'Start a heading with ## and a list item with -'), f('steps', 'Steps', 6, 'One per line'), f('conclusionHint', 'Conclusion prompt', 2), h('h3', {}, 'Quiz'), h('p', {}, 'Select the correct option. Options are shuffled for students.'), Q.map(q => q.el), err,
+          f('theory', 'Theory', 14, 'Start a heading with ## and a list item with -. A line such as [[nn-weights]] shows a built-in drawing.'), f('steps', 'Steps', 6, 'One per line'), f('conclusionHint', 'Conclusion prompt', 2), h('h3', {}, 'Quiz'), h('p', {}, 'Select the correct option. Options are shuffled for students.'), Q.map(q => q.el), err,
           h('div', { class: 'row end' }, i != null && UI.btn('Delete', async () => { if (await UI.confirm(`Delete "${e.title}" from the list?`, 'Delete')) { const l = clone(APP.list); l.splice(i, 1); save(l); exp(); } }), UI.btn('Cancel', exp), UI.btn('Save', keep, 'main'))); document.getElementById('top').scrollIntoView();
       }
       function stats() {
