@@ -130,15 +130,15 @@ function createMachine(canvas, onPick) {
   // Drawn see-through for the learner, who would otherwise not see the tower. They are solid black in the photograph.
   const smoke = new T.MeshStandardMaterial({ color: '#15171a', roughness: .6, transparent: true, opacity: .34, depthWrite: false });
   const plates = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * X0, DECK_Y, .17); root.add(g); const b = box(.10, .27, .004, smoke, 0, .135, 0, g); b.castShadow = false; box(.10, .012, .016, mat.black, 0, .006, 0, g); return tag(g, 'backplate'); });
-  // START and END signs: they stand on the deck in front of the two ends of the travel, below the tower, and stay when the backplates are taken away.
+  // START and FINISH: white letters on the two plates, read from bottom to top, near the top right corner, as on the real station.
+  // They belong to the plates, so they go when the trainer takes the backplates away.
   // snap() hides them, so the photographs and the models that learn from them do not change.
-  const signs = [['START', X0], ['END', X0 - TRAVEL]].map(([text, x]) => {
-    const g = new T.Group(), d = decal(.17, .06, 512, (c, w, h) => {
-      c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#000'; c.lineWidth = h * .035; c.strokeRect(h * .07, h * .07, w - h * .14, h * .86);
-      c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${h * .74}px ${FONT}`; c.fillText(text, w / 2, h * .54);
+  const signs = [['FINISH', plates[0]], ['START', plates[1]]].map(([text, plate]) => {
+    const g = new T.Group(), d = decal(.144, .044, 768, (c, w, h) => { // the strip behind the word is darker than the see-through plate, so that it can be read
+      c.fillStyle = 'rgba(16,18,21,.86)'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#fff'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.font = `700 ${h * .8}px ${FONT}`; c.fillText(text, w * .95, h * .54);
     });
-    g.position.set(x, DECK_Y, .185); root.add(g); box(.178, .068, .005, mat.black, 0, .094, 0, g);
-    d.mesh.position.set(0, .094, .0032); g.add(d.mesh); for (const s of [-1, 1]) box(.008, .062, .005, mat.black, s * .07, .031, 0, g);
+    g.position.set(.028, .198, .0032); g.rotation.z = Math.PI / 2; plate.add(g); g.add(d.mesh);
     g.traverse(o => o.raycast = () => { }); // a click goes through to the part behind
     return { g, redraw: d.redraw };
   });
