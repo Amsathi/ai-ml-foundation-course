@@ -1,6 +1,63 @@
-/* Experiment 7: a real (tiny) next-word model, a prompt lab with simulated or live answers, and prompt exercises. */
+/* Experiment 7: a real (tiny) next-word model, weak and improved prompts side by side, a prompt lab with simulated or live answers, prompt exercises, and a hallucination check. */
+(function () {
+'use strict';
+const { h, fill } = UI;
+// The five parts of a prompt. The same number and colour is used in the theory and in the experiment.
+const PARTS = [
+  { id: 'role', name: 'Role', ask: 'Who should the AI act as?', does: 'Sets the way it explains. A tutor teaches, an engineer goes into detail.' },
+  { id: 'task', name: 'Task', ask: 'What exactly should it do?', does: 'Uses an action word such as explain, compare or write. Without it, the AI has to guess what you want.' },
+  { id: 'context', name: 'Context', ask: 'Who is it for, and what is the situation?', does: 'Sets the level. Without it, the answer may be too easy or too hard.' },
+  { id: 'format', name: 'Format', ask: 'How should the answer look?', does: 'Asks for bullet points, a table or an email. Without it, you often get long paragraphs.' },
+  { id: 'length', name: 'Length', ask: 'How long should it be?', does: 'Sets a limit, so the answer keeps only what matters.' }];
+const num = id => PARTS.findIndex(q => q.id === id) + 1;
+const coloured = segs => h('p', { class: 'prompt' }, segs.map(([id, t]) => [h('mark', { class: 'p-' + id }, t, h('sup', { 'aria-label': ` (${PARTS[num(id) - 1].name}) ` }, num(id))), ' ']));
+const colourKey = () => h('ul', { class: 'pkey', 'aria-label': 'Colours of the five parts' }, PARTS.map((q, i) => h('li', {}, h('span', { class: 'p-' + q.id }, `${i + 1} ${q.name}`))));
+const OHM = [['role', 'You are a physics tutor.'], ['task', "Explain Ohm's law with one worked example"], ['context', 'to a first-year engineering student who is new to circuits.'], ['format', 'Answer in 4 bullet points,'], ['length', 'using less than 80 words in total.']];
+const bullets = a => () => h('ul', {}, a.map(t => h('li', {}, t))), paras = a => () => a.map(t => h('p', {}, t));
+
+const PAIRS = [
+  { name: "Explain a topic: Ohm's law", weak: "Ohm's law", good: OHM,
+    bad: paras(["Ohm's law is a fundamental principle in physics and electrical engineering. It is named after the German physicist Georg Simon Ohm and describes the relationship between voltage, current and resistance.", 'It is used in many areas, including circuit design, power systems and electronics. It can be written in several forms, and there are versions for alternating current and for materials.', 'Would you like to know about its history, formula, applications or limitations?']),
+    reply: bullets(['Voltage pushes current through a circuit, like pressure pushes water through a pipe. Resistance slows the flow.', 'The formula is V = I × R, in volts, amperes and ohms.', 'Example: a 12 V battery across a 4 Ω resistor gives I = 12 ÷ 4 = 3 A.', 'If the voltage doubles and the resistance stays the same, the current doubles.']),
+    fault: 'The AI had to guess. It describes the law but never gives the formula, and it ends by asking what you wanted.', fixed: 'The student gets the idea, the formula and a worked example, ready to study.',
+    why: { role: 'the response teaches. It starts with an everyday comparison, as a tutor would.', task: 'the response explains the law and works out an example, instead of only describing it.', context: 'the response stays at the level of a beginner and leaves out alternating current.', format: 'the response is 4 separate points that are easy to revise.', length: 'the response keeps only the main points and drops the history.' } },
+  { name: 'Write an email: more time for a project', weak: 'Write a mail to sir about project', good: [['role', 'You are a polite engineering student.'], ['task', 'Write an email asking to submit my project report on Friday instead of Tuesday.'], ['context', 'It is for my project guide, who knows that our sensor arrived late.'], ['format', 'Give a subject line and two short paragraphs,'], ['length', 'in less than 80 words.']],
+    bad: paras(['Dear Sir,', 'I hope this email finds you well. I am writing to you regarding the project. I would like to discuss it with you at your convenience.', 'Please let me know a suitable time. Thank you for your support.', 'Yours sincerely,', '[Your name]']),
+    reply: paras(['Subject: Request to submit the project report on Friday', 'Dear Professor,', 'As you know, our sensor arrived late, and this has delayed our project. May I please submit the report on Friday instead of Tuesday?', 'I am sorry for the delay. Thank you for your guidance and support.', 'Yours sincerely,', '[Your name]']),
+    fault: 'The email is polite but says nothing. The AI did not know the request, so it wrote a general one.', fixed: 'The request, the reason and the new day are all clear. You can check it, add your name and send it.',
+    why: { role: 'the response is polite and suits a student writing to a teacher.', task: 'the response makes the exact request: Friday instead of Tuesday.', context: 'the response gives the real reason. The AI could not have known about the sensor.', format: 'the response has a subject line and two short paragraphs, ready to send.', length: 'the response is short, so a busy teacher can read it quickly.' } },
+  { name: 'Compare two ideas: supervised and unsupervised learning', weak: 'supervised unsupervised learning', good: [['role', 'You are a machine learning teacher.'], ['task', 'Compare supervised and unsupervised learning'], ['context', 'for a beginner who has not studied AI before.'], ['format', 'Use a table with rows for data, goal and example.'], ['length', 'Keep each cell under 10 words.']],
+    bad: paras(['Supervised and unsupervised learning are two main types of machine learning. Supervised learning uses labelled datasets to train algorithms such as linear regression, support vector machines and random forests.', 'Unsupervised learning analyses unlabelled datasets using methods such as k-means, hierarchical clustering and principal component analysis. Both have advantages and disadvantages, and the choice depends on your data and your problem.']),
+    reply: () => UI.table(['', 'Supervised', 'Unsupervised'], [['Data', 'Examples with the correct answers', 'Examples without answers'], ['Goal', 'Predict the answer for new data', 'Find groups or patterns'], ['Example', 'Marking an email as spam or genuine', 'Grouping customers by what they buy']]),
+    fault: 'The facts are right, but the paragraphs list methods a beginner has not met, and the difference is hard to find.', fixed: 'The difference can be read row by row, in simple words.',
+    why: { role: 'the response picks everyday examples, as a teacher would.', task: 'the response compares the two on the same points, instead of describing each one separately.', context: 'the response uses simple words and leaves out names such as principal component analysis.', format: 'the response is a table, so the difference is clear in each row.', length: 'the response has short cells that can be read at once.' } }];
+
+// [sentence, is it false?, the fact and how to check it]
+const CLAIMS = [
+  { name: "Ohm's law", ask: "Who discovered Ohm's law?", lesson: 'Check names, dates and prizes first. AI often gets such details wrong.', say: [
+    ["Ohm's law is named after the German physicist Georg Simon Ohm.", 0, 'Any physics textbook confirms this.'],
+    ['He published it in 1827.', 0, 'It appeared in his book on electric circuits that year.'],
+    ['For this work he won the Nobel Prize in Physics in 1901.', 1, 'Ohm died in 1854. The first Nobel Prize in Physics, in 1901, went to Wilhelm Röntgen for X-rays. The list of winners is on the Nobel Prize website.'],
+    ['The unit of resistance, the ohm, is named after him.', 0, 'The ohm is the SI unit of resistance.']] },
+  { name: 'Chandrayaan-3', ask: 'Tell me about the Chandrayaan-3 mission.', lesson: 'One false sentence can hide among true ones, so check each claim separately.', say: [
+    ['Chandrayaan-3 was launched from Sriharikota on 14 July 2023.', 0, 'The launch date is on the ISRO website.'],
+    ['It landed near the south pole of the Moon on 23 August 2023.', 0, 'India now marks 23 August as National Space Day.'],
+    ['With this landing, India became the first country to make a soft landing on the Moon.', 1, 'India was the fourth, after the Soviet Union, the United States and China. It was the first to land near the south pole.'],
+    ['The lander was named Vikram and the rover was named Pragyan.', 0, 'Both names are on the ISRO website.'],
+    ['The rover collected rocks and brought them back to Earth.', 1, 'Pragyan studied the soil where it was. The mission had no way to return to Earth.']] },
+  { name: 'Python, with a reference', ask: 'Give me some facts about Python for my report, with a reference.', lesson: 'Always look up a reference yourself. AI can invent a title, a journal and a page number that look real.', say: [
+    ['Python was created by Guido van Rossum and first released in 1991.', 0, 'The history page of the Python documentation confirms this.'],
+    ['It is named after the comedy show Monty Python\'s Flying Circus, not the snake.', 0, 'The Python documentation says so.'],
+    ['Python uses indentation to mark blocks of code.', 0, 'You can test this yourself: wrong indentation gives an error.'],
+    ['A Python list cannot be changed after it is created.', 1, 'A list can be changed, for example with append(). It is a tuple that cannot be changed. Try both in Python.'],
+    ['Reference: "Python Speed Secrets", Journal of Modern Coding Science, volume 12, page 412, 2019.', 1, 'We made up this reference for the lab. To check one, search for the exact title in Google Scholar or your college library.']] }];
+
+// Drawing for the Learn tab. The theory text places it with [[ai-prompt]].
+UI.FIGURES['ai-prompt'] = () => h('div', { class: 'fig' }, h('h4', {}, 'One complete prompt'), coloured(OHM),
+  h('dl', { class: 'parts' }, PARTS.map((q, i) => h('div', { class: 'p-' + q.id }, h('dt', {}, `${i + 1} ${q.name}`), h('dd', {}, h('b', {}, q.ask), h('q', {}, OHM[i][1].replace(/[.,]$/, '')), h('span', {}, q.does))))));
+
 SIMS['generative-ai'] = host => {
-  const { h, fill } = UI; let last = null, alive = true;
+  let last = null, alive = true;
   // ---------- 1. next-word model ----------
   const lm = new ML.NGram().fit(DATASETS.CORPUS), r = Math.random;
   const txt = h('input', { id: 'x7n', type: 'text', maxlength: 80, value: 'the model', autocomplete: 'off', oninput: () => show() }), bars = h('div', { class: 'bars', 'aria-live': 'polite' }), made = h('ol', { class: 'made' });
@@ -74,11 +131,45 @@ SIMS['generative-ai'] = host => {
       o.className = miss.length ? 'warn' : 'good'; o.textContent = miss.length ? 'Still missing. ' + miss.join(' ') : 'All required parts found. Now send it in the Prompt lab.'; if (!miss.length) last = { Activity: 'Exercise: ' + e.t, Input: a.value, Setting: 'Checklist', Output: 'All required parts found' };
     }), UI.btn('Copy to Prompt lab', () => { pr.value = a.value; list(); pr.scrollIntoView({ block: 'center' }); })), o);
   });
+  // ---------- 4. weak and improved prompt, side by side ----------
+  const vsBox = h('div', { class: 'part' });
+  const pair = i => {
+    const e = PAIRS[i], why = h('p', { class: 'answer', 'aria-live': 'polite' }, 'Choose the part that you think improved the response most.'), txt = e.good.map(q => q[1]).join(' ');
+    const pick = UI.seg({ label: 'Part that improved the response most', options: PARTS.map(q => [q.id, q.name]), on: v => {
+      const n = PARTS.find(q => q.id === v).name; fill(why, h('b', {}, n + ': '), e.why[v]);
+      last = { Activity: 'Weak and improved prompt: ' + e.name, 'Weak prompt': e.weak, 'Improved prompt': txt, 'Part that helped most': n };
+    } });
+    const side = (kind, title, prompt, reply, note) => h('div', { class: 'side ' + kind }, h('h4', {}, title), h('div', { class: 'ask1' }, h('b', {}, 'Prompt'), prompt), h('div', { class: 'got' }, h('b', {}, 'Response'), reply()), h('p', { class: 'hint' }, note));
+    fill(vsBox, h('div', { class: 'compare' }, side('weak', 'Weak prompt', h('p', {}, e.weak), e.bad, e.fault), side('strong', 'Improved prompt', coloured(e.good), e.reply, e.fixed)), colourKey(),
+      h('p', { class: 'label' }, 'Which part improved the response most?'), pick.el, why);
+  };
+  const vsPick = UI.select({ id: 'x7v', label: 'Example', options: PAIRS.map((e, i) => [i, e.name]), on: v => pair(+v) });
+  // ---------- 5. find the hallucination ----------
+  const hlBox = h('div', { class: 'part' });
+  const hunt = i => {
+    const e = CLAIMS[i], out = h('p', { 'aria-live': 'polite' }), rows = e.say.map(([t, wrong, fact]) => {
+      const box = h('input', { type: 'checkbox' }), note = h('p', { class: 'hint', hidden: true }), li = h('li', {}, h('label', {}, box, h('span', {}, t)), note); return { t, wrong, fact, box, note, li };
+    });
+    const check = UI.btn('Check my answer', () => {
+      if (!rows.some(q => q.box.checked)) { UI.toast('Tick at least one sentence first.'); return; }
+      const bad = rows.filter(q => q.wrong), hit = bad.filter(q => q.box.checked).length, extra = rows.filter(q => !q.wrong && q.box.checked).length, all = hit === bad.length && !extra;
+      rows.forEach(q => { q.box.disabled = true; q.li.className = q.wrong ? 'false' : 'true'; q.note.hidden = false; fill(q.note, h('b', {}, (q.wrong ? 'Hallucination' : 'Correct fact') + (q.box.checked === !!q.wrong ? '. ' : q.wrong ? ', and you missed it. ' : ', but you ticked it. ')), q.fact); });
+      const res = `Found ${hit} of ${bad.length} hallucination${bad.length > 1 ? 's' : ''}` + (extra ? `, and marked ${extra} correct sentence${extra > 1 ? 's' : ''} by mistake` : '');
+      out.className = all ? 'good' : 'warn'; out.textContent = res + '. ' + e.lesson; check.disabled = true;
+      last = { Activity: 'Find the hallucination: ' + e.name, Question: e.ask, 'Sentences ticked': rows.map((q, k) => q.box.checked && k + 1).filter(Boolean).join(', '), Result: res };
+    }, 'main');
+    fill(hlBox, h('p', {}, h('b', {}, 'Question to the AI: '), e.ask), h('ol', { class: 'claims' }, rows.map(q => q.li)), h('div', { class: 'row' }, check, UI.btn('Try again', () => hunt(i))), out);
+  };
+  const hlPick = UI.select({ id: 'x7h', label: 'AI answer to check', options: CLAIMS.map((e, i) => [i, e.name]), on: v => hunt(+v) });
+  pair(0); hunt(0);
   host.append(
     h('section', { class: 'part' }, h('h3', {}, 'Next-word model'), UI.badge('real', 'A tiny language model trained in your browser on about 40 sentences written for this lab. Large models use far more data and neural networks, but the loop is the same: predict, pick, repeat.'),
       h('div', { class: 'bench' }, h('div', { class: 'controls' }, h('div', { class: 'field' }, h('label', { for: 'x7n' }, 'Text so far'), txt), temp.el, h('div', { class: 'row' }, UI.btn('Generate a sentence', gen, 'main'))), h('div', { class: 'stage' }, bars, made))),
+    h('section', { class: 'part' }, h('h3', {}, 'Weak and improved prompts, side by side'), UI.badge('simulated', 'These responses were written in advance to show what an AI model typically returns. A real model words its answer differently each time.'), h('div', { class: 'narrow' }, vsPick.el), vsBox),
     h('section', { class: 'part' }, h('h3', {}, 'Prompt lab'), seg.el, bd, h('div', { class: 'bench' }, h('div', { class: 'controls' }, h('div', { class: 'field' }, h('label', { for: 'x7p' }, 'Your prompt'), pr), h('div', { class: 'row' }, send, UI.btn('Weak prompt', () => { pr.value = "Ohm's law"; list(); }, 'chip')), h('p', { class: 'hint' }, 'Checklist (found by simple word rules, not by AI)'), ck), h('div', { class: 'stage' }, ans))),
-    h('section', { class: 'part' }, h('h3', {}, 'Prompt exercises'), exEl));
+    h('section', { class: 'part' }, h('h3', {}, 'Prompt exercises'), exEl),
+    h('section', { class: 'part' }, h('h3', {}, 'Find the hallucination'), UI.badge('simulated', 'These answers were written for this lab, with false statements added on purpose. They sound as confident as the true ones, just as in a real AI answer.'), h('p', {}, 'Tick every sentence you think is false, then check. An answer can have more than one. You may use your textbook or a trusted website.'), h('div', { class: 'narrow' }, hlPick.el), hlBox));
   show(); list(); badge(); fill(ans, h('p', {}, 'The answer will appear here.'));
   return { observe: () => last && { row: last }, missing: 'Generate a sentence or send a prompt first, then record.', destroy() { alive = false; } };
 };
+})();

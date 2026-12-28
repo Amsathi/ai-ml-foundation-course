@@ -241,10 +241,10 @@ A score of 90% is the model's own score. It does not mean the answer is right 90
     ]
   },
   {
-    id: 'generative-ai', sim: 'generative-ai', icon: 'chat', title: 'Generative AI Laboratory', level: 'Intermediate', minutes: 30,
-    summary: 'See how text is generated word by word, then practise writing prompts that work.',
-    objective: 'To understand how a language model generates text and to practise writing clear, effective prompts.',
-    outcomes: ['Explain next-word prediction and temperature', 'Write a prompt with role, task, context, format and length', 'Explain why AI answers must be checked'],
+    id: 'generative-ai', sim: 'generative-ai', icon: 'chat', title: 'Generative AI Laboratory', level: 'Intermediate', minutes: 40,
+    summary: 'See how text is generated word by word, then practise writing prompts that work and catching false answers.',
+    objective: 'To understand how a language model generates text and to practise writing clear, effective prompts and checking the answers.',
+    outcomes: ['Explain next-word prediction and temperature', 'Write a prompt with role, task, context, format and length', 'Compare the responses to a weak and an improved prompt', 'Identify hallucinations in an AI answer'],
     theory: `## Predicting the next word
 A language model writes one small piece of text at a time. It looks at the text so far, gives a probability to every possible next piece, picks one, and repeats. Large models do this with billions of learned weights. The tiny model in this lab does it by counting word pairs in about 40 sentences, so you can see every number.
 
@@ -252,18 +252,18 @@ A language model writes one small piece of text at a time. It looks at the text 
 Temperature controls how adventurous the choice is. A low temperature almost always picks the most likely word. A high temperature gives unlikely words a better chance, so the text is more varied and more likely to go wrong.
 
 ## A good prompt
-- Role: who should the AI act as? "You are a physics tutor."
-- Task: what exactly should it do? "Explain Ohm's law."
-- Context: who is it for? "For a first-year engineering student."
-- Format: how should the answer look? "In 4 bullet points."
-- Length: how long? "Under 100 words."
+A good prompt can have five parts: role, task, context, format and length. Here is one complete prompt with each part in its own colour.
+
+[[ai-prompt]]
 
 You do not need all five every time. Add what the AI could not guess.
 
 ## Always check the answer
-A language model produces text that sounds likely, not text that has been proved true. It can state wrong facts with full confidence. This is called hallucination. Check facts, never paste private information, and follow your college's rules on using AI.`,
-    steps: ['In Next-word model, type "the model" and look at the probabilities.', 'Set temperature to 0.2, generate three sentences, then try 2. Compare them.', 'In Prompt lab, send a weak prompt such as "Ohm\'s law".', 'Improve it using the checklist and send it again. Record both.', 'Complete the prompt exercises.'],
-    conclusionHint: 'How did temperature change the text? Which part of the prompt improved the answer most?',
+A language model produces text that sounds likely, not text that has been proved true. It can state wrong facts with full confidence. This is called hallucination. Common examples are wrong dates, made-up references and wrong numbers. You will look for some in the experiment.
+
+Check facts, never paste private information, and follow your college's rules on using AI.`,
+    steps: ['In Next-word model, type "the model" and look at the probabilities.', 'Set temperature to 0.2, generate three sentences, then try 2. Compare them.', 'In Weak and improved prompts, compare the two responses for each example. Choose the part that helped most and record it.', 'In Prompt lab, send a weak prompt such as "Ohm\'s law".', 'Improve it using the checklist and send it again. Record both.', 'Complete the prompt exercises.', 'In Find the hallucination, tick the false sentences in each answer, check them and record your result.'],
+    conclusionHint: 'How did temperature change the text? Which part of the prompt improved the answer most? How did you find the hallucinations?',
     quiz: [
       { q: 'How does a language model write a sentence?', o: ['It predicts the next piece of text again and again', 'It copies one full answer from a website', 'It asks a person to write each reply', 'It looks up a fixed list of sentences'], a: 0, why: 'Each new piece depends on the text so far.' },
       { q: 'You want almost the same answer every time. Which temperature suits you?', o: ['A low temperature', 'A high temperature', 'The highest possible value', 'Temperature has no effect'], a: 0, why: 'A low temperature favours the most likely choice.' },
