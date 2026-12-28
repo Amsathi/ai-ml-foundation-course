@@ -26,13 +26,13 @@
     const f = o.fmt || (v => v), out = h('output', { for: o.id }, f(o.value));
     const i = h('input', { type: 'range', id: o.id, min: o.min, max: o.max, step: o.step, oninput: () => { out.textContent = f(+i.value); o.on && o.on(+i.value); } });
     i.value = o.value;
-    const el = h('div', { class: 'field' }, h('label', { for: o.id }, o.label, ' ', out), i);
+    const el = h('div', { class: 'field' }, UI.about(h('label', { for: o.id }, o.label, ' ', out), o.label, o.about), i, o.note);
     return { el, input: i, get value() { return +i.value; }, set(v) { i.value = v; out.textContent = f(v); }, range(a, b, st) { i.min = a; i.max = b; i.step = st; } };
   };
   UI.select = o => {
     const i = h('select', { id: o.id, onchange: () => o.on && o.on(i.value) }, o.options.map(([v, t]) => h('option', { value: v }, t)));
     if (o.value != null) i.value = o.value;
-    return { el: h('div', { class: 'field' }, h('label', { for: o.id }, o.label), i), input: i, get value() { return i.value; } };
+    return { el: h('div', { class: 'field' }, UI.about(h('label', { for: o.id }, o.label), o.label, o.about), i, o.note), input: i, get value() { return i.value; } };
   };
   UI.seg = o => { // segmented choice
     const el = h('div', { class: 'seg', role: 'group', 'aria-label': o.label }); let value = o.value;
@@ -46,6 +46,11 @@
     return [h('button', { type: 'button', class: 'tip', 'aria-describedby': t.id, onclick: e => e.currentTarget.focus(), onkeydown: e => { if (e.key === 'Escape') e.currentTarget.blur(); } }, label, h('i', { 'aria-hidden': 'true' }, '?')), t];
   };
   let tips = 0;
+  UI.about = (el, name, about) => { // puts a "?" beside a setting; about = [what it does, what changing it does]
+    if (!about) return el;
+    const [b, t] = UI.tip('', [h('b', {}, 'What it does: '), about[0], h('br'), h('b', {}, 'Impact: '), about[1]]); b.setAttribute('aria-label', 'About ' + name);
+    return h('div', { class: 'about' }, el, b, t);
+  };
   UI.badge = (kind, text) => h('p', { class: 'badge ' + kind }, h('b', {}, { real: 'Real', simulated: 'Simulated', live: 'Live AI' }[kind]), ' ', text);
   UI.pct = v => (v == null ? 'n/a' : (Math.round(v * 1000) / 10) + '%');
   UI.num = (v, d = 2) => (v == null || !isFinite(v)) ? 'too large to show' : Math.abs(v) >= 1e6 ? v.toExponential(2) : String(+v.toFixed(d));
@@ -66,13 +71,15 @@
     document.body.append(d); d.showModal(); near(d, -120);
   });
 
-  // Theory markup: "## heading", "- item", blank line = paragraph.
+  // Theory markup: "## heading", "- item", "[[name]]" = a drawing from UI.FIGURES, blank line = paragraph.
+  UI.FIGURES = {}; // name -> () => element, added by the files in js/sims
   UI.prose = text => {
     const out = []; let list = null;
     String(text || '').split('\n').forEach(raw => {
       const l = raw.trim();
       if (l.startsWith('- ')) { if (!list) out.push(list = h('ul')); list.append(h('li', {}, l.slice(2))); return; }
       list = null;
+      const fig = /^\[\[([\w-]+)\]\]$/.exec(l); if (fig) { if (UI.FIGURES[fig[1]]) out.push(UI.FIGURES[fig[1]]()); return; }
       if (l.startsWith('## ')) out.push(h('h3', {}, l.slice(3)));
       else if (l) out.push(h('p', { class: /^(y =|MSE =|output =|Accuracy =)/.test(l) ? 'formula' : null }, l));
     });
