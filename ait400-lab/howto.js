@@ -80,12 +80,84 @@ const HOW = {
   }
 };
 
+// why each step is needed, and what the student learns from it. No answers to the questions of the experiment here.
+const WS = ['Launches from different exercises must not mix. A model learns from everything in its dataset, also from data that does not belong there.', 'How to keep a dataset clean and give it a clear name.'];
+const PAPER = ['The worksheet is the record of your work. A result that is not written down cannot be checked or repeated by others.', 'How to document an experiment: the data, the models, the results and the conclusion.'];
+const WHY = {
+  1: {
+    parts: ['You must know the parts of a machine before you operate it, above all the ones that stop it.', 'The name and the job of the main parts, and how the machine is stopped and made ready again.'],
+    table: ['Before you use AI, you must know what goes in, what comes out and which kind of problem it is. This decides which data and which model you need.', 'To tell classification, regression and anomaly detection apart on a real machine.'],
+    ws: WS,
+    l1: ['A model learns from examples. This first launch gives it an example of a tower that stands.', 'The full launch routine, from placing the pieces to saving the result, and how one launch becomes one line of data.'],
+    l2: ['A model that has seen only successes cannot know what a fall is. It needs an example of both results.', 'How acceleration affects a tower, and why failures are useful data too.'],
+    ml: ['The two launches are only data. In training, the model looks for a rule that links the settings to the result.', 'How to train a machine learning model, and what the base model, the test set and the scores are.'],
+    try: ['High scores do not prove that a model is useful. You find out by asking it about cases it has not seen.', 'How to test a model with new values, and how to notice where its knowledge ends.'],
+    dl: ['The same data can give different predictions with another type of model. You see this only when you compare them.', 'How a random forest and a neural network behave between two known points.'],
+    quiz: ['Seeing a result is not the same as understanding it. Here you find the reasons behind what you saw.', 'To judge critically whether a model can be trusted, and to explain why.'], sheet: PAPER
+  },
+  2: {
+    weigh: ['AI is not always the best solution. A programmed camera can be simpler and cheaper for some jobs.', 'The strengths and limits of both solutions, so that you can choose with reasons.'],
+    vision: ['A model can only be as good as the picture it gets. Every part of the vision system affects that picture.', 'What the camera, the light, the shields and the backplate do, and what the model has to decide.'],
+    ws: WS,
+    three: ['The model starts without any knowledge of the pieces. It needs photos with the correct name of every piece at each level.', 'What a labelled dataset is, and why careful labels and variety matter.'],
+    first: ['You need a first result to compare with. It shows how far three photos can take you.', 'How to train an image model from scratch, and to check it on towers it has never seen.'],
+    more: ['Photos cost time. In a factory you must know when you have enough of them.', 'How the score grows with more data, and why the gain gets smaller each time.'],
+    rule: ['To judge AI fairly, you must compare it with the classic solution on the same towers.', 'How a camera is programmed with limits, and which pieces are difficult for fixed rules.'],
+    plate: ['In a factory the surroundings change. You must know what happens to a good model then.', 'How strongly a model depends on the conditions in which its photos were taken.'],
+    again: ['A model that fails in new conditions can be repaired with data from those conditions.', 'How to extend a dataset, and why a changing background needs more photos than a plain one.'],
+    quiz: ['Now you connect your results: photos, scores, limits and backgrounds.', 'To give reasons for choosing AI or a programmed camera for an inspection job.'], sheet: PAPER
+  },
+  3: {
+    frame: ['A model may only use what is known before the launch. If it gets anything from after the launch, its predictions are worthless in practice.', 'To separate inputs from the result, and to describe a problem in terms of data.'],
+    ws: WS,
+    four: ['If only the acceleration changes, you can be sure that it causes the different result. Launches near the limit tell the model most.', 'To plan an experiment: change one thing at a time and close in on the limit.'],
+    packs: ['Four launches of one tower are too few. The model must see many towers, with enough stands and falls.', 'To check a dataset for balance and gaps before training.'],
+    both: ['You train two types of model on the same launches, so that the comparison is fair. The test launches are kept apart to measure them honestly.', 'Why data is split into training and test, and how to train an ML and a DL model.'],
+    cut: ['The model gives a chance, not a decision. Somebody must decide which chance is safe enough, and this depends on the cost of a mistake.', 'To read the confusion matrix, precision, recall and the ROC curve, and to use them to choose a threshold.'],
+    use: ['Scores come from old launches. The real test is a decision about a tower that nobody has launched yet.', 'To use a prediction and a threshold for a real decision, and to compare it with what happens.'],
+    quiz: ['The best metric depends on the situation. Here you practise this choice for different products.', 'To choose a model and a metric, and to defend your choice.'], sheet: PAPER
+  },
+  4: {
+    frame: ['In NOCODE_03 the model answered "stands" or "falls". Now it must give a number, so it needs a different kind of example.', 'To recognise a regression problem, and to think about which launches teach the model the right thing.'],
+    ws: WS,
+    find: ['The model must learn the best acceleration, but nobody can measure it directly. You have to close in on it, launch by launch.', 'To find a limit in few launches by halving the gap, and to see how much work one good example costs.'],
+    packs: ['One tower gives one example. To predict new towers, the model needs the best acceleration of many different ones.', 'The difference between a large amount of data and a large amount of useful data.'],
+    both: ['You compare two types of model on the same towers and see how far their predictions are from the real values.', 'To read a graph of predictions, and to measure an error with MAE, RMSE and R².'],
+    use: ['An average error on paper becomes a standing or a fallen tower on the machine. Here you see what the error means.', 'To use a predicted value in production, and to think about a safety margin.'],
+    quiz: ['Each error measure tells you something different. You must know which one fits the situation.', 'To choose an error measure and to justify a safety margin.'], sheet: PAPER
+  },
+  5: {
+    frame: ['Before you trust an inspection model, you must know what it sees, what it decides and what it cannot know.', 'To describe an inspection task, and to notice the limits of the information a model gets.'],
+    ws: WS,
+    three: ['An inspection model must be right in easy and in difficult cases. The shift in pixels lets you check its decisions.', 'To compare the decision of a model with a measurement, and to correct wrong labels.'],
+    check: ['You can only notice that a model gets worse if you know how good it was at the start.', 'To measure a reference on launches that the model has never seen.'],
+    drift: ['Lamps age and suppliers change. A model does not tell you that it no longer understands its photos.', 'To find out with a measurement which change harms a model, and how much.'],
+    collect: ['The old photos do not show the new situation. The model can only learn it from new photos.', 'To collect data in the conditions in which the model will work.'],
+    both: ['You can continue the training of the old model or begin again. Both cost time, so you compare them on the same photos.', 'What retraining is, and how it differs from training from scratch.'],
+    cycle: ['You have done every stage once, but in a factory they come back again and again.', 'The complete life cycle of an AI model, from the problem to its replacement.'],
+    quiz: ['A model needs maintenance, like a machine. Here you prepare for that.', 'To write a simple maintenance plan for an AI model.'], sheet: PAPER
+  },
+  6: {
+    frame: ['This model works differently from the others: it does not predict a result, it notices that something is unusual.', 'To describe an anomaly detection problem, and how it differs from classification.'],
+    ws: WS,
+    two: ['To recognise a fault, you must first know how the healthy machine moves. These launches are your reference.', 'To record reference data under fixed conditions.'],
+    graphs: ['The model works with these signals. If you can read them, you can check what it says.', 'To read force, speed and position graphs, and to connect them with the movement.'],
+    brake: ['A real fault is rare and expensive. The brake imitates a worn actuator safely.', 'How wear shows in the signals, although the settings are the same.'],
+    typ: ['The model must learn what is normal, so the launches with the fault are left out.', 'To choose the training data of an anomaly detection model.'],
+    slow: ['A machine does not always run in the same way. A good model must not raise an alarm at every unusual but healthy movement.', 'What a false alarm is, and how new normal data can prevent it.'],
+    bad: ['Wrong labels happen in real factories. Here you make the mistake on purpose, to see its effect safely.', 'How labels decide what a model takes for normal.'],
+    grid: ['All models get the same three launches. Only then can you see what the choice of data did to each one.', 'To compare models fairly, and to recognise both false alarms and missed faults.'],
+    quiz: ['Predictive maintenance only helps if people trust the warnings for good reasons.', 'To choose a model for predictive maintenance, and to decide when to train it again.'], sheet: PAPER
+  }
+};
+
 const howFor = s => HOW[N][s.id];
 const howList = q => `<ol>${q.do.map(x => `<li>${B(x)}</li>`).join('')}</ol><p><b class="good">Done when</b> ${B(q.done)}</p>`;
+const whyBox = s => { const w = WHY[N][s.id]; return w ? `<dl class="why"><div><dt>Why this step</dt><dd>${w[0]}</dd></div><div><dt>What you learn</dt><dd>${w[1]}</dd></div></dl>` : ''; };
 // the learner's choice to keep the instructions open or closed is remembered for all experiments
 const keepHow = (k, v) => { try { if (v === undefined) return localStorage.getItem('ait400-how-' + k); localStorage.setItem('ait400-how-' + k, v); } catch { } };
-const howBox = (s, last) => { const q = howFor(s); return q ? `<details class="howto" data-how="guide" ${keepHow('guide') === '0' ? '' : 'open'}><summary>How to complete this step</summary>${howList(q)}${last || s.ok() ? '' : `<p class="note">${B(NEXT)}</p>`}</details>` : ''; };
-const howAll = () => `<details class="howto all" data-how="all" ${m.howAll ? 'open' : ''}><summary>Instructions for all ${steps().length} steps</summary>${steps().map((s, i) => `<h3>Step ${i + 1}: ${s.t}</h3>${howList(howFor(s))}`).join('')}</details>`;
-const howBar = s => keepHow('bar') === '1' ? `<div class="howbar" tabindex="0" role="region" aria-label="How to complete this step">${howList(howFor(s))}</div>` : '';
+const howBox = (s, last) => { const q = howFor(s); return q ? `${whyBox(s)}<details class="howto" data-how="guide" ${keepHow('guide') === '0' ? '' : 'open'}><summary>How to complete this step</summary>${howList(q)}${last || s.ok() ? '' : `<p class="note">${B(NEXT)}</p>`}</details>` : ''; };
+const howAll = () => `<details class="howto all" data-how="all" ${m.howAll ? 'open' : ''}><summary>Reasons and instructions for all ${steps().length} steps</summary>${steps().map((s, i) => `<h3>Step ${i + 1}: ${s.t}</h3>${whyBox(s)}${howList(howFor(s))}`).join('')}</details>`;
+const howBar = s => keepHow('bar') === '1' ? `<div class="howbar" tabindex="0" role="region" aria-label="How to complete this step">${howList(howFor(s))}${whyBox(s)}</div>` : '';
 document.addEventListener('toggle', e => { const k = e.target.dataset?.how; if (k === 'guide') keepHow('guide', e.target.open ? 1 : 0); else if (k === 'all') m.howAll = e.target.open; }, true);
 $('panel').addEventListener('click', e => { if (e.target.closest('#howTo')) { keepHow('bar', keepHow('bar') === '1' ? 0 : 1); draw(); } });
