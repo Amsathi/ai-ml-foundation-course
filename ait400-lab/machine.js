@@ -412,6 +412,14 @@ function createMachine(canvas, onPick) {
   };
   M.popPiece = () => { const m = tower.pop(); if (m) { m.removeFromParent(); parts.tower = parts.tower.filter(o => o !== m); dirty = true; } };
   M.clearTower = () => { while (tower.length) M.popPiece(); };
+  // the fallen pieces are lifted out of the work area and go back to their places in the tray; the movement goes on whatever happens at the machine
+  M.collect = (wait = 0) => {
+    const list = tower.splice(0); parts.tower = (parts.tower || []).filter(o => !list.includes(o));
+    list.forEach((m, i) => {
+      scene.attach(m); m.traverse(o => o.userData.pick = null); const from = m.position.clone(), turn = m.quaternion.clone(), flat = new T.Quaternion(), to = tray.localToWorld(new T.Vector3(-.178 + 'BbMmPp'.indexOf(m.userData.code) * .071, .004 + PIECE_H / 2, 0)), t0 = wait + i * .22, len = 1.1;
+      camTween(t0 + len, (_, t) => { const k = Math.min(1, Math.max(0, (t - t0) / len)), e = ease(k); m.position.lerpVectors(from, to, e); m.position.y += .20 * Math.sin(k * Math.PI); m.quaternion.slerpQuaternions(turn, flat, e); }).then(() => { m.removeFromParent(); dirty = true; });
+    });
+  };
   M.setTower = codes => { M.clearTower(); for (const c of codes) { const m = makePiece(c); m.position.set(0, rest(tower.length), 0); tower.push(m); local(m); tag(m, 'tower'); } dirty = true; };
   M.grip = async open => { const to = open ? JAW_OPEN : .024; await slide(.35, jaw, to, setJaws); jaw = to; };
 

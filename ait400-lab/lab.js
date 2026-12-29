@@ -43,6 +43,7 @@ const blocked = need => m.busy && !m.cut ? ['Wait for the machine to finish.'] :
   : m.door ? ['The door is open, so the machine cannot move.', 'shut', 'Close the door'] : !m.ready ? [`The ${m.why || 'door or E-stop'} was used, so the machine is waiting for a reset.`, 'fReset', 'Press Reset']
   : need === 'photo' && !m.home ? ['The gripper is still at the end.', 'fHome', 'Return the actuators']
   : need === 'launch' && !same(m.virt, m.tower) ? ['These pieces are not the tower on the machine.', 'wreal', 'Use the real tower'] : null;
+const fell = () => m.fallen && !m.busy && !m.cut ? '<div class="fix"><span>Fallen pieces are lying in the work area.</span><button id="collect2">Collect the pieces</button></div>' : '';
 const fixer = b => b ? `<div class="fix" role="status"><span>${b[0]}</span>${b[1] ? `<button id="${b[1]}" class="go">${b[2]}</button>` : ''}</div>` : '';
 function halt() {
   m.ready = false; m.why = ''; M.lamp('reset', true); M.lamp('start', false);
@@ -56,6 +57,13 @@ const ops = {
     draw();
   },
   estop() { m.estop = !m.estop; M.estop(m.estop); if (m.estop) halt(); m.said = m.estop && m.cut ? 'Movement stopped. Release the emergency stop, then press Reset.' : ''; draw(); },
+  // after a fall: opens the door if it is closed, then the pieces go back to the tray. The launch itself can still be checked and saved.
+  collect() {
+    if (!m.fallen) return; if (m.busy || m.cut) return say(m.cut ? locked() || 'Press Reset first.' : 'Wait for the machine to finish.');
+    const shut = !m.door; if (shut) ops.door(); else M.view('work'); M.collect(shut ? .7 : 0); m.fallen = false;
+    if (m.phase) m.picked = true; else m.tower = [];
+    say(m.phase ? 'Pieces collected. Now close the door, press Reset and finish this launch.' : 'Pieces collected. Place the next tower.');
+  },
   async brake() { // lift the knob and turn it; the unit must then be reset (Practice Manual, NOCODE_06, question 3)
     if (N !== 6) return say('The brake is used in NOCODE_06, with your trainer.'); if (m.busy) return say(locked());
     m.brake = !m.brake; m.said = ''; halt(); m.why = 'brake'; M.brake(m.brake); draw();
@@ -63,7 +71,7 @@ const ops = {
   async reset() {
     if (m.estop || m.door) return say(locked()); M.press('reset'); if (m.ready) return draw();
     m.ready = true; M.lamp('reset', false); M.lamp('start', true); m.said = '';
-    if (m.cut) { m.cut = false; toPhase(0); await act('Returning', () => M.abort(m.tower)); m.home = true; M.touch(true); say('That launch was stopped, so it was not saved. Start again with a new photo.'); }
+    if (m.cut) { m.cut = m.fallen = false; if (m.picked) m.tower = []; m.picked = false; toPhase(0); await act('Returning', () => M.abort(m.tower)); m.home = true; M.touch(true); say('That launch was stopped, so it was not saved. Start again with a new photo.'); }
     draw();
   }
 };
@@ -98,7 +106,7 @@ const L = {
     await act('Launching', async () => { await Promise.all([M.view('work'), M.touch(false)]); await M.launch(m.run, m.tower); }); m.fallen = !!m.run.fail;
     await act('Taking the final photo', async () => { const q = await M.photo(S.seed++); m.photo1 = q.url; m.feat1 = q.feat; }); m.done = true; save(); draw(); M.touch(true);
   },
-  async replay() { const why = locked(); if (why) return say(why); await act('Slow-motion replay', async () => { await Promise.all([M.view('tower'), M.touch(false)]); await M.replay(m.run, m.tower, .12); }); M.view('work'); M.touch(true); },
+  async replay() { const why = locked(); if (why) return say(why); await act('Slow-motion replay', async () => { await Promise.all([M.view('tower'), M.touch(false)]); await M.replay(m.run, m.tower, .12); if (m.picked) M.clearTower(); }); M.view('work'); M.touch(true); },
   validate() {
     m.val = { pieces: [...m.run.valid], ok: m.run.success, anomaly: false, pic: 1 };
     if (N === 5) { m.val.pieces = inspect(model(m.fi, 'fi'), m.feat1, m.tower.length); m.val.ai = [...m.val.pieces]; m.val.ok = m.val.pieces.every(Boolean); }
@@ -113,6 +121,7 @@ const L = {
     const r = m.run, w = space(), k = Math.max(1, Math.ceil(r.t.length / 90)), pick = (a, d) => a.filter((_, i) => i % k === 0 || i === a.length - 1).map(v => +v.toFixed(d));
     w.runs.push({ id: S.next++, at: Date.now(), tower: [...m.tower], ...{ speed: m.cfg.speed, acc: m.cfg.acc, dec: m.cfg.dec }, success: m.val.ok, pieces: m.val.pieces, truth: r.success, px: r.px, anomaly: m.val.anomaly, how: m.how, T: r.T, ...(m.brake ? { brake: 1 } : {}), ...(m.said0 ? { rp: m.said0 } : {}), ...(m.ap !== 'factory' ? { ap: { m: model(m.ap, 'ap').name, a: m.sugg } } : {}), ...(N === 5 ? { ai: m.val.ai, fi: model(m.fi, 'fi').name, feat1: m.feat1 } : {}), ...(N === 2 ? { feat0: m.feat0, tr: model(m.tr, 'tr').name, read: m.pred.ai } : {}), ...(N === 2 || N === 5 ? { env: { ...S.env } } : {}), trace: { t: pick(r.t, 3), f: pick(r.f, 2), v: pick(r.v, 0), x: pick(r.x, 1) }, photo0: m.photo0, photo1: m.photo1 });
     if (N === 6) w.runs[w.runs.length - 1].ad = oddNow(w.runs[w.runs.length - 1]);
+    if (m.picked) m.tower = []; m.picked = false;
     m.touched = true; toPhase(0); say(`Launch saved in "${w.name}".` + (m.fallen ? ' Open the door to collect the fallen pieces.' : '')); save();
   },
   cancel() { if (m.busy || !m.home) return; toPhase(0); }
@@ -160,7 +169,7 @@ const PHASES = [
       ${brakeBox()}${fixer(stop)}<div class="row">${stop ? '' : '<button id="launch" class="go">Launch</button>'}<button id="cancel">Cancel launch</button></div>
       <details ${m.whatif ? 'open' : ''} id="wi"><summary>Test the model on another tower</summary><p>Change the levels to see what the model would say. The machine does not move.</p><div class="levels">${m.virt.map((c, i) => `<label for="wl${i}"><span>Level ${i + 1}</span><select id="wl${i}" data-lv="${i}">${pieceOpts(c)}</select></label>`).reverse().join('')}</div><div class="row"><button id="wadd" ${m.virt.length > 4 ? 'disabled' : ''}>Add a level</button><button id="wdel" ${m.virt.length < 2 ? 'disabled' : ''}>Remove a level</button></div></details></section></div>`;
   },
-  () => m.done ? `<h3>Movement completed in ${m.run.T.toFixed(2)} s</h3><p>${m.run.fail ? 'Pieces fell during the move.' : 'The tower is still standing.'} Watch it again in slow motion, or check the final photo.</p><div class="row"><button id="validate" class="go" ${m.busy ? 'disabled' : ''}>Validate</button><button id="replay" ${m.busy ? 'disabled' : ''}>Slow-motion replay</button></div>${m.busy ? '' : fixer(blocked())}`
+  () => m.done ? `<h3>Movement completed in ${m.run.T.toFixed(2)} s</h3><p>${m.run.fail ? 'Pieces fell during the move.' : 'The tower is still standing.'} Watch it again in slow motion, or check the final photo.</p><div class="row"><button id="validate" class="go" ${m.busy ? 'disabled' : ''}>Validate</button><button id="replay" ${m.busy ? 'disabled' : ''}>Slow-motion replay</button></div>${m.busy ? '' : fixer(blocked()) + fell()}`
     : `<h3>${esc(m.busy || 'Stopped')}</h3><p>Watch the tower on the machine. If something looks wrong, press the emergency stop.</p>${m.cut ? fixer(blocked()) : ''}`,
   () => {
     const v = m.val, n = m.tower.length;
@@ -169,7 +178,7 @@ const PHASES = [
       ${m.tower.map((c, i) => `<label class="check" for="pv${i}"><input type="checkbox" id="pv${i}" data-pv="${i}" ${v.pieces[i] ? 'checked' : ''}>Level ${i + 1} valid${v.ai && v.ai[i] !== m.run.valid[i] ? ' <span class="warn">model misread</span>' : ''}</label>`).reverse().join('')}
       <label class="check strong" for="ok"><input type="checkbox" id="ok" ${v.ok ? 'checked' : ''}>Successful launch</label>
       <label class="check" for="an"><input type="checkbox" id="an" ${v.anomaly ? 'checked' : ''}>Anomalous launch</label>${N === 6 ? oddBox() : '<p class="note">The brake is off, so this is a normal launch.</p>'}</div></div></section>
-      <section><h3>Return the actuators</h3>${m.home ? `<p class="good">Returned with grippers ${m.how}.</p>` : `<div class="row"><button id="ropen">With grippers open</button><button id="rclosed">With grippers closed</button></div>${fixer(blocked())}<p class="note">Open is quicker, but only when every piece moved less than 50 px. Closed is the safe choice after a fall.</p>`}
+      <section><h3>Return the actuators</h3>${m.home ? `<p class="good">Returned with grippers ${m.how}.</p>` : `<div class="row"><button id="ropen">With grippers open</button><button id="rclosed">With grippers closed</button></div>${fixer(blocked())}<p class="note">Open is quicker, but only when every piece moved less than 50 px. Closed is the safe choice after a fall.</p>`}${fell()}
       <div class="row"><button id="savel" class="go" ${m.home && !m.busy ? '' : 'disabled'}>Save launch</button>${m.home ? '' : '<span class="note">Return the actuators first.</span>'}</div></section></div>`;
   }
 ];
@@ -234,6 +243,7 @@ function paint() {
   drawing = 0; if (held) { owed = true; return; } const [t, c] = status(), keep = document.activeElement?.id, top = $('panel').scrollTop;
   $('state').className = c; $('state').textContent = t;
   $('bDoor').textContent = m.door ? 'Close door' : 'Open door'; $('bStop').textContent = m.estop ? 'Release E-stop' : 'E-stop'; $('bReset').className = !m.ready && !m.door && !m.estop ? 'hot' : '';
+  $('bCol').hidden = !m.fallen || !!m.busy || !!m.cut;
   $('tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" aria-pressed="${k === S.tab}">${v[0]}</button>`).join('');
   $('said').hidden = !m.said; $('said').textContent = m.said;
   $('body').innerHTML = (TABS[S.tab] || TABS.launcher)[1]();
@@ -254,7 +264,7 @@ const noted = () => { if (m.rp !== 'factory' && m.phase === 1) { const c = m.cfg
 
 const CLICK = {
   photo: L.photo, predict: L.predict, launch: L.launch, cancel: L.cancel, validate: L.validate, replay: L.replay, savel: L.save, ropen: () => L.back(true), rclosed: () => L.back(false),
-  fEstop: ops.estop, fReset: ops.reset, fHome: () => L.back(false), collect() { m.fallen = false; m.tower = []; M.clearTower(); say('Pieces collected. Place the next tower.'); }, pop() { m.tower.pop(); M.popPiece(); toPhase(0); }, shut: ops.door, opend: ops.door,
+  fEstop: ops.estop, fReset: ops.reset, fHome: () => L.back(false), collect: ops.collect, collect2: ops.collect, pop() { m.tower.pop(); M.popPiece(); toPhase(0); }, shut: ops.door, opend: ops.door,
   brk: ops.brake, all() { m.all = !m.all; draw(); }, reodd() { const r = space().runs.find(x => x.id === m.open); r.anomaly = !r.anomaly; save(); draw(); }, // the label decides whether the launch is used for training
   flip() { m.val.pic ^= 1; draw(); }, wadd() { m.virt.push('P'); m.whatif = true; draw(); noted(); }, wdel() { m.virt.pop(); draw(); noted(); }, wreal() { m.virt = [...m.tower]; draw(); },
   relabel() { const r = space().runs.find(x => x.id === m.open); r.success = !r.success; save(); draw(); }, del() { const w = space(); w.runs = w.runs.filter(x => x.id !== m.open); m.open = null; save(); draw(); },
@@ -266,7 +276,7 @@ const stored = (n, o) => { try { o ||= JSON.parse(localStorage.getItem(keyOf(n))
 function enter(n) {
   if (n === N) return true; if (m.busy || m.cut) { say(m.cut ? 'Put the machine right first, then change the experiment.' : 'Wait for the machine to finish.'); return false; }
   save(); N = n; S = stored(n); if (m.brake) M.brake(false); M.clearTower(); if (!m.home) M.returnHome(false); if (m.door) M.door(false); if (m.estop) M.estop(false);
-  Object.assign(m, { tower: [], fallen: false, door: false, estop: false, ready: true, home: true, brake: false, why: '', cfg: { speed: 1100, acc: 1000, dec: 1000, link: true }, touched: false, rp: 'factory', ap: 'factory', tr: 'factory', fi: 'factory', ad: 'factory', open: null, vs: null, step: undefined, trained: null, said: '', all: false, sure: 0, man: undefined, sort: null, filt: null, sieve: false, pick: [], rub: 0, edit: false });
+  Object.assign(m, { tower: [], fallen: false, picked: false, door: false, estop: false, ready: true, home: true, brake: false, why: '', cfg: { speed: 1100, acc: 1000, dec: 1000, link: true }, touched: false, rp: 'factory', ap: 'factory', tr: 'factory', fi: 'factory', ad: 'factory', open: null, vs: null, step: undefined, trained: null, said: '', all: false, sure: 0, man: undefined, sort: null, filt: null, sieve: false, pick: [], rub: 0, edit: false });
   M.lamp('reset', false); M.lamp('start', true); M.env(S.env); S.tab = 'guide'; try { history.replaceState(null, '', '#nocode-0' + n); } catch { } EXP().open?.(); toPhase(0); M.view('work'); requestAnimationFrame(() => $('panel').scrollTop = 0); return true;
 }
 function boot(old) {
@@ -275,6 +285,7 @@ function boot(old) {
   M = createMachine($('c'), id => {
     if (id === 'screen' && !M.isTouch() && !docked.matches) { M.touch(true); if (S.tab === 'guide') picked(id); return; }
     if (id.startsWith('piece:')) return S.tab === 'launcher' && !m.phase ? addPiece(id[6]) : picked('tray');
+    if (id === 'tower' && m.fallen && S.tab !== 'guide') return ops.collect(); // a fallen piece can be selected on the machine
     if (S.tab === 'guide') return picked(id); // while exploring, parts are named, not operated
     if (id === 'door') ops.door(); else if (id === 'estop') ops.estop(); else if (id === 'reset') ops.reset(); else if (id === 'brake' && N === 6) ops.brake(); picked(id);
   });
@@ -299,7 +310,7 @@ function boot(old) {
   docked.addEventListener('change', dock);
   M.onFrame = () => { const w = m.pin && M.where(m.pin === 'tray' ? 'piece:M' : m.pin); $('pin').hidden = !w || !w.on; if (w) { const v = w.v; $('pin').style.left = Math.min(v.x + v.w - 75, Math.max(v.x + 75, w.x)) + 'px'; $('pin').style.top = Math.max(v.y + 76, Math.min(v.y + v.h, w.y)) + 'px'; } };
   $('c').onkeydown = e => { const k = { ArrowLeft: () => M.turn(-.15), ArrowRight: () => M.turn(.15), '+': () => M.zoom(.88), '-': () => M.zoom(1.14) }[e.key]; if (k) { e.preventDefault(); k(); } };
-  $('bDoor').onclick = ops.door; $('bStop').onclick = ops.estop; $('bReset').onclick = ops.reset;
+  $('bDoor').onclick = ops.door; $('bStop').onclick = ops.estop; $('bReset').onclick = ops.reset; $('bCol').onclick = ops.collect;
   $('tabs').onclick = e => { const t = e.target.dataset.tab; if (t) go(t); };
   P.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
