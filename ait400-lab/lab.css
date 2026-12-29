@@ -119,3 +119,8 @@ header{background:#fff;color:#400063;border-bottom:4px solid #fec901}header p{co
 .acts{display:flex;gap:4px;justify-content:flex-end}.acts button{min-height:36px;min-width:34px;padding:4px 6px}
 #detail{scroll-margin-top:calc(46svh + 60px)}
 @media(max-width:860px){.runs{min-width:760px}.sum>div{padding:0 10px 0 0}.sum>.cnt{border:0}.sum>#man{margin-left:0}}
+/* ---- instructions for every step (howto.js) */
+.howto{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:0 14px;margin:8px 0 14px}.howto summary{font-size:17px;padding:8px 0;min-height:42px}.howto[open]{padding-bottom:6px}
+.howto ol,.howbar ol{margin:2px 0 8px;padding-left:24px}.howto li,.howbar li{margin:5px 0}.howto:not(.all)[open]~ol.how{display:none}/* the short list is not shown twice */
+.howto.all{margin-top:26px}.howto.all h3{margin-top:16px}
+#hint{flex-wrap:wrap}#hint .two{display:flex;gap:6px}#hint .howbar{flex-basis:100%;max-height:190px;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:4px 12px;margin-bottom:6px}

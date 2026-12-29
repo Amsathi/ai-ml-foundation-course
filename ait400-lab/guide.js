@@ -99,14 +99,14 @@ TABS.guide = ['Guide', () => {
   const STEPS = steps(), f = first(), i = m.step ??= f, s = STEPS[i], n = STEPS.filter(x => x.ok()).length;
   return `<p class="kick">NOCODE_0${N}, ${EXP().time}. ${n} of ${STEPS.length} steps done</p><div class="prog" style="--n:${STEPS.length}">${STEPS.map((x, j) => `<button data-step="${j}" class="${x.ok() ? 'done' : ''}" ${j === i ? 'aria-current="step"' : ''} ${j > f ? 'disabled' : ''} aria-label="Step ${j + 1}: ${x.t}${x.ok() ? ', done' : ''}">${j + 1}</button>`).join('')}</div>
   ${i === 0 ? `<p>${EXP().intro}</p>` : ''}
-  <h2>${s.t}</h2>${s.h()}${s.ok() && i < STEPS.length - 1 ? `<p class="good">Step done.</p><button class="go" data-step="${i + 1}">Next: ${STEPS[i + 1].t}</button>` : ''}
-  ${i === 0 ? '<p class="note">Sizes, weights and friction are assumed values, because the hardware manual is not available yet. They are set so that the runs in the SMC Practice Manual come out the same way. Practise here, then do the safety check-out before you use the real machine. Your work is kept in this browser only.</p>' : ''}`;
+  <h2>${s.t}</h2>${howBox(s, i === STEPS.length - 1)}${s.h()}${s.ok() && i < STEPS.length - 1 ? `<p class="good">Step done.</p><button class="go" data-step="${i + 1}">Next: ${STEPS[i + 1].t}</button>` : ''}
+  ${i === 0 ? '<p class="note">Sizes, weights and friction are assumed values, because the hardware manual is not available yet. They are set so that the runs in the SMC Practice Manual come out the same way. Practise here, then do the safety check-out before you use the real machine. Your work is kept in this browser only.</p>' : ''}${howAll()}`;
 }];
 // a one-line reminder of the current step above the other modules
 AFTER.push(() => {
   if (S.tab !== 'guide') unpin();
   const STEPS = steps(), s = STEPS[first()], h = $('hint');
-  h.hidden = S.tab === 'guide'; if (S.tab !== 'guide') { h.innerHTML = `<span><b>Step ${first() + 1} of ${STEPS.length}:</b> ${s.t}</span><button data-step="${first()}" data-goto="guide">Show steps</button>`; }
+  h.hidden = S.tab === 'guide'; if (S.tab !== 'guide') { const was = h.querySelector('.howbar')?.scrollTop, same = h.dataset.at === N + s.id; h.dataset.at = N + s.id; h.innerHTML = `<span><b>Step ${first() + 1} of ${STEPS.length}:</b> ${s.t}</span><span class="two"><button id="howTo" aria-expanded="${keepHow('bar') === '1'}">${keepHow('bar') === '1' ? 'Hide the instructions' : 'How to do it'}</button><button data-step="${first()}" data-goto="guide">Show steps</button></span>${howBar(s)}`; if (was && same) h.querySelector('.howbar')?.scrollTo(0, was); }
 });
 $('panel').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
