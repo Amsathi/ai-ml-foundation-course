@@ -204,5 +204,6 @@ document.getElementById('gdStep').onclick=()=>{if(Math.abs(gw-3)>8)return;const 
 function greset(){gw=-1;gn=0;gt.innerHTML='';gdraw();}document.getElementById('gdReset').onclick=greset;document.getElementById('gdLr').onchange=greset;greset();
 const pgs=[...document.querySelectorAll('.pg')],po=document.getElementById('pgOut');pgs.forEach(c=>c.onchange=()=>{const n=pgs.filter(x=>x.checked).length;po.className='fbk show r';po.innerHTML=n===pgs.length?'<b>Done!</b> You just watched a neural network learn.':'<b>'+n+' of '+pgs.length+'</b> steps done.';});
 </script>
+<!-- more:course --><script src="../assets/config.js"></script><script src="../assets/course.js"></script><!-- /more -->
 </body>
 </html>

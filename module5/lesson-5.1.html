@@ -203,5 +203,6 @@ const s=x1*w1+x2*w2+b,r=Math.max(0,s),g=1/(1+Math.exp(-s));document.getElementBy
 document.getElementById('nNote').innerHTML=s<0?'The sum is negative, so <b>ReLU outputs 0</b>: the neuron stays quiet.':'Sigmoid says about <b>'+Math.round(g*100)+'% chance of a problem</b>.';}
 ['nx1','nx2','nw1','nw2','nb'].forEach(i=>document.getElementById(i).addEventListener('input',neu));neu();
 </script>
+<!-- more:course --><script src="../assets/config.js"></script><script src="../assets/course.js"></script><!-- /more -->
 </body>
 </html>
