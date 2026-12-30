@@ -1,204 +1,204 @@
 1
-00:00:00,300 --> 00:00:01,341
+00:00:00,300 --> 00:00:01,403
 Hello students!
 
 2
-00:00:01,721 --> 00:00:06,684
+00:00:01,823 --> 00:00:06,625
 Now for the plot twists. Let's learn the limits of GenAI,
 
 3
-00:00:06,684 --> 00:00:08,464
+00:00:06,625 --> 00:00:08,873
 and how to use it responsibly.
 
 4
-00:00:09,564 --> 00:00:15,042
+00:00:09,973 --> 00:00:15,715
 GenAI can hallucinate. That means it can be confident, and wrong.
 
 5
-00:00:15,422 --> 00:00:20,891
+00:00:16,095 --> 00:00:21,620
 Because an LLM predicts likely-sounding text rather than looking facts up, it can:
 
 6
-00:00:21,271 --> 00:00:24,216
+00:00:22,000 --> 00:00:25,106
 invent an I S code clause or a standard number;
 
 7
-00:00:24,596 --> 00:00:27,186
+00:00:25,486 --> 00:00:28,230
 cite research papers that don't exist;
 
 8
-00:00:27,566 --> 00:00:29,573
+00:00:28,610 --> 00:00:30,734
 slip up in long calculations;
 
 9
-00:00:29,953 --> 00:00:32,059
+00:00:31,114 --> 00:00:33,347
 and state old values as current.
 
 10
-00:00:32,439 --> 00:00:35,995
+00:00:33,727 --> 00:00:37,450
 Remember the 2023 case where lawyers were fined
 
 11
-00:00:35,995 --> 00:00:38,483
+00:00:37,450 --> 00:00:40,550
 for submitting AI-invented court cases?
 
 12
-00:00:38,483 --> 00:00:40,791
+00:00:40,550 --> 00:00:42,638
 Don't be that person!
 
 13
-00:00:41,891 --> 00:00:43,951
+00:00:43,738 --> 00:00:45,930
 So, follow the fact-check rule.
 
 14
-00:00:44,331 --> 00:00:48,889
+00:00:46,310 --> 00:00:51,056
 For numbers, standards, safety limits, formulas and references,
 
 15
-00:00:48,889 --> 00:00:52,951
+00:00:51,056 --> 00:00:55,318
 verify with the original source: the standard, your textbook,
 
 16
-00:00:52,951 --> 00:00:55,038
+00:00:55,318 --> 00:00:57,485
 a datasheet or your faculty.
 
 17
-00:00:55,418 --> 00:00:58,727
+00:00:57,865 --> 00:01:01,344
 For calculations, redo them, or run the code.
 
 18
-00:00:59,827 --> 00:01:04,791
+00:01:02,444 --> 00:01:07,362
 Next, bias. GenAI learned from human writing,
 
 19
-00:01:04,791 --> 00:01:09,620
+00:01:07,362 --> 00:01:12,973
 so it can repeat human stereotypes, like assuming every engineer is a man.
 
 20
-00:01:10,000 --> 00:01:11,786
+00:01:13,353 --> 00:01:15,247
 Notice it, and correct it.
 
 21
-00:01:12,166 --> 00:01:18,093
+00:01:15,627 --> 00:01:21,824
 And privacy. Never paste passwords, Aadhaar, bank or personal details.
 
 22
-00:01:18,473 --> 00:01:23,708
+00:01:22,204 --> 00:01:27,650
 Never paste confidential drawings, data or code from an internship or company.
 
 23
-00:01:24,088 --> 00:01:27,125
+00:01:28,030 --> 00:01:31,208
 And never paste other people's private information.
 
 24
-00:01:28,225 --> 00:01:35,106
+00:01:32,308 --> 00:01:39,503
 Now, academic integrity. What's usually OK? Always check your college rules.
 
 25
-00:01:35,486 --> 00:01:41,435
+00:01:39,883 --> 00:01:45,714
 Asking AI to explain something you don't get. Using AI to find a bug,
 
 26
-00:01:41,435 --> 00:01:47,300
+00:01:45,714 --> 00:01:51,389
 then fixing and understanding it. Getting feedback on your own draft.
 
 27
-00:01:47,300 --> 00:01:49,258
+00:01:51,389 --> 00:01:54,250
 And disclosing how you used AI.
 
 28
-00:01:49,638 --> 00:01:50,798
+00:01:54,630 --> 00:01:55,848
 What's not OK?
 
 29
-00:01:51,548 --> 00:01:57,662
+00:01:56,698 --> 00:02:03,431
 Submitting AI-written work as your own. Using AI in exams or graded quizzes.
 
 30
-00:01:57,662 --> 00:02:04,391
+00:02:03,431 --> 00:02:10,096
 Inventing references or data. And hiding AI use when you're asked to state it.
 
 31
-00:02:04,771 --> 00:02:09,522
+00:02:10,476 --> 00:02:15,484
 In your capstone, in Module 10, you'll add a short AI-use disclosure:
 
 32
-00:02:09,522 --> 00:02:12,158
+00:02:15,484 --> 00:02:18,195
 which tool, and what you used it for.
 
 33
-00:02:13,258 --> 00:02:17,793
+00:02:19,295 --> 00:02:23,656
 Time for the Prompt Lab Challenges! Do these on your own,
 
 34
-00:02:17,793 --> 00:02:19,943
+00:02:23,656 --> 00:02:26,291
 and again in the 1-hour guided prompt lab.
 
 35
-00:02:20,323 --> 00:02:25,840
+00:02:26,671 --> 00:02:32,416
 1. Glow-up. Rewrite: explain transformers, give project ideas,
 
 36
-00:02:25,840 --> 00:02:31,695
+00:02:32,416 --> 00:02:38,536
 and help with Python, using R-C-T-F-C. Compare the answers.
 
 37
-00:02:32,075 --> 00:02:38,139
+00:02:38,916 --> 00:02:44,480
 2. Few-shot. Write a prompt that sorts five sensor alarms into Low,
 
 38
-00:02:38,139 --> 00:02:39,354
+00:02:44,480 --> 00:02:46,535
 Medium or High priority.
 
 39
-00:02:39,734 --> 00:02:41,585
+00:02:46,915 --> 00:02:49,201
 3. Hallucination hunt.
 
 40
-00:02:41,585 --> 00:02:46,860
+00:02:49,201 --> 00:02:54,137
 Ask for 3 research papers on AI crack detection in bridges,
 
 41
-00:02:46,860 --> 00:02:53,607
+00:02:54,137 --> 00:03:01,853
 with authors and DOIs. Search each one on Google Scholar. How many are real?
 
 42
-00:02:54,357 --> 00:02:57,088
+00:03:02,703 --> 00:03:04,552
 4. Check the maths.
 
 43
-00:02:57,088 --> 00:03:02,888
+00:03:04,552 --> 00:03:10,560
 Ask it to calculate the 250-unit electricity bill from Module 2.
 
 44
-00:03:02,888 --> 00:03:05,632
+00:03:10,560 --> 00:03:14,251
 Does it get ₹1,150?
 
 45
-00:03:06,382 --> 00:03:09,026
+00:03:15,101 --> 00:03:16,889
 5. Code review.
 
 46
-00:03:09,026 --> 00:03:14,276
+00:03:16,889 --> 00:03:23,535
 Paste your Module 2 machine-health checker and ask for one improvement. Run it.
 
 47
-00:03:14,276 --> 00:03:16,373
+00:03:23,535 --> 00:03:25,327
 Does it still work?
 
 48
-00:03:17,473 --> 00:03:19,086
+00:03:26,427 --> 00:03:28,110
 Excellent, students!
 
 49
-00:03:19,466 --> 00:03:23,785
+00:03:28,530 --> 00:03:33,171
 Remember: verify important facts, never paste private data,
 
 50
-00:03:23,785 --> 00:03:26,026
+00:03:33,171 --> 00:03:35,552
 and disclose your AI use.
 
 51
-00:03:26,406 --> 00:03:29,904
+00:03:36,102 --> 00:03:39,724
 You stay responsible for the work. Thank you!
 

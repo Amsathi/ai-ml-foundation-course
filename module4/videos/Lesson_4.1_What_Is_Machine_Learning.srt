@@ -1,152 +1,152 @@
 1
-00:00:00,300 --> 00:00:04,798
+00:00:00,300 --> 00:00:04,998
 Hello students! Welcome to Module 4: Machine Learning.
 
 2
-00:00:05,898 --> 00:00:09,153
+00:00:06,098 --> 00:00:08,595
 Let me ask you a simple question.
 
 3
-00:00:09,153 --> 00:00:11,800
+00:00:08,595 --> 00:00:12,166
 How do you estimate the price of a second-hand bike?
 
 4
-00:00:12,550 --> 00:00:17,060
+00:00:13,016 --> 00:00:17,343
 You consider its brand, age, kilometres travelled, condition,
 
 5
-00:00:17,060 --> 00:00:18,506
+00:00:17,343 --> 00:00:19,252
 and previous selling prices.
 
 6
-00:00:18,886 --> 00:00:23,613
+00:00:19,632 --> 00:00:24,606
 By observing many bikes, you learn how these factors influence the price.
 
 7
-00:00:23,993 --> 00:00:28,960
+00:00:24,986 --> 00:00:30,134
 Computers can learn in a similar way. This is called Machine Learning!
 
 8
-00:00:30,060 --> 00:00:33,790
+00:00:31,234 --> 00:00:35,062
 Machine Learning is a branch of Artificial Intelligence that enables
 
 9
-00:00:33,790 --> 00:00:38,586
+00:00:35,062 --> 00:00:39,549
 computers to learn patterns from data and make predictions on new data
 
 10
-00:00:38,586 --> 00:00:41,278
+00:00:39,549 --> 00:00:42,948
 without being explicitly programmed with every rule.
 
 11
-00:00:41,658 --> 00:00:45,769
+00:00:43,328 --> 00:00:47,341
 For example, after learning from the prices of hundreds of bikes,
 
 12
-00:00:45,769 --> 00:00:47,800
+00:00:47,341 --> 00:00:49,666
 a machine learning model can estimate the
 
 13
-00:00:47,800 --> 00:00:50,310
+00:00:49,666 --> 00:00:52,368
 price of a bike it has never seen before.
 
 14
-00:00:51,410 --> 00:00:54,582
+00:00:53,468 --> 00:00:56,804
 Let's understand three important types of Machine Learning.
 
 15
-00:00:54,962 --> 00:00:56,435
+00:00:57,184 --> 00:00:58,766
 First, Regression.
 
 16
-00:00:56,815 --> 00:01:01,304
+00:00:59,146 --> 00:01:03,862
 Regression answers questions like, "How much?" or "How many?"
 
 17
-00:01:01,684 --> 00:01:07,840
+00:01:04,242 --> 00:01:10,010
 It predicts a numerical value. For example, estimating a house price,
 
 18
-00:01:07,840 --> 00:01:09,847
+00:01:10,010 --> 00:01:12,784
 delivery time, or concrete strength.
 
 19
-00:01:10,227 --> 00:01:12,003
+00:01:13,164 --> 00:01:15,061
 Second, Classification.
 
 20
-00:01:12,383 --> 00:01:17,400
+00:01:15,441 --> 00:01:20,698
 Classification answers questions like, "Which category?" or "Yes or no?"
 
 21
-00:01:17,780 --> 00:01:18,691
+00:01:21,078 --> 00:01:22,030
 For example,
 
 22
-00:01:18,691 --> 00:01:23,299
+00:01:22,030 --> 00:01:26,857
 identifying whether an email is spam or predicting whether a machine may fail.
 
 23
-00:01:23,679 --> 00:01:24,885
+00:01:27,237 --> 00:01:28,546
 Third, Clustering.
 
 24
-00:01:25,265 --> 00:01:29,982
+00:01:28,926 --> 00:01:33,869
 Clustering identifies groups of similar data without predefined categories.
 
 25
-00:01:30,362 --> 00:01:31,609
+00:01:34,249 --> 00:01:35,230
 For example,
 
 26
-00:01:31,609 --> 00:01:34,482
+00:01:35,230 --> 00:01:38,323
 an electricity company can group customers based
 
 27
-00:01:34,482 --> 00:01:36,749
+00:01:38,323 --> 00:01:40,939
 on their electricity consumption patterns.
 
 28
-00:01:37,849 --> 00:01:40,389
+00:01:42,039 --> 00:01:44,712
 Now, remember this important difference.
 
 29
-00:01:40,769 --> 00:01:44,859
+00:01:45,092 --> 00:01:49,294
 Regression and classification are examples of supervised learning
 
 30
-00:01:44,859 --> 00:01:48,451
+00:01:49,294 --> 00:01:53,123
 because the training data contains known answers or labels.
 
 31
-00:01:48,831 --> 00:01:53,360
+00:01:53,503 --> 00:01:57,575
 Clustering is an example of unsupervised learning because the computer
 
 32
-00:01:53,360 --> 00:01:56,432
+00:01:57,575 --> 00:02:01,447
 discovers patterns and groups without predefined answers.
 
 33
-00:01:57,532 --> 00:01:58,943
+00:02:02,547 --> 00:02:04,052
 Let's quickly revise!
 
 34
-00:01:59,323 --> 00:02:01,710
+00:02:04,472 --> 00:02:06,991
 Predicting a flat's price – Regression.
 
 35
-00:02:02,090 --> 00:02:05,430
+00:02:07,371 --> 00:02:10,890
 Predicting whether a loan will be repaid – Classification.
 
 36
-00:02:05,810 --> 00:02:08,780
+00:02:11,269 --> 00:02:14,395
 Finding groups of similar customers – Clustering.
 
 37
-00:02:09,879 --> 00:02:15,059
+00:02:15,494 --> 00:02:20,077
 Excellent, students! Remember these three types.
 
 38
-00:02:15,059 --> 00:02:19,602
+00:02:20,077 --> 00:02:25,535
 They are the foundation of Machine Learning. Keep learning and practising!
 

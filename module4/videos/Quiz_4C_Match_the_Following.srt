@@ -1,160 +1,160 @@
 1
-00:00:00,300 --> 00:00:01,341
+00:00:00,300 --> 00:00:01,403
 Hello students!
 
 2
-00:00:01,721 --> 00:00:04,444
+00:00:01,823 --> 00:00:04,693
 Welcome to Part C of the Module 4 quiz.
 
 3
-00:00:04,824 --> 00:00:06,066
+00:00:05,073 --> 00:00:06,044
 In this section,
 
 4
-00:00:06,066 --> 00:00:09,167
+00:00:06,044 --> 00:00:08,987
 we will match five machine learning algorithms and
 
 5
-00:00:09,167 --> 00:00:10,792
+00:00:08,987 --> 00:00:11,317
 techniques with their correct descriptions.
 
 6
-00:00:11,172 --> 00:00:12,711
+00:00:11,697 --> 00:00:13,338
 Let's understand each pair.
 
 7
-00:00:13,811 --> 00:00:18,010
+00:00:14,438 --> 00:00:18,840
 1. Linear Regression – c. Predicts a number with a best-fit line.
 
 8
-00:00:18,390 --> 00:00:21,781
+00:00:19,220 --> 00:00:22,787
 Linear regression is used to predict numerical values.
 
 9
-00:00:22,161 --> 00:00:23,363
+00:00:23,167 --> 00:00:24,129
 For example,
 
 10
-00:00:23,363 --> 00:00:25,358
+00:00:24,129 --> 00:00:26,441
 it can estimate monthly electricity
 
 11
-00:00:25,358 --> 00:00:28,180
+00:00:26,441 --> 00:00:29,467
 consumption based on a building's floor area.
 
 12
-00:00:28,560 --> 00:00:32,994
+00:00:29,847 --> 00:00:34,497
 2. Logistic Regression – e. Outputs a probability for yes or no.
 
 13
-00:00:33,374 --> 00:00:36,338
+00:00:34,877 --> 00:00:38,008
 Logistic regression is used for classification.
 
 14
-00:00:36,718 --> 00:00:37,670
+00:00:38,388 --> 00:00:39,390
 For example,
 
 15
-00:00:37,670 --> 00:00:40,987
+00:00:39,390 --> 00:00:42,778
 it can estimate the probability of a machine failure and
 
 16
-00:00:40,987 --> 00:00:45,252
+00:00:42,778 --> 00:00:47,317
 classify the result as Fail or OK using a selected threshold.
 
 17
-00:00:45,632 --> 00:00:50,593
+00:00:47,697 --> 00:00:52,895
 3. Decision Tree – b. A flowchart of yes/no questions.
 
 18
-00:00:50,973 --> 00:00:53,508
+00:00:53,275 --> 00:00:55,861
 A decision tree makes predictions by following
 
 19
-00:00:53,508 --> 00:00:55,911
+00:00:55,861 --> 00:00:58,470
 a series of questions and conditions.
 
 20
-00:00:56,291 --> 00:00:57,445
+00:00:58,850 --> 00:00:59,782
 For example,
 
 21
-00:00:57,445 --> 00:01:01,617
+00:00:59,782 --> 00:01:04,428
 it checks motor temperature and vibration to predict whether the motor may fail.
 
 22
-00:01:01,997 --> 00:01:05,806
+00:01:04,808 --> 00:01:08,810
 4. K-means – a. Groups unlabelled data into K groups.
 
 23
-00:01:06,186 --> 00:01:09,161
+00:01:09,190 --> 00:01:12,324
 K-means is an unsupervised learning algorithm.
 
 24
-00:01:09,541 --> 00:01:14,020
+00:01:12,704 --> 00:01:17,410
 It automatically groups similar data points without predefined labels.
 
 25
-00:01:14,400 --> 00:01:15,615
+00:01:17,790 --> 00:01:18,767
 For example,
 
 26
-00:01:15,615 --> 00:01:19,503
+00:01:18,767 --> 00:01:23,151
 it can group electricity consumers according to their usage patterns.
 
 27
-00:01:19,883 --> 00:01:24,305
+00:01:23,531 --> 00:01:28,170
 5. Anomaly Detection – d. Learns normal and flags the unusual.
 
 28
-00:01:24,685 --> 00:01:27,634
+00:01:28,550 --> 00:01:31,565
 Anomaly detection identifies observations that
 
 29
-00:01:27,634 --> 00:01:29,887
+00:01:31,565 --> 00:01:34,023
 are very different from normal patterns.
 
 30
-00:01:30,268 --> 00:01:34,569
+00:01:34,404 --> 00:01:38,009
 For example, it can detect unusual motor vibration,
 
 31
-00:01:34,569 --> 00:01:37,978
+00:01:38,009 --> 00:01:42,463
 suspicious bank transactions or unexpected network activity.
 
 32
-00:01:39,078 --> 00:01:40,692
+00:01:43,563 --> 00:01:45,246
 Excellent, students!
 
 33
-00:01:41,072 --> 00:01:42,518
+00:01:45,666 --> 00:01:47,216
 Let's quickly revise:
 
 34
-00:01:42,898 --> 00:01:45,029
+00:01:47,596 --> 00:01:49,851
 Linear regression predicts numbers.
 
 35
-00:01:45,409 --> 00:01:47,903
+00:01:50,231 --> 00:01:52,873
 Logistic regression predicts categories.
 
 36
-00:01:48,283 --> 00:01:51,030
+00:01:53,253 --> 00:01:56,149
 Decision trees use questions and conditions.
 
 37
-00:01:51,410 --> 00:01:53,075
+00:01:56,529 --> 00:01:58,294
 K-means discovers groups.
 
 38
-00:01:53,455 --> 00:01:56,728
+00:01:58,674 --> 00:02:02,123
 Anomaly detection identifies unusual patterns.
 
 39
-00:01:57,108 --> 00:01:59,296
+00:02:02,503 --> 00:02:04,785
 Keep practising and continue learning!
 
 40
-00:01:59,676 --> 00:02:01,215
+00:02:05,205 --> 00:02:06,820
 Thank you, students!
 

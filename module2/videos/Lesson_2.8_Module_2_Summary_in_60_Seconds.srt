@@ -1,60 +1,60 @@
 1
-00:00:00,600 --> 00:00:04,353
+00:00:00,600 --> 00:00:03,298
 Here's Module 2, in 60 seconds.
 
 2
-00:00:05,988 --> 00:00:09,614
+00:00:04,933 --> 00:00:08,759
 One: Python runs in your browser with Google Colab.
 
 3
-00:00:09,614 --> 00:00:11,217
+00:00:08,759 --> 00:00:10,595
 No installation.
 
 4
-00:00:12,125 --> 00:00:14,289
+00:00:11,503 --> 00:00:13,730
 Two: variables store values,
 
 5
-00:00:14,289 --> 00:00:18,123
+00:00:13,730 --> 00:00:17,785
 and the main types are int, float, str and bool.
 
 6
-00:00:18,929 --> 00:00:22,337
+00:00:18,591 --> 00:00:21,366
 Three: if, elif and else make decisions,
 
 7
-00:00:22,337 --> 00:00:25,171
+00:00:21,366 --> 00:00:23,677
 while for and while loops repeat work.
 
 8
-00:00:26,217 --> 00:00:28,758
+00:00:24,723 --> 00:00:27,195
 Four: functions are reusable tools,
 
 9
-00:00:28,758 --> 00:00:31,923
+00:00:27,195 --> 00:00:30,418
 and lists and dictionaries store lots of data.
 
 10
-00:00:32,781 --> 00:00:38,070
+00:00:31,276 --> 00:00:36,227
 Five: try and except keep your program alive when data is messy.
 
 11
-00:00:38,070 --> 00:00:41,255
+00:00:36,227 --> 00:00:39,591
 And always read the last line of every error.
 
 12
-00:00:42,596 --> 00:00:44,597
+00:00:40,932 --> 00:00:42,833
 Up next, in Module 3,
 
 13
-00:00:44,597 --> 00:00:47,291
+00:00:42,833 --> 00:00:45,752
 you'll use Python to explore real datasets,
 
 14
-00:00:47,291 --> 00:00:49,549
+00:00:45,752 --> 00:00:47,899
 and find hidden patterns.
 
 15
-00:00:49,549 --> 00:00:51,338
+00:00:47,899 --> 00:00:50,151
 Great job, programmer!
 

@@ -1,184 +1,184 @@
 1
-00:00:00,300 --> 00:00:01,765
+00:00:00,300 --> 00:00:01,403
 Hello, students!
 
 2
-00:00:02,145 --> 00:00:07,149
+00:00:01,823 --> 00:00:07,070
 Imagine building an AI system to identify defective products in a factory.
 
 3
-00:00:07,530 --> 00:00:12,028
+00:00:07,451 --> 00:00:11,822
 You train the model, but when you test it on the actual factory floor,
 
 4
-00:00:12,028 --> 00:00:13,709
+00:00:11,822 --> 00:00:13,927
 it makes too many mistakes.
 
 5
-00:00:14,089 --> 00:00:15,164
+00:00:14,307 --> 00:00:15,453
 What went wrong?
 
 6
-00:00:16,264 --> 00:00:20,452
+00:00:16,553 --> 00:00:20,944
 In many computer vision projects, the problem is not the AI model.
 
 7
-00:00:20,832 --> 00:00:24,228
+00:00:21,324 --> 00:00:24,898
 The problem is the quality of the images used to train it.
 
 8
-00:00:24,608 --> 00:00:30,603
+00:00:25,278 --> 00:00:30,253
 Remember this important principle: Garbage In, Garbage Out.
 
 9
-00:00:30,603 --> 00:00:33,516
+00:00:30,253 --> 00:00:34,804
 Poor-quality training data often leads to poor predictions.
 
 10
-00:00:34,616 --> 00:00:38,970
+00:00:35,904 --> 00:00:40,467
 Let us understand six important rules for creating a good image dataset.
 
 11
-00:00:39,350 --> 00:00:41,142
+00:00:40,847 --> 00:00:42,765
 First, enough examples:
 
 12
-00:00:41,142 --> 00:00:46,469
+00:00:42,765 --> 00:00:48,367
 Start with around 50 to 100 images per class when using transfer learning.
 
 13
-00:00:46,849 --> 00:00:48,719
+00:00:48,747 --> 00:00:50,761
 Second, balanced classes:
 
 14
-00:00:48,719 --> 00:00:53,902
+00:00:50,761 --> 00:00:56,160
 If you have 500 good-product images but only 20 defective-product images,
 
 15
-00:00:53,902 --> 00:00:57,429
+00:00:56,160 --> 00:00:59,914
 the model may learn to predict good products most of the time.
 
 16
-00:00:57,809 --> 00:01:03,016
+00:01:00,294 --> 00:01:05,152
 Third, variety: Capture images from different angles, distances,
 
 17
-00:01:03,016 --> 00:01:04,939
+00:01:05,152 --> 00:01:07,834
 lighting conditions, and backgrounds.
 
 18
-00:01:05,319 --> 00:01:07,413
+00:01:08,214 --> 00:01:09,993
 Fourth, real conditions:
 
 19
-00:01:07,413 --> 00:01:11,524
+00:01:09,993 --> 00:01:14,784
 Take photographs in the actual environment where the camera will be used.
 
 20
-00:01:11,904 --> 00:01:14,008
+00:01:15,164 --> 00:01:16,910
 Fifth, correct labels:
 
 21
-00:01:14,008 --> 00:01:17,080
+00:01:16,910 --> 00:01:20,741
 Make sure every image is assigned to the correct category.
 
 22
-00:01:17,460 --> 00:01:22,181
+00:01:21,121 --> 00:01:26,183
 Sixth, augmentation: Create additional training variations by flipping,
 
 23
-00:01:22,181 --> 00:01:25,876
+00:01:26,183 --> 00:01:30,181
 rotating, zooming, or adjusting image brightness.
 
 24
-00:01:26,975 --> 00:01:29,330
+00:01:31,280 --> 00:01:33,764
 Now, consider a factory example.
 
 25
-00:01:29,710 --> 00:01:34,553
+00:01:34,144 --> 00:01:38,493
 A team trains a defect detection system in a bright laboratory.
 
 26
-00:01:34,553 --> 00:01:36,744
+00:01:38,493 --> 00:01:41,501
 The model performs well during testing.
 
 27
-00:01:37,124 --> 00:01:41,704
+00:01:41,881 --> 00:01:46,680
 But on the factory floor, overhead lights create reflections on the products.
 
 28
-00:01:42,085 --> 00:01:46,853
+00:01:47,061 --> 00:01:52,083
 The AI mistakes these reflections for scratches and rejects good products.
 
 29
-00:01:47,233 --> 00:01:48,470
+00:01:52,463 --> 00:01:53,771
 What is the solution?
 
 30
-00:01:49,220 --> 00:01:52,780
+00:01:54,621 --> 00:01:58,272
 The team captures new training images under actual factory
 
 31
-00:01:52,780 --> 00:01:55,481
+00:01:58,272 --> 00:02:01,169
 lighting and from the correct camera positions.
 
 32
-00:01:55,861 --> 00:01:58,136
+00:02:01,549 --> 00:02:03,863
 This teaches us that lighting and camera
 
 33
-00:01:58,136 --> 00:02:00,990
+00:02:03,863 --> 00:02:06,924
 position are just as important as the algorithm.
 
 34
-00:02:02,090 --> 00:02:03,585
+00:02:08,024 --> 00:02:09,596
 Now, it is your turn!
 
 35
-00:02:03,965 --> 00:02:08,721
+00:02:10,016 --> 00:02:14,994
 Open Google Teachable Machine and create a Good and Defective image classifier.
 
 36
-00:02:09,101 --> 00:02:13,478
+00:02:15,374 --> 00:02:19,539
 You can use a simple object, such as a pen with and without its cap,
 
 37
-00:02:13,478 --> 00:02:15,301
+00:02:19,539 --> 00:02:21,859
 or a straight and bent paper clip.
 
 38
-00:02:15,681 --> 00:02:22,497
+00:02:22,239 --> 00:02:28,487
 First, train the model using only 10 images per class, captured in one location.
 
 39
-00:02:22,497 --> 00:02:25,518
+00:02:28,487 --> 00:02:32,610
 Test it using 10 new images and record the results.
 
 40
-00:02:25,898 --> 00:02:31,983
+00:02:32,990 --> 00:02:38,567
 Next, retrain it using 60 varied images per class, with different angles,
 
 41
-00:02:31,983 --> 00:02:33,544
+00:02:38,567 --> 00:02:41,209
 backgrounds, and lighting conditions.
 
 42
-00:02:33,924 --> 00:02:36,155
+00:02:41,589 --> 00:02:43,949
 Test again and compare the results.
 
 43
-00:02:37,255 --> 00:02:39,066
+00:02:45,049 --> 00:02:46,931
 Excellent work, students!
 
 44
-00:02:39,446 --> 00:02:43,423
+00:02:47,351 --> 00:02:51,525
 You have seen how better training images can improve an AI model.
 
 45
-00:02:43,803 --> 00:02:50,059
+00:02:51,905 --> 00:02:57,578
 Remember, a successful computer vision system starts with a good dataset.
 
 46
-00:02:50,059 --> 00:02:51,774
+00:02:57,578 --> 00:03:00,419
 Better data leads to better learning!
 

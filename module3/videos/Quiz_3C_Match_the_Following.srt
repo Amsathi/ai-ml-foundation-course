@@ -1,168 +1,168 @@
 1
-00:00:00,500 --> 00:00:02,437
+00:00:00,500 --> 00:00:01,603
 Hello, students!
 
 2
-00:00:02,663 --> 00:00:04,333
+00:00:02,023 --> 00:00:03,036
 Welcome back!
 
 3
-00:00:04,577 --> 00:00:09,440
+00:00:03,456 --> 00:00:08,331
 Now, let us discuss Part C of our Module 3 Quiz: Match the Following.
 
 4
-00:00:09,683 --> 00:00:14,768
+00:00:08,691 --> 00:00:13,005
 In this section, we are going to understand five important types of charts
 
 5
-00:00:14,768 --> 00:00:16,624
+00:00:13,005 --> 00:00:15,191
 used in data visualisation.
 
 6
-00:00:16,895 --> 00:00:20,467
+00:00:15,551 --> 00:00:18,519
 Let's look at each one with a simple example.
 
 7
-00:00:21,035 --> 00:00:23,198
+00:00:19,087 --> 00:00:20,687
 First, Line Chart.
 
 8
-00:00:23,447 --> 00:00:26,701
+00:00:21,047 --> 00:00:23,963
 The correct match is C – Change over time.
 
 9
-00:00:26,969 --> 00:00:32,110
+00:00:24,513 --> 00:00:28,919
 A line chart is used to show how values change over a period of time.
 
 10
-00:00:32,389 --> 00:00:34,850
+00:00:29,279 --> 00:00:31,765
 For example, we can use a line chart
 
 11
-00:00:34,850 --> 00:00:38,884
+00:00:31,765 --> 00:00:35,461
 to display hourly electricity consumption throughout a day.
 
 12
-00:00:39,451 --> 00:00:42,064
+00:00:36,028 --> 00:00:37,736
 Second, Bar Chart.
 
 13
-00:00:42,354 --> 00:00:46,880
+00:00:38,096 --> 00:00:42,495
 The correct match is A – Compare averages across categories.
 
 14
-00:00:47,155 --> 00:00:50,848
+00:00:43,045 --> 00:00:46,289
 A bar chart helps us compare different categories.
 
 15
-00:00:51,103 --> 00:00:55,938
+00:00:46,649 --> 00:00:51,251
 For example, we can compare the average electricity consumption of different
 
 16
-00:00:55,938 --> 00:00:57,719
+00:00:51,251 --> 00:00:53,166
 buildings using a bar chart.
 
 17
-00:00:58,273 --> 00:01:00,231
+00:00:53,720 --> 00:00:55,172
 Third, Histogram.
 
 18
-00:01:00,471 --> 00:01:05,288
+00:00:55,532 --> 00:01:00,050
 The correct match is E – How values of one variable are spread.
 
 19
-00:01:05,529 --> 00:01:10,240
+00:01:00,600 --> 00:01:04,903
 A histogram helps us understand the distribution of numerical data.
 
 20
-00:01:10,501 --> 00:01:15,379
+00:01:05,263 --> 00:01:09,834
 For example, we can use a histogram to understand how student marks are
 
 21
-00:01:15,379 --> 00:01:18,264
+00:01:09,834 --> 00:01:12,692
 distributed across different score ranges.
 
 22
-00:01:18,843 --> 00:01:20,901
+00:01:13,271 --> 00:01:14,996
 Fourth, Scatter Plot.
 
 23
-00:01:21,127 --> 00:01:25,513
+00:01:15,356 --> 00:01:19,244
 The correct match is B – Relationship between two numbers.
 
 24
-00:01:25,801 --> 00:01:28,032
+00:01:19,794 --> 00:01:22,133
 A scatter plot helps us identify
 
 25
-00:01:28,032 --> 00:01:31,450
+00:01:22,133 --> 00:01:25,166
 the relationship between two numerical variables.
 
 26
-00:01:31,711 --> 00:01:36,600
+00:01:25,526 --> 00:01:29,965
 For example, we can study the relationship between vehicle speed and fuel
 
 27
-00:01:36,600 --> 00:01:38,811
+00:01:29,965 --> 00:01:32,155
 consumption using a scatter plot.
 
 28
-00:01:39,393 --> 00:01:41,863
+00:01:32,737 --> 00:01:34,307
 Finally, Heatmap.
 
 29
-00:01:42,146 --> 00:01:47,200
+00:01:34,667 --> 00:01:39,398
 The correct match is D – Many correlations at once, as colours.
 
 30
-00:01:47,438 --> 00:01:51,582
+00:01:39,948 --> 00:01:44,244
 A heatmap uses different colours to represent numerical values.
 
 31
-00:01:51,813 --> 00:01:57,673
+00:01:44,604 --> 00:01:49,862
 For example, we can use a correlation heatmap to identify relationships among
 
 32
-00:01:57,673 --> 00:02:00,109
+00:01:49,862 --> 00:01:52,259
 multiple variables in a dataset.
 
 33
-00:02:00,710 --> 00:02:02,940
+00:01:52,860 --> 00:01:54,742
 Excellent work, students!
 
 34
-00:02:03,165 --> 00:02:06,080
+00:01:55,162 --> 00:01:57,860
 Remember these five important connections:
 
 35
-00:02:06,323 --> 00:02:09,143
+00:01:58,410 --> 00:02:00,544
 Line chart – Change over time.
 
 36
-00:02:09,354 --> 00:02:12,261
+00:02:00,904 --> 00:02:03,236
 Bar chart – Compare categories.
 
 37
-00:02:12,470 --> 00:02:15,383
+00:02:03,596 --> 00:02:05,944
 Histogram – Data distribution.
 
 38
-00:02:15,586 --> 00:02:19,443
+00:02:06,304 --> 00:02:09,621
 Scatter plot – Relationship between two numbers.
 
 39
-00:02:19,662 --> 00:02:23,211
+00:02:09,981 --> 00:02:13,311
 Heatmap – Multiple correlations using colours.
 
 40
-00:02:23,418 --> 00:02:26,192
+00:02:13,671 --> 00:02:16,030
 Understanding charts helps us analyse
 
 41
-00:02:26,192 --> 00:02:29,565
+00:02:16,030 --> 00:02:19,158
 data and communicate information effectively.
 
 42
-00:02:29,841 --> 00:02:32,640
+00:02:19,518 --> 00:02:22,250
 Keep learning, and see you in the next lesson!
 

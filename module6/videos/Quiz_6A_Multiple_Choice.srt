@@ -1,228 +1,228 @@
 1
-00:00:00,300 --> 00:00:01,341
+00:00:00,300 --> 00:00:01,403
 Hello students!
 
 2
-00:00:01,721 --> 00:00:04,315
+00:00:01,823 --> 00:00:04,562
 Welcome to the Module 6 quiz explanation.
 
 3
-00:00:04,695 --> 00:00:10,313
+00:00:04,942 --> 00:00:09,665
 In this session, we will revise how GenAI works, prompt engineering,
 
 4
-00:00:10,313 --> 00:00:11,722
+00:00:09,665 --> 00:00:12,288
 hallucinations and responsible use.
 
 5
-00:00:12,102 --> 00:00:12,941
+00:00:12,668 --> 00:00:13,564
 Let's begin!
 
 6
-00:00:14,041 --> 00:00:18,615
+00:00:14,664 --> 00:00:19,376
 Question 1: What makes GenAI different from earlier AI?
 
 7
-00:00:19,365 --> 00:00:22,885
+00:00:20,226 --> 00:00:24,004
 Correct answer: B – It creates new content.
 
 8
-00:00:23,435 --> 00:00:27,259
+00:00:24,554 --> 00:00:28,905
 Earlier AI recognised or predicted, like spotting a crack.
 
 9
-00:00:27,259 --> 00:00:31,103
+00:00:28,905 --> 00:00:32,549
 Generative AI creates new text, code,
 
 10
-00:00:31,103 --> 00:00:34,420
+00:00:32,549 --> 00:00:36,015
 images and voice that didn't exist a second ago.
 
 11
-00:00:35,520 --> 00:00:39,375
+00:00:37,115 --> 00:00:40,830
 Question 2: An LLM writes mainly by doing what?
 
 12
-00:00:40,125 --> 00:00:44,410
+00:00:41,680 --> 00:00:46,278
 Correct answer: C – Predicting the next token again and again.
 
 13
-00:00:44,960 --> 00:00:49,556
+00:00:46,828 --> 00:00:51,034
 An LLM predicts the most likely next bit of text, adds it,
 
 14
-00:00:49,556 --> 00:00:51,420
+00:00:51,034 --> 00:00:53,476
 and then predicts again and again.
 
 15
-00:00:52,520 --> 00:00:56,982
+00:00:54,576 --> 00:00:58,908
 Question 3: What are the small text chunks an LLM reads called?
 
 16
-00:00:57,732 --> 00:00:59,985
+00:00:59,758 --> 00:01:02,196
 Correct answer: A – Tokens.
 
 17
-00:01:00,535 --> 00:01:04,012
+00:01:02,746 --> 00:01:05,235
 Tokens are small chunks of text.
 
 18
-00:01:04,012 --> 00:01:08,075
+00:01:05,235 --> 00:01:10,585
 Engineering might be split into engineer plus ing. Roughly,
 
 19
-00:01:08,075 --> 00:01:10,998
+00:01:10,585 --> 00:01:13,668
 100 tokens is about 75 words.
 
 20
-00:01:12,098 --> 00:01:19,248
+00:01:14,768 --> 00:01:22,103
 Question 4: A tool confidently cites a standard clause that doesn't exist. What is this?
 
 21
-00:01:19,998 --> 00:01:22,915
+00:01:22,953 --> 00:01:26,096
 Correct answer: D – A hallucination.
 
 22
-00:01:23,465 --> 00:01:27,889
+00:01:26,646 --> 00:01:30,186
 A hallucination is a confident but false answer.
 
 23
-00:01:27,889 --> 00:01:30,417
+00:01:30,186 --> 00:01:33,918
 Always verify standards with the original source.
 
 24
-00:01:31,517 --> 00:01:34,120
+00:01:35,018 --> 00:01:37,721
 Question 5: Which prompt is best?
 
 25
-00:01:34,870 --> 00:01:41,126
+00:01:38,571 --> 00:01:44,189
 Correct answer: B – A prompt with role, audience, task, word limit,
 
 26
-00:01:41,126 --> 00:01:42,043
+00:01:44,189 --> 00:01:46,236
 examples and format.
 
 27
-00:01:42,593 --> 00:01:47,609
+00:01:46,786 --> 00:01:51,745
 The more clearly you give the role, context, task, format and constraints,
 
 28
-00:01:47,609 --> 00:01:48,746
+00:01:51,745 --> 00:01:53,221
 the sharper the answer.
 
 29
-00:01:49,846 --> 00:01:54,931
+00:01:54,321 --> 00:01:59,542
 Question 6: Showing a few examples before your real question is called what?
 
 30
-00:01:55,681 --> 00:01:58,152
+00:02:00,392 --> 00:02:03,055
 Correct answer: C – Few-shot.
 
 31
-00:01:58,702 --> 00:02:03,186
+00:02:03,605 --> 00:02:07,576
 Few-shot prompting shows the pattern first, then asks.
 
 32
-00:02:03,186 --> 00:02:05,514
+00:02:07,576 --> 00:02:10,722
 It gives much more consistent answers.
 
 33
-00:02:06,614 --> 00:02:11,081
+00:02:11,822 --> 00:02:16,769
 Question 7: You have a confidential client drawing from your internship.
 
 34
-00:02:11,081 --> 00:02:13,058
+00:02:16,769 --> 00:02:18,438
 What should you do?
 
 35
-00:02:13,808 --> 00:02:18,416
+00:02:19,288 --> 00:02:24,230
 Correct answer: B – Not paste it, and follow company rules.
 
 36
-00:02:18,966 --> 00:02:21,123
+00:02:24,780 --> 00:02:27,018
 Never paste confidential drawings,
 
 37
-00:02:21,123 --> 00:02:25,791
+00:02:27,018 --> 00:02:31,873
 data or code from an internship or company into a public chatbot.
 
 38
-00:02:26,891 --> 00:02:33,108
+00:02:32,973 --> 00:02:39,371
 Question 8: GenAI answers a long calculation. What's the best action?
 
 39
-00:02:33,858 --> 00:02:37,534
+00:02:40,221 --> 00:02:44,163
 Correct answer: A – Recheck it or run it in code.
 
 40
-00:02:38,084 --> 00:02:44,088
+00:02:44,713 --> 00:02:50,994
 LLMs can slip up in long calculations. Redo them, or run the code to check.
 
 41
-00:02:45,188 --> 00:02:49,145
+00:02:52,094 --> 00:02:56,168
 Question 9: Which is generally acceptable in a college project?
 
 42
-00:02:49,895 --> 00:02:55,064
+00:02:57,018 --> 00:03:02,546
 Correct answer: D – Using AI to understand a concept and disclosing it.
 
 43
-00:02:55,614 --> 00:02:58,395
+00:03:03,096 --> 00:03:05,618
 Using AI to learn is usually fine,
 
 44
-00:02:58,395 --> 00:03:01,484
+00:03:05,618 --> 00:03:09,241
 as long as you disclose it and follow your college rules.
 
 45
-00:03:02,584 --> 00:03:08,306
+00:03:10,341 --> 00:03:16,225
 Question 10: In R-C-T-F-C, what does F stand for?
 
 46
-00:03:09,056 --> 00:03:11,415
+00:03:17,075 --> 00:03:19,618
 Correct answer: A – Format.
 
 47
-00:03:11,965 --> 00:03:19,825
+00:03:20,168 --> 00:03:27,273
 R-C-T-F-C stands for Role, Context, Task, Format and Constraints.
 
 48
-00:03:19,825 --> 00:03:23,265
+00:03:27,273 --> 00:03:31,967
 Format is the shape of the answer, like a table or bullet points.
 
 49
-00:03:24,365 --> 00:03:25,979
+00:03:33,067 --> 00:03:34,750
 Excellent, students!
 
 50
-00:03:26,359 --> 00:03:30,127
+00:03:35,170 --> 00:03:39,129
 You have now revised the important concepts from Module 6.
 
 51
-00:03:30,507 --> 00:03:32,176
+00:03:39,509 --> 00:03:41,329
 Remember the key ideas:
 
 52
-00:03:32,556 --> 00:03:35,240
+00:03:41,879 --> 00:03:44,703
 LLMs write by predicting the next token.
 
 53
-00:03:35,620 --> 00:03:41,376
+00:03:45,083 --> 00:03:51,110
 Strong prompts use R-C-T-F-C, and few-shot for consistency.
 
 54
-00:03:41,756 --> 00:03:45,519
+00:03:51,489 --> 00:03:55,446
 Verify important facts, because AI can hallucinate.
 
 55
-00:03:45,899 --> 00:03:49,516
+00:03:55,826 --> 00:03:59,623
 And protect private data, and disclose your AI use.
 
 56
-00:03:49,896 --> 00:03:50,923
+00:04:00,003 --> 00:04:01,093
 Keep practising!
 
 57
-00:03:51,303 --> 00:03:52,842
+00:04:01,513 --> 00:04:03,129
 Thank you, students!
 

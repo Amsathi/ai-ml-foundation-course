@@ -1,44 +1,44 @@
 1
-00:00:00,300 --> 00:00:04,748
+00:00:00,300 --> 00:00:04,770
 Hello students! Here is Module 7 in 60 seconds.
 
 2
-00:00:05,848 --> 00:00:11,569
+00:00:05,870 --> 00:00:11,114
 Computer vision sees in three ways. Classification gives one label,
 
 3
-00:00:11,569 --> 00:00:15,434
+00:00:11,114 --> 00:00:15,876
 detection draws boxes, and segmentation finds the exact pixels.
 
 4
-00:00:15,814 --> 00:00:20,806
+00:00:16,256 --> 00:00:20,822
 Garbage in, garbage out. Use enough, balanced,
 
 5
-00:00:20,806 --> 00:00:24,332
+00:00:20,822 --> 00:00:25,145
 varied and correctly labelled images, taken in real conditions.
 
 6
-00:00:24,712 --> 00:00:29,340
+00:00:25,525 --> 00:00:29,164
 IoU checks how well a box overlaps the truth.
 
 7
-00:00:29,340 --> 00:00:34,616
+00:00:29,164 --> 00:00:35,869
 Precision and recall judge the model. When safety matters, aim for high recall.
 
 8
-00:00:34,996 --> 00:00:40,563
+00:00:36,249 --> 00:00:40,651
 Edge AI runs on the device for fast, private decisions.
 
 9
-00:00:40,563 --> 00:00:43,077
+00:00:40,651 --> 00:00:44,777
 Quantisation makes models about four times smaller.
 
 10
-00:00:44,177 --> 00:00:46,418
+00:00:45,877 --> 00:00:48,213
 Now, try the Module 7 quiz!
 
 11
-00:00:46,798 --> 00:00:48,338
+00:00:48,633 --> 00:00:50,248
 Thank you, students!
 
