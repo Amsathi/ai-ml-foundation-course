@@ -125,4 +125,3 @@ header{background:#fff;color:#400063;border-bottom:4px solid #fec901}header p{co
 .howto.all{margin-top:26px}.howto.all h3{margin-top:16px}
 #hint{flex-wrap:wrap}#hint .two{display:flex;gap:6px}#hint .howbar{flex-basis:100%;max-height:190px;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:4px 12px;margin-bottom:6px}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px;margin:4px 0 12px;background:var(--fill);border-radius:4px;padding:8px 14px}.why dt{font-weight:700;color:var(--link)}.why dd{margin:0}.howbar .why{padding:6px 10px;margin:6px 0}
-.disc{border:1px solid #cfd3d8;border-radius:4px;padding:2px 14px 8px;margin:10px 0;font-size:15px}.disc:not([open]){padding-bottom:2px}.disc summary{font-weight:700;cursor:pointer}.disc p{margin:5px 0}
