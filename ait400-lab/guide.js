@@ -83,7 +83,12 @@ const STEPS1 = [
 const tests = k => { const l = testsOf(k); return l.length ? `<h3>${k} predictions so far: ${l.length}</h3><div class="scroll"><table><thead><tr><th>Tower<th>Acceleration<th>Prediction<th>Confidence</tr></thead><tbody>${l.slice(-6).map(t => `<tr><td>${towerSvg(t.tower, 12)}<td>${fmt(t.acc)}<td>${t.p >= .5 ? 'Success' : 'Fall'}<td>${(t.p * 100).toFixed(0)}%</tr>`).join('')}</tbody></table></div>` : ''; };
 const steps = () => EXP().steps, first = () => { const STEPS = steps(), i = STEPS.findIndex(s => !s.ok()); return i < 0 ? STEPS.length - 1 : i; };
 const cur = () => steps()[m.step ?? first()];
-const sheet = () => EXP().sheet().join('\n');
+// shown in every experiment and copied with every worksheet
+const DISCLAIMER = ['This virtual lab is an independent educational simulation of the SMC AIT-400, provided by Mentric. It is not SMC software and is not endorsed by SMC.', 'All results are simulated, including launches and sensor data, and the AI models here learn from this simulated data. Results may differ from the real machine. Do not use them for machine settings, design or safety decisions.', "Before you work on the real AIT-400, do the safety check-out and follow SMC's manuals, your lab's safety rules and your trainer's instructions.", 'The names SMC and AIT-400 belong to their respective owner.'];
+// open at the start of an experiment, folded at the end of every other step
+const disclaimer = top => { const k = top ? 'disTop' : 'disEnd'; return `<details class="disc" data-dis="${k}" ${(m[k] ?? top) ? 'open' : ''}><summary>Disclaimer</summary>${DISCLAIMER.map(t => `<p>${t}</p>`).join('')}</details>`; };
+document.addEventListener('toggle', e => { const k = e.target.dataset?.dis; if (k) m[k] = e.target.open; }, true);
+const sheet = () => [...EXP().sheet(), '', 'Disclaimer', ...DISCLAIMER].join('\n');
 const head = () => [`Mentric | AIT-400 virtual lab: NOCODE_0${N}, ${EXP().title}`, `Name or group: ${S.ans.stu || ''}`, `Workspace: ${S.ws.slice(1).map(w => w.name).join(', ')}`, ''];
 const answers = Q => [...Q.flatMap(q => [q[0], '   ' + (q[1][S.ans['z' + Q.indexOf(q)]] || 'not answered')])];
 function sheet1() {
@@ -98,9 +103,9 @@ EXPS[1] = { title: 'Getting to know the AIT-400', time: 'about 1 hour', intro: '
 TABS.guide = ['Guide', () => {
   const STEPS = steps(), f = first(), i = m.step ??= f, s = STEPS[i], n = STEPS.filter(x => x.ok()).length;
   return `<p class="kick">NOCODE_0${N}, ${EXP().time}. ${n} of ${STEPS.length} steps done</p><div class="prog" style="--n:${STEPS.length}">${STEPS.map((x, j) => `<button data-step="${j}" class="${x.ok() ? 'done' : ''}" ${j === i ? 'aria-current="step"' : ''} ${j > f ? 'disabled' : ''} aria-label="Step ${j + 1}: ${x.t}${x.ok() ? ', done' : ''}">${j + 1}</button>`).join('')}</div>
-  ${i === 0 ? `<p>${EXP().intro}</p>` : ''}
+  ${i === 0 ? `<p>${EXP().intro}</p>${disclaimer(true)}` : ''}
   <h2>${s.t}</h2>${howBox(s, i === STEPS.length - 1)}${s.h()}${s.ok() && i < STEPS.length - 1 ? `<p class="good">Step done.</p><button class="go" data-step="${i + 1}">Next: ${STEPS[i + 1].t}</button>` : ''}
-  ${i === 0 ? '<p class="note">Sizes, weights and friction are assumed values, because the hardware manual is not available yet. They are set so that the runs in the SMC Practice Manual come out the same way. Practise here, then do the safety check-out before you use the real machine. Your work is kept in this browser only.</p>' : ''}${howAll()}`;
+  ${i === 0 ? '<p class="note">Sizes, weights and friction are assumed values, because the hardware manual is not available yet. They are set so that the runs in the SMC Practice Manual come out the same way. Your work is kept in this browser only.</p>' : ''}${howAll()}${i ? disclaimer(false) : ''}`;
 }];
 // a one-line reminder of the current step above the other modules
 AFTER.push(() => {
